@@ -1,0 +1,478 @@
+{
+  "manifest_version": 3,
+  "id": "sarvam-tools",
+  "name": "Sarvam Tools",
+  "version": "1.1.0",
+  "description": "Sarvam AI tools: Sarvam 105B and Token Factory chat, Sarvam Prism decisions, Saaras speech-to-text, Bulbul text-to-speech, Dictate, Mayura translation, Document AI, Content Studio dubbing and voice cloning, Voice Agents and Cowork agents.",
+  "permissions": [
+    "storage",
+    "antigemFiles"
+  ],
+  "host_permissions": [
+    "https://api.sarvam.ai/*",
+    "https://chat.sarvamclaw.sarvam.ai/*",
+    "https://apps.sarvam.ai/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "mcp_tools": [
+    {
+      "name": "sarvam_status",
+      "description": "Check whether a Sarvam API key is saved and list the Sarvam chat models and tools this plugin can call.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_set_api_key",
+      "description": "Save the user's Sarvam API key (from dashboard.sarvam.ai). It is used by every Sarvam tool and by the Sarvam Code models in the app's model picker.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "api_key": {
+            "type": "string",
+            "description": "The Sarvam API subscription key."
+          }
+        },
+        "required": [
+          "api_key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_chat",
+      "description": "Chat with a Sarvam chat model: sarvam-105b (default), sarvam-105b-conversations, or a Token Factory model (glm5.3, glm5.3-flash, gemma4, deepseekv4.1-flash-1017, deepseekv4.1-flash-1214, deepseekv4-pro, kimi-k3.1-pro, qwen38-27b) or clef (Sarvam Prism decisions).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "The user message."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model ID. Default sarvam-105b."
+          },
+          "system": {
+            "type": "string",
+            "description": "Optional system prompt."
+          },
+          "temperature": {
+            "type": "number",
+            "description": "Optional sampling temperature."
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_decide",
+      "description": "Sarvam Prism Decisions API: ask typed yes/no (noul), choice or score questions about any text and get a calibrated probability for every option. Nothing is generated, so there is no text to parse.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "description": "The text to decide on. Pass an object or array as a JSON string to send structured state."
+          },
+          "questions": {
+            "type": "object",
+            "description": "Map of question ID to question. Each question: {type: \"noul\"} for yes/no (optional criteria {true, false}), {type: \"choice\", criteria: {optionId: description, ...}} (2-255 options) or {type: \"score\", criteria: [\"lowest\", ...]} (2-10 levels). Add instructions: the question to ask."
+          },
+          "model": {
+            "type": "string",
+            "description": "sarvam-prism (default) or clef (also reads images, via sarvam_chat)."
+          }
+        },
+        "required": [
+          "state",
+          "questions"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_translate",
+      "description": "Translate text between Indian languages and English with Sarvam Mayura (mayura:v1) or Sarvam Translate (sarvam-translate:v1, all 22 scheduled languages, formal).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "string",
+            "description": "The text to translate."
+          },
+          "target_language_code": {
+            "type": "string",
+            "description": "Target language, e.g. hi-IN, en-IN, ta-IN, bn-IN."
+          },
+          "source_language_code": {
+            "type": "string",
+            "description": "Source language code, or auto (default)."
+          },
+          "model": {
+            "type": "string",
+            "description": "mayura:v1 (default) or sarvam-translate:v1."
+          },
+          "mode": {
+            "type": "string",
+            "description": "formal (default), modern-colloquial, classic-colloquial or code-mixed."
+          }
+        },
+        "required": [
+          "input",
+          "target_language_code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_tts",
+      "description": "Turn text into speech with Sarvam Bulbul and save the WAV file on the phone. Returns the file path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to speak, up to 2500 characters."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "Language of the text, e.g. hi-IN, en-IN, ta-IN."
+          },
+          "speaker": {
+            "type": "string",
+            "description": "Optional voice name, e.g. shubh, ritu, simran (bulbul:v3) or shubh_enhi_ads, simran_en_customer (bulbul:v4-flash)."
+          },
+          "model": {
+            "type": "string",
+            "description": "bulbul:v4-flash (default) or bulbul:v3."
+          }
+        },
+        "required": [
+          "text",
+          "language_code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_stt",
+      "description": "Transcribe an audio file (WAV, MP3, M4A and more, up to 30 seconds) with Sarvam Saaras v4, in 22 Indian languages and English.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "audio_path": {
+            "type": "string",
+            "description": "Path of the audio file on the phone, e.g. ~/Download/note.m4a or /sdcard/...."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "Language of the audio, e.g. hi-IN; omit to auto-detect."
+          },
+          "mode": {
+            "type": "string",
+            "description": "transcribe (default), translate (to English), verbatim, translit or codemix."
+          }
+        },
+        "required": [
+          "audio_path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_dictate",
+      "description": "Dictate a clip of 30 seconds or less into clean, finished text (punctuation, no false starts, numbers as digits) with Sarvam Dictate. Use sarvam_dictate_job for longer recordings.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "audio_path": {
+            "type": "string",
+            "description": "Path of the audio file on the phone, e.g. ~/Download/note.m4a. Up to 30 seconds and 10 MB."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "Language of the audio, e.g. hi-IN; omit to auto-detect."
+          },
+          "mode": {
+            "type": "string",
+            "description": "codemix (default, mixed script), transcribe, translit (Roman script) or verbatim (raw transcript)."
+          },
+          "style": {
+            "type": "object",
+            "description": "Optional style: {\"preset\": \"none\"|\"light\"|\"clean\", \"rules\": \"any instruction, e.g. write each task as a bullet\"}."
+          },
+          "vocabulary": {
+            "type": "array",
+            "description": "Optional list of names the dictation should spell right: [{\"word\": \"Zentrix\", \"sounds_like\": [\"Centrix\"], \"description\": \"our billing product\"}]."
+          },
+          "output_rules": {
+            "type": "string",
+            "description": "Optional rules for the finished text."
+          }
+        },
+        "required": [
+          "audio_path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_dictate_job",
+      "description": "Dictate a long recording (up to 1 hour) with Sarvam Dictate. Starts a job, waits for it and returns the finished text. Pass job_id to check a job that is still running.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "audio_path": {
+            "type": "string",
+            "description": "Path of the audio or video file on the phone."
+          },
+          "audio_url": {
+            "type": "string",
+            "description": "An https URL Dictate downloads, instead of audio_path."
+          },
+          "job_id": {
+            "type": "string",
+            "description": "A job started earlier; check its result instead of starting a new one."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "Language of the audio, e.g. hi-IN; omit to auto-detect."
+          },
+          "mode": {
+            "type": "string",
+            "description": "codemix (default), transcribe, translit or verbatim."
+          },
+          "style": {
+            "type": "object",
+            "description": "Optional style: {\"preset\": \"none\"|\"light\"|\"clean\", \"rules\": \"...\"}."
+          },
+          "vocabulary": {
+            "type": "array",
+            "description": "Optional list of names the dictation should spell right."
+          },
+          "output_rules": {
+            "type": "string",
+            "description": "Optional rules for the finished text."
+          },
+          "max_wait_s": {
+            "type": "number",
+            "description": "How long to wait for the job before returning its job_id. Default 120."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_document",
+      "description": "Document AI (Sarvam Vision): parse a PDF or scanned page into Markdown with layout and tables kept, or extract the fields of a JSON schema as structured data. Waits for the job and returns the result.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "parse (default) turns the document into text; extract pulls out the fields in schema."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "Path of the PDF or page image on the phone."
+          },
+          "language": {
+            "type": "string",
+            "description": "Main language of the document, e.g. hi-IN, en-IN, ta-IN; omit to auto-detect."
+          },
+          "schema": {
+            "type": "object",
+            "description": "For extract: a JSON schema of the fields to pull out, e.g. {\"type\": \"object\", \"properties\": {\"invoice_number\": {\"type\": \"string\", \"description\": \"Invoice number\"}}}."
+          },
+          "output_format": {
+            "type": "string",
+            "description": "md (default for parse), html, json or csv/xlsx for extract."
+          },
+          "job_id": {
+            "type": "string",
+            "description": "A job started earlier; read its result instead of starting a new one."
+          },
+          "max_wait_s": {
+            "type": "number",
+            "description": "How long to wait for the job. Default 120."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_dub",
+      "description": "Content Studio dubbing: dub a video or audio file into one or more Indian languages with each speaker's voice cloned, and get the download links for the dubbed video, audio and subtitles. Returns the job id while the dub is still running.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "media_path": {
+            "type": "string",
+            "description": "Path of the video or audio file on the phone (MP4, MOV, MKV, WebM, WAV, MP3, M4A)."
+          },
+          "target_languages": {
+            "type": "array",
+            "description": "Languages to dub into, e.g. [\"hi-IN\", \"ta-IN\"].",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_language": {
+            "type": "string",
+            "description": "Language of the source, e.g. en-IN; default auto."
+          },
+          "export_options": {
+            "type": "array",
+            "description": "What to produce: video (dubbed MP4), audio (voice over background, WAV) and srt (subtitles). Default [\"video\"].",
+            "items": {
+              "type": "string"
+            }
+          },
+          "voice_cloning": {
+            "type": "boolean",
+            "description": "Clone the original speaker's voice. Default true."
+          },
+          "num_speakers": {
+            "type": "number",
+            "description": "Number of speakers in the source. Default 1."
+          },
+          "register": {
+            "type": "string",
+            "description": "Translation tone: formal, common-indic, classic-colloquial, modern-colloquial, academic or auto."
+          },
+          "job_name": {
+            "type": "string",
+            "description": "Optional label for the job."
+          },
+          "job_id": {
+            "type": "string",
+            "description": "A dubbing job started earlier; check it again instead of starting a new one."
+          },
+          "max_wait_s": {
+            "type": "number",
+            "description": "How long to wait for the dub. Default 90."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_voice_clone",
+      "description": "Content Studio instant voice cloning: create a cloned voice from a 10-15 second clip (action create), list the cloned voices (action list), or speak text in a cloned voice and save the WAV (action speak).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "create (default), list or speak."
+          },
+          "name": {
+            "type": "string",
+            "description": "For create: a name for the voice."
+          },
+          "language": {
+            "type": "string",
+            "description": "For create: language of the reference clip, e.g. hi-IN."
+          },
+          "audio_path": {
+            "type": "string",
+            "description": "For create: path of the reference clip, 10-15 seconds of one speaker."
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "For speak: the voice_id returned by create."
+          },
+          "text": {
+            "type": "string",
+            "description": "For speak: the text to say."
+          },
+          "language_code": {
+            "type": "string",
+            "description": "For speak: language of the text, e.g. hi-IN."
+          },
+          "remove_background_noise": {
+            "type": "boolean",
+            "description": "For create: clean the reference clip first. Default true."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_agent",
+      "description": "Cowork (Sarvam Managed Agents): list your agents (action list), create one (action create), or send it a message and read the reply (action chat). Pass session_id to continue a conversation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "list (default), create or chat."
+          },
+          "name": {
+            "type": "string",
+            "description": "For create: the agent's name."
+          },
+          "instructions": {
+            "type": "string",
+            "description": "For create: what the agent should do."
+          },
+          "agent_id": {
+            "type": "string",
+            "description": "For chat: the agent to talk to."
+          },
+          "message": {
+            "type": "string",
+            "description": "For chat: the message to send."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "For chat: continue an existing session."
+          },
+          "max_wait_s": {
+            "type": "number",
+            "description": "How long to wait for the reply. Default 90."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sarvam_voice_agents",
+      "description": "Sarvam Voice Agents (Samvaad): list the deployments or campaigns in a Voice Agents workspace. Needs the workspace org_id and workspace_id and a Voice Agents API key (create one in Voice Agents, Settings, API keys).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "deployments (default) or campaigns."
+          },
+          "org_id": {
+            "type": "string",
+            "description": "The organisation ID of the Voice Agents workspace."
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "The workspace ID."
+          },
+          "api_key": {
+            "type": "string",
+            "description": "The Voice Agents API key. Saved after the first call."
+          }
+        },
+        "required": [
+          "org_id",
+          "workspace_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
