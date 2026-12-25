@@ -7,7 +7,7 @@
 
 **An Android-first AI development workspace that brings an OpenCode coding agent, terminal, browser, code editor and Sarvam AI models together on one phone.**
 
-Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0), with a focus on making agentic software development accessible from Android.
+Built for the **Sarvam Year-End Hackathon** (GPL-3.0), with a focus on making agentic software development accessible from Android.
 
 **10 Indian languages + English** in chat, voice replies and translation · speech-to-text in **22 Indian languages + English**
 
@@ -17,7 +17,7 @@ Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.c
 | --- | --- |
 | Download the app | [Get the latest APK from GitHub Releases](https://github.com/Sameer336s/sarvam-code/releases/latest) |
 | Web playground | [Run or deploy Sarvam Studio](sarvam-studio-web/README.md) · [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Sameer336s/sarvam-code) |
-| Demo video | [Watch Sarvam Code overview](docs/demo/sarvam-code-overview.mp4) |
+| Demo video | [Watch Sarvam Code overview](sarvam-code-overview.mp4) |
 | Screenshots | [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961) |
 
 ---
