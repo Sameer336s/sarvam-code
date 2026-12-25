@@ -17,11 +17,10 @@ Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.c
 | --- | --- |
 | Download the app | [Get the latest APK from GitHub Releases](https://github.com/Sameer336s/sarvam-code/releases/latest) |
 | Web playground | [Run or deploy Sarvam Studio](sarvam-studio-web/README.md) · [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Sameer336s/sarvam-code) |
+| Demo video | [Watch Sarvam Code overview](docs/demo/sarvam-code-overview.mp4) |
 | Screenshots | [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961) |
 
-
 ---
-
 
 ## Hackathon submission at a glance
 
@@ -51,7 +50,7 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 - Review [Sarvam product integrations](#sarvam-product-integrations) and [supported models](#supported-sarvam-models).
 - Follow [Install](#install) and [Configuration](#configuration) to run the app with your own key.
 - Use the [manual smoke test](#testing) to verify the main Sarvam workflows.
-- Review [screenshots and demo](#screenshots-and-demo) for current visual evidence.
+- Watch the [demo video](#screenshots-and-demo) for a project walkthrough.
 
 ### Demo assets
 
@@ -59,15 +58,10 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 - [Hackathon score plan and execution checklist](docs/HACKATHON-SCORE-PLAN.md)
 - [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
 - [Sarvam Code architecture sketch](docs/sarvam-code-architecture.svg)
+- [Sarvam Code demo video](docs/demo/sarvam-code-overview.mp4)
 - [Sarvam Code screenshots](https://x.com/SamirSayyadx/status/2136458035283533961)
-- [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
-
-### Current demo status
-
-The repository currently links Sarvam Code screenshots. A dedicated Sarvam Code IDE walkthrough is **not yet published**. The project walkthrough should show a fresh install, API-key setup, a real agent request, a file change, terminal execution and the resulting preview.
 
 ---
-
 
 ## Table of contents
 
@@ -349,14 +343,19 @@ Manual smoke test after installing:
 
 ## Screenshots and demo
 
-- [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961)
+### Sarvam Code overview video
 
-A dedicated end-to-end Sarvam Code IDE demo video is still pending. Until it is published, use the linked screenshots and the reproducible judge walkthrough below.
+[▶ Watch the Sarvam Code demo video](docs/demo/sarvam-code-overview.mp4)
+
+The video file should be present at `docs/demo/sarvam-code-overview.mp4` in the repository for the link above to play.
+
+### Screenshots
+
+- [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961)
 
 ## Roadmap
 
-- [ ] Record the demo video (setup → chat → tool calls → terminal → edit → run).
-- [ ] Screenshots embedded in the README.
+- [ ] Embed screenshots in the README.
 - [ ] One-tap "try all Sarvam tools" demo chat.
 - [ ] Offline fallback: on-device models (LiteRT-LM) when there is no network.
 - [ ] Streaming responses for `sarvam_chat`.
