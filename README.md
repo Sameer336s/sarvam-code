@@ -55,7 +55,9 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 
 ### Demo assets
 
+- [Complete hackathon setup and judge guide](docs/HACKATHON-SETUP.md)
 - [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
+- [Sarvam Code architecture sketch](docs/sarvam-code-architecture.svg)
 - [Sarvam Code screenshots](https://x.com/SamirSayyadx/status/2136458035283533961)
 - [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
 - [Bubble companion app demo video](https://x.com/SamirSayyadx/status/2136322411591324010) — this is the floating assistant companion, not a recording of the IDE workflow.
@@ -125,6 +127,10 @@ developers, almost none of those tools speak Hindi, Tamil, Telugu or Hinglish pr
 - **Teams / group chats, mini-apps, checkpoint restore, accessibility** — inherited from AntiGem and kept working.
 
 ## Architecture
+
+![Sarvam Code full system architecture sketch](docs/sarvam-code-architecture.svg)
+
+The sketch maps the Android app, OpenCode agent, local Go bridge, terminal/browser workspace and Sarvam cloud services. See the [full hackathon setup and judge guide](docs/HACKATHON-SETUP.md) for the end-to-end flow and reproducible demo checklist.
 
 ```mermaid
 flowchart TB
@@ -385,8 +391,6 @@ Sarvam AI APIs are used under the Sarvam AI terms of use.
 - Pipeline: `mic / typing → Saaras v4 → sarvam-105b-conversations → Bulbul v3`
 - Your Sarvam API key is entered in the app and kept in its private preferences.
 
-**Design sketch**
+**Bubble design**
 
-The sketch below is the design vision. The quick-action chips and the extra models shown in it are not in v1.0.1 yet.
-
-![Bubble main screen design sketch](docs/bubble-sketch.png)
+Bubble is a separate companion app; its UI concept is not the Sarvam Code IDE architecture. The Sarvam Code system sketch is documented in [docs/sarvam-code-architecture.svg](docs/sarvam-code-architecture.svg).
