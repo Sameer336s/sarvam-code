@@ -110,10 +110,25 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = file("release.jks")
-            storePassword = "123456"
-            keyAlias = "antigem"
-            keyPassword = "123456"
+            // Never commit signing credentials. Supply these as CI secrets or local
+            // Gradle properties when producing a distributable release APK.
+            val releaseStoreFile = providers.gradleProperty("RELEASE_STORE_FILE")
+                .orElse(providers.environmentVariable("RELEASE_STORE_FILE")).orNull
+            val releaseStorePassword = providers.gradleProperty("RELEASE_STORE_PASSWORD")
+                .orElse(providers.environmentVariable("RELEASE_STORE_PASSWORD")).orNull
+            val releaseKeyAlias = providers.gradleProperty("RELEASE_KEY_ALIAS")
+                .orElse(providers.environmentVariable("RELEASE_KEY_ALIAS")).orNull
+            val releaseKeyPassword = providers.gradleProperty("RELEASE_KEY_PASSWORD")
+                .orElse(providers.environmentVariable("RELEASE_KEY_PASSWORD")).orNull
+
+            if (listOf(releaseStoreFile, releaseStorePassword, releaseKeyAlias, releaseKeyPassword).all { !it.isNullOrBlank() }) {
+                storeFile = file(releaseStoreFile!!)
+                storePassword = releaseStorePassword!!
+                keyAlias = releaseKeyAlias!!
+                keyPassword = releaseKeyPassword!!
+            } else {
+                logger.lifecycle("Release signing is not configured. Set RELEASE_STORE_FILE, RELEASE_STORE_PASSWORD, RELEASE_KEY_ALIAS and RELEASE_KEY_PASSWORD to sign a release APK.")
+            }
         }
     }
 
@@ -134,7 +149,9 @@ android {
             buildConfigField("boolean", "HAS_CHROOT", "${hasChroot("release")}")
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            if (signingConfigs.getByName("release").storeFile != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"

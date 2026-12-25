@@ -49,12 +49,16 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 - Start with the [architecture](#architecture) to understand the app and bridge.
 - Review [Sarvam product integrations](#sarvam-product-integrations) and [supported models](#supported-sarvam-models).
 - Follow [Install](#install) and [Configuration](#configuration) to run the app with your own key.
+- Use the [judge validation checklist](docs/HACKATHON-JUDGE-VALIDATION.md) to reproduce the five judging dimensions and attach evidence.
+- Review the [security policy](SECURITY.md) before configuring API keys or producing a release build.
 - Use the [manual smoke test](#testing) to verify the main Sarvam workflows.
 - Watch the [demo video](#screenshots-and-demo) for a project walkthrough.
 
 ### Demo assets
 
 - [Complete hackathon setup and judge guide](docs/HACKATHON-SETUP.md)
+- [Evidence-based judge validation checklist](docs/HACKATHON-JUDGE-VALIDATION.md)
+- [Security policy and release signing setup](SECURITY.md)
 - [Hackathon score plan and execution checklist](docs/HACKATHON-SCORE-PLAN.md)
 - [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
 - [Sarvam Code architecture sketch](docs/sarvam-code-architecture.svg)
@@ -360,6 +364,10 @@ The latest walkthrough is hosted on X. The repository copy remains available at 
 - [ ] Offline fallback: on-device models (LiteRT-LM) when there is no network.
 - [ ] Streaming responses for `sarvam_chat`.
 - [ ] Save chat transcripts and tool outputs to Markdown for sharing.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for API-key handling, safe demo recording, and release-signing requirements. Release signing credentials are supplied through protected Gradle properties or environment variables; never commit a keystore or signing secret.
 
 ## Contributing
 
