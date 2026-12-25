@@ -299,3 +299,27 @@ Licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](
 
 Sarvam Code is a modified fork of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0).
 Sarvam AI APIs are used under the Sarvam AI terms of use.
+
+
+## Bubble — Floating Sarvam AI Assistant
+
+Bubble is a planned Android floating assistant that stays above other apps. Tap the floating bubble to open a compact mini-chat without leaving the current screen.
+
+### Demo video
+
+[Watch the Bubble app demo on X](https://x.com/SamirSayyadx/status/2136322411591324010?s=19)
+
+### Concept and interaction
+
+- **Floating overlay:** drag the bubble to reposition it; tap to open the mini-chat.
+- **Mini-chat:** type a message or use the microphone, then send it without switching apps.
+- **Quick actions:** Ye samjhao, Translate, Summary, Doc padho, Haan/Na, and Yaad hai?
+- **Voice modes:** push-to-talk or hands-free, with an option to enable spoken replies.
+- **Permissions:** Android overlay and microphone permissions are required.
+- **API key:** use a Sarvam API key and keep it in app-private local storage; never commit keys to the repository.
+
+### Proposed voice pipeline
+
+`Microphone / typing → Saaras v4 (speech-to-text) → Sarvam chat model → Bulbul v3 (text-to-speech)`
+
+The Bubble screens and workflow are a concept/demo showcase and are separate from the Sarvam Code IDE's existing chat interface.
