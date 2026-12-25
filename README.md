@@ -4,101 +4,296 @@
 [![Latest Release](https://img.shields.io/github/v/release/Sameer336s/sarvam-code)](https://github.com/Sameer336s/sarvam-code/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-Android coding workspace running **OpenCode** with **Sarvam AI** models and bundled Sarvam Tools MCP integration.
+**An Android coding workspace that runs entirely on your phone — OpenCode agent, a real terminal, a browser, a code editor, and every Sarvam AI model behind one API key.**
 
-Modified from [AntiGem](https://github.com/antigem/antigem) (GPL-3.0; see [LICENSE](LICENSE)).
-
----
-
-## Download & Install
-
-Grab the latest Android APK from **[GitHub Releases](https://github.com/Sameer336s/sarvam-code/releases/latest)**:
-
-- **File:** `SarvamCode-v3.0.0-beta.5-debug.apk`
-- **Package ID:** `ai.sarvamc` (installs side-by-side with earlier `opencode-sarvam` builds)
-- **Requirements:** Android 7.0+ (API 24+), `arm64-v8a` / `armeabi-v7a`
-
-### Quick Start
-1. Install the APK on your Android device.
-2. Inside the app, install OpenCode.
-3. Open **Settings → OpenCode → Providers → Sarvam AI** and paste your API key from `dashboard.sarvam.ai`.
-4. (Optional) Enable **Settings → WebView Extensions → Sarvam Tools**, then add **Settings → MCP → Custom AntiGem Plugin MCP → Sarvam Tools** to use Sarvam speech, translation, document, and agent tools inside chat.
+Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0).
 
 ---
 
-## Key Changes from AntiGem
-- OpenCode is the sole agent in the workspace
-- Added Sarvam Code agents (coding and non-coding)
-- Default model set to `sarvam-105b`
-- App name set to **Sarvam Code** with package ID `ai.sarvamc`
-- Restored `buildSrc` Gradle helpers so CI and local builds work from a clean clone
+## Table of contents
+
+- [Problem statement](#problem-statement)
+- [Solution](#solution)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Technology stack](#technology-stack)
+- [Sarvam product integrations](#sarvam-product-integrations)
+- [Supported Sarvam models](#supported-sarvam-models)
+- [Supported languages](#supported-languages)
+- [Install](#install)
+- [Configuration](#configuration)
+- [API documentation](#api-documentation)
+- [Build from source](#build-from-source)
+- [Testing](#testing)
+- [Roadmap](#roadmap)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
-## Supported Sarvam Models
+## Problem statement
 
-The bundled **Sarvam Tools** plugin (`extensions/sarvam-tools`) saves your API key to `~/.antigem_bridge/opencode/sarvam_api_key`. The bridge reads that key and exposes a **Sarvam Code** provider on `https://api.sarvam.ai/v2` (OpenAI-compatible):
+Most coding assistants assume a laptop: a cloud IDE tab, a desktop terminal, a VS Code extension.
+On a phone there is no such thing — you can chat with a model in a browser, but you cannot
+*run* the code, edit a project, or use that assistant inside your repo. And for Indian
+developers, almost none of those tools speak Hindi, Tamil, Telugu or Hinglish properly.
 
-| Model | ID |
+## Solution
+
+**Sarvam Code** turns an Android phone into a complete, offline-capable coding workspace:
+
+- an **OpenCode** coding agent runs inside the app and edits real project files,
+- a **Termux terminal**, a **built-in browser**, a **code editor** and **git** are built in,
+- the **Sarvam AI** model family (Sarvam 105B, Token Factory open-weight models, Sarvam Prism,
+  Saaras, Bulbul, Dictate, Mayura / Sarvam Translate, Document AI, Voice Agents, Content Studio,
+  Cowork) is available to the agent as tools **and** to you as chat models,
+- everything is driven by **your own Sarvam API key** — no server of ours, no account, no telemetry.
+
+## Features
+
+- **OpenCode agent in the phone** — the sole coding agent in the workspace; it can read, write and run code in your project.
+- **Full terminal** — Termux terminal emulator bundled, with extra keys, font and colour support.
+- **Built-in browser** — open docs, preview a local site, upload files, with WebView extensions.
+- **Code editor + git client** — edit files, review diffs, commit and push.
+- **Sarvam chat models in the model picker** — every Sarvam chat model (see the table below) appears next to the built-in providers.
+- **14 Sarvam tools (MCP)** — speech, translation, documents, dubbing, agents — callable from the agent's chat.
+- **Voice in and out** — Saaras speech-to-text, Bulbul text-to-speech and Dictate for clean dictation.
+- **Multilingual** — 22 Indian languages + English for speech-to-text, 11 for text-to-speech and translation.
+- **Your key stays on the phone** — the API key is stored in the app's private storage (`~/.antigem_bridge/opencode/sarvam_api_key`); nothing is hardcoded in the repo.
+- **Teams / group chats, mini-apps, checkpoint restore, accessibility** — inherited from AntiGem and kept working.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph Phone["Android phone — Sarvam Code (ai.sarvamc)"]
+        UI["Compose UI<br/>chat · editor · terminal · browser · settings"]
+        VM["ChatViewModel<br/>chat-engine"]
+        AG["OpenCode agent<br/>runs in the workspace"]
+        TERM["Termux terminal emulator"]
+        WEB["Built-in WebView browser"]
+        BR["agy_ide_bridge (Go)<br/>local bridge / MCP host"]
+        EXT["extensions/sarvam-tools<br/>worker.js — 14 MCP tools"]
+        KEY["Sarvam API key<br/>~/.antigem_bridge/opencode/sarvam_api_key"]
+        UI --> VM --> AG
+        AG --> BR
+        BR --> EXT
+        BR --> TERM
+        UI --> WEB
+        KEY --> BR
+        KEY --> EXT
+    end
+    EXT -->|"chat / decide / translate / tts / stt / dictate / doc-ai / dub / agents"| API["api.sarvam.ai"]
+    BR -->|"Sarvam Code provider (OpenAI-compatible /v2)"| API
+```
+
+**Flow**
+
+1. You type in the chat (or speak — Saaras / Dictate turns speech into text).
+2. The **OpenCode agent** decides what to do: answer, edit a file, or call a Sarvam tool.
+3. Tool calls go through the **Sarvam Tools MCP plugin** (`extensions/sarvam-tools/worker.js`) to `https://api.sarvam.ai`.
+4. Chat replies come from the **Sarvam Code provider** that the Go bridge registers with OpenCode — the model list is in `agy_ide_bridge/pkg/opencode/sarvam_models.go`.
+5. Code is edited and run in the **Termux terminal**; the **browser** previews the result.
+
+**Repository layout**
+
+| Path | What it is |
 | --- | --- |
-| Sarvam 105B | `sarvam-105b` |
-| Sarvam 105B Conversations | `sarvam-105b-conversations` |
-| GLM-5.3 / GLM-5.3 Flash | `glm5.3`, `glm5.3-flash` |
-| Gemma 4 31B | `gemma4` |
-| DeepSeek V4.1 Flash 1017 / 1214 | `deepseekv4.1-flash-1017`, `deepseekv4.1-flash-1214` |
-| DeepSeek V4 Pro | `deepseekv4-pro` |
-| Kimi K3.1 Pro | `kimi-k3.1-pro` |
-| Qwen 3.8 27B | `qwen38-27b` |
-| Clef (Sarvam Prism decisions) | `clef` |
+| `app/` | Android app (Kotlin, Jetpack Compose), package `ai.sarvamc` |
+| `chat-engine/`, `chat-models/` | chat backends, model/agent domain models (`AgentKind`, etc.) |
+| `agy_ide_bridge/` | Go bridge: OpenCode provider config, Sarvam model list, MCP host |
+| `extensions/sarvam-tools/` | Sarvam Tools plugin — `worker.js`, `manifest.json`, skill doc |
+| `extensions/google-flow/` | Google Flow extension |
+| `termux-terminal-emulator/`, `termux-am/` | bundled Termux terminal and Android terminal API |
+| `i18n-core/`, `netcap/`, `pet-engine/`, `wire-proto/` | i18n strings, network capture, pet engine, wire protocol |
+| `.github/workflows/build-apk.yml` | CI: builds the debug APK on every push |
 
----
+## Technology stack
 
-## Bundled Sarvam Tools (MCP)
-
-| Tool | Description |
+| Layer | Used |
 | --- | --- |
-| `sarvam_set_api_key` | Save the Sarvam API key (also unlocks the Sarvam Code models above) |
-| `sarvam_status` | Show whether a key is saved and which models/tools are available |
-| `sarvam_chat` | Sarvam 105B, Conversations, Token Factory models, and Clef (Prism) |
-| `sarvam_decide` | Sarvam Prism Decisions API (yes/no, choice, score with probabilities) |
-| `sarvam_translate` | Mayura / Sarvam Translate |
-| `sarvam_tts` | Bulbul text-to-speech (saves WAV under `~/sarvam-audio/`) |
-| `sarvam_stt` | Saaras v4 speech-to-text (clips up to 30s) |
-| `sarvam_dictate` | Clean speech-to-text dictation (clips up to 30s) |
-| `sarvam_dictate_job` | Async dictation for recordings up to 1 hour |
-| `sarvam_document` | Document AI (Sarvam Vision): parse PDF/scans to Markdown or extract fields |
-| `sarvam_dub` | Content Studio dubbing for video/audio into Indian languages |
-| `sarvam_voice_clone` | Content Studio instant voice cloning |
-| `sarvam_agent` | Cowork (Sarvam Managed Agents): list, create, and chat with agents |
-| `sarvam_voice_agents` | Voice Agents (Samvaad): list workspace deployments/campaigns |
+| App | Kotlin 2.5, Jetpack Compose, Coroutines, kotlinx.serialization |
+| Build | Gradle 9.6.1, Android Gradle Plugin 9.5.1, JDK 21, `compileSdk 37.2`, `minSdk 24` |
+| Native / bridge | Go 1.26 (`agy_ide_bridge`), NDK 27.1.12297006 |
+| Agent | OpenCode |
+| Plugins | WebView extension (MV3 `worker.js`) exposing MCP tools |
+| AI | Sarvam AI REST APIs (`https://api.sarvam.ai`) |
+| CI | GitHub Actions (`build-apk.yml`, `main.yml`) |
 
-Products covered: **Sarvam 105B**, **Token Factory** (GLM, Gemma, DeepSeek, Kimi, Qwen), **Sarvam Prism**, **Saaras**, **Bulbul**, **Dictate**, **Mayura / Sarvam Translate**, **Document AI (Sarvam Vision)**, **Voice Agents**, **Content Studio** (dubbing, voice cloning), and **Cowork** (Managed Agents).
+## Sarvam product integrations
 
----
+Every integration below is a real HTTP call to the official Sarvam API — no mock buttons.
 
-## Building from Source
+| # | Sarvam product | Tool in the app | Endpoint |
+| --- | --- | --- | --- |
+| 1 | **Sarvam 105B** | `sarvam_chat` | `POST /v2/chat/completions` |
+| 2 | **Token Factory** (GLM, Gemma, DeepSeek, Kimi, Qwen) | `sarvam_chat` | `POST /v2/chat/completions` |
+| 3 | **Sarvam Prism** (decisions) | `sarvam_decide` | `POST /v2/systemone` |
+| 4 | **Saaras** (speech-to-text) | `sarvam_stt` | `POST /speech-to-text` |
+| 5 | **Bulbul** (text-to-speech) | `sarvam_tts` | `POST /text-to-speech` |
+| 6 | **Dictate** | `sarvam_dictate`, `sarvam_dictate_job` | `POST /v2/dictate`, `POST /v2/dictate/jobs` |
+| 7 | **Mayura / Sarvam Translate** | `sarvam_translate` | `POST /translate` |
+| 8 | **Document AI** (Sarvam Vision) | `sarvam_document` | `POST /doc-ai/v1/job/{parse,extract,…}` |
+| 9 | **Voice Agents** (Samvaad) | `sarvam_voice_agents` | Voice Agents API |
+| 10 | **Content Studio** (dubbing, voice cloning) | `sarvam_dub`, `sarvam_voice_clone` | dubbing / voice-clone jobs |
+| 11 | **Cowork** (Sarvam Managed Agents) | `sarvam_agent` | Managed Agents API |
+
+Plus **Embeddings** (`embeddinggemma-2`, `POST /v2/embeddings`) — see the model table.
+
+All 14 tools are declared in `extensions/sarvam-tools/manifest.json` and implemented in
+`extensions/sarvam-tools/worker.js`.
+
+## Supported Sarvam models
+
+Live list from `GET https://api.sarvam.ai/v2/models` (25 Dec 2026). Chat models are registered
+with OpenCode as the **Sarvam Code** provider by `agy_ide_bridge/pkg/opencode/sarvam_models.go`.
+
+| Model | ID | Context | Images |
+| --- | --- | --- | --- |
+| Sarvam 105B | `sarvam-105b` | 128K | — |
+| Sarvam 105B Conversations | `sarvam-105b-conversations` | 32K | — |
+| GLM 5.3 | `glm5.3` | 1M | — |
+| GLM 5.3 Flash | `glm5.3-flash` | 1M | ✓ |
+| Gemma 4 31B | `gemma4` | 256K | ✓ |
+| DeepSeek V4.1 Flash 1017 | `deepseekv4.1-flash-1017` | 1M | ✓ |
+| DeepSeek V4.1 Flash 1017 Interactive | `deepseekv4.1-flash-1017-interactive` | 1M | ✓ |
+| DeepSeek V4.1 Flash 1214 | `deepseekv4.1-flash-1214` | 1M | ✓ |
+| DeepSeek V4 Pro | `deepseekv4-pro` | 1M | — |
+| Kimi K3.1 Pro | `kimi-k3.1-pro` | 1M | ✓ |
+| Qwen 3.8 27B | `qwen38-27b` | 256K | ✓ |
+| Clef (Prism decisions) | `clef` | 64K | — |
+| Sarvam Prism | `sarvam-prism` | 32K | — |
+| EmbeddingGemma 2 | `embeddinggemma-2` | 8K | — |
+
+Speech and language models: **Saaras v4** (speech-to-text), **Bulbul v3** (text-to-speech,
+speakers `shubh` / `roopa`), **Mayura v1** / **sarvam-translate** (translation),
+**Dictate v1** (dictation), **Sarvam Vision v1** (Document AI).
+
+## Supported languages
+
+| Capability | Languages |
+| --- | --- |
+| Speech-to-text (Saaras v4) | 22 Indian languages + English — auto-detected |
+| Text-to-speech (Bulbul v3) | 11: Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, English |
+| Translation (Mayura) | the same 11 languages |
+| Chat (Sarvam 105B) | 10 Indian languages + English, native script or code-mixed |
+
+Language codes follow the Sarvam docs (`hi-IN`, `bn-IN`, `ta-IN`, `te-IN`, `mr-IN`, `gu-IN`,
+`kn-IN`, `ml-IN`, `pa-IN`, `od-IN`, `en-IN`).
+
+## Install
+
+**From GitHub Releases** (recommended)
+
+1. Open [Releases](https://github.com/Sameer336s/sarvam-code/releases/latest) and download the APK
+   (`SarvamCode-*-debug.apk`).
+2. Allow *Install unknown apps* for your browser / file manager.
+3. Install, then open **Sarvam Code**.
+
+Requirements: Android 7.0+ (API 24+), `arm64-v8a` / `armeabi-v7a`, internet.
+
+## Configuration
+
+1. Get a Sarvam API key from [dashboard.sarvam.ai](https://dashboard.sarvam.ai) → **API keys** → create.
+2. In the app: **Settings → OpenCode → Providers → Sarvam AI**, paste the key.
+   (Or open the **Sarvam Tools** extension and call `sarvam_set_api_key`.)
+3. Pick a Sarvam model in the chat's model picker — the list comes from the bridge's model table.
+4. (Optional) **Settings → WebView Extensions → Sarvam Tools** → enable it, then
+   **Settings → MCP → Custom AntiGem Plugin MCP → Sarvam Tools** to give the agent the 14 Sarvam tools.
+
+The key is stored only on the phone: `~/.antigem_bridge/opencode/sarvam_api_key`. It is never
+written to the repository and never sent anywhere except `api.sarvam.ai`.
+
+## API documentation
+
+The tools and the endpoints they call:
+
+| Tool | Inputs | Endpoint |
+| --- | --- | --- |
+| `sarvam_status` | — | reports whether a key is saved and which models/tools are available |
+| `sarvam_set_api_key` | `api_key` | saves the key for every Sarvam tool and the Sarvam Code provider |
+| `sarvam_chat` | `messages`, `model` (default `sarvam-105b`) | `POST /v2/chat/completions` |
+| `sarvam_decide` | `state`, `questions` (noul / choice / score), `model` (`sarvam-prism` or `clef`) | `POST /v2/systemone` |
+| `sarvam_translate` | `input`, `target_language_code`, `source_language_code` | `POST /translate` |
+| `sarvam_tts` | `text`, `language_code`, `speaker` | `POST /text-to-speech` → saves a WAV under `~/sarvam-audio/` |
+| `sarvam_stt` | `audio_path` (≤ 30 s) | `POST /speech-to-text` |
+| `sarvam_dictate` | `audio_path` (≤ 30 s) | `POST /v2/dictate` |
+| `sarvam_dictate_job` | `audio_path` (≤ 1 h) | `POST /v2/dictate/jobs` → poll `GET /v2/dictate/jobs/{id}` |
+| `sarvam_document` | `file_path`, `action` = parse / extract | `POST /doc-ai/v1/job/{action}` → status → results |
+| `sarvam_dub` | `file_path`, `target_languages` | dubbing job |
+| `sarvam_voice_clone` | `action` = create / list | voice-clone job |
+| `sarvam_agent` | `action` = list / create / chat | Cowork (Managed Agents) |
+| `sarvam_voice_agents` | `action`, workspace `org_id` | Voice Agents API |
+
+Auth header: `api-subscription-key: <YOUR_KEY>` (Bearer also accepted). Errors from Sarvam are
+returned as the API's own message (401/403 key, 402 credits, 429 rate limit).
+
+Official docs: <https://docs.sarvam.ai>
+
+## Build from source
 
 ### Prerequisites
+
 - **JDK 21**
-- **Android SDK** Platform `37.2` and Build-Tools `37.0.0`
+- **Android SDK** platform `37.2` and build-tools `37.0.0`
 - **NDK** `27.1.12297006`
 - **Go** `1.26.12+`
 
-### Build Debug APK
+### Build the debug APK
+
 ```bash
 chmod +x gradlew
 ./gradlew :app:assembleDebug -PappId=ai.sarvamc -PappName="Sarvam Code"
 ```
+
 Output: `app/build/outputs/apk/debug/antiGem-debug.apk`
 
-You can also run the **Build APK** workflow from the **Actions** tab on GitHub.
+You can also run the **Build APK** workflow from the **Actions** tab on GitHub — it builds on
+every push to `main`, on tags `v*` and on pull requests.
 
----
+## Testing
+
+```bash
+# unit tests of the app module (118 *Test*.kt files)
+./gradlew :app:testDebugUnitTest
+
+# the Go bridge
+cd agy_ide_bridge && go test ./...
+```
+
+Manual smoke test after installing:
+
+1. Save the API key → `sarvam_status` shows the models and tools.
+2. Chat with `sarvam-105b` and with a Token Factory model (e.g. `gemma4`).
+3. `sarvam_translate`: Hindi → Tamil; `sarvam_tts`: speak the reply; `sarvam_stt`: transcribe a 10 s clip.
+4. `sarvam_decide`: a yes/no question; `sarvam_document`: parse a PDF; `sarvam_dictate`: a short clip.
+
+## Screenshots
+
+> Add the phone screenshots here (chat with a Sarvam model, terminal, editor, Sarvam Tools list).
+> No screenshots are committed yet — the repository does not contain any.
+
+## Demo video
+
+> Add the demo video link here once recorded. No demo video is published yet.
+
+## Roadmap
+
+- [ ] Record the demo video (setup → chat → tool calls → terminal → edit → run).
+- [ ] Screenshots in the README.
+- [ ] One-tap "try all Sarvam tools" demo chat.
+- [ ] Offline fallback: on-device models (LiteRT-LM) when there is no network.
+- [ ] Streaming responses for `sarvam_chat`.
+- [ ] Save chat transcripts and tool outputs to Markdown for sharing.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please keep changes focused and verify that `:app:assembleDebug` compiles cleanly before opening a PR.
+Issues and pull requests are welcome. Please keep changes focused and verify that
+`:app:assembleDebug` compiles cleanly before opening a PR.
 
 ## License
 
-Licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE) for details.
+Licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](LICENSE).
+
+Sarvam Code is a modified fork of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0).
+Sarvam AI APIs are used under the Sarvam AI terms of use.
