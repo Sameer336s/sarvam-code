@@ -8,6 +8,17 @@
 
 Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0).
 
+**10 Indian languages + English** in chat, voice replies and translation · speech-to-text in **22 Indian languages + English**
+
+## Quick links
+
+| | |
+| --- | --- |
+| Download the app | [SarvamCode APK (release v1.0)](https://github.com/Sameer336s/sarvam-code/releases/download/v1.0/SarvamCode-v3.0.0-beta.5-debug.apk) |
+| Web playground | [Run or deploy Sarvam Studio](sarvam-studio-web/README.md) · [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Sameer336s/sarvam-code) |
+| Screenshots | [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961) |
+| Bubble companion app | [Source and APK](https://github.com/Sameer336s/Bubble) · [Demo video](https://x.com/SamirSayyadx/status/2136322411591324010) |
+
 ---
 
 ## Table of contents
@@ -20,6 +31,8 @@ Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.c
 - [Sarvam product integrations](#sarvam-product-integrations)
 - [Supported Sarvam models](#supported-sarvam-models)
 - [Supported languages](#supported-languages)
+- [Screenshots and demo](#screenshots-and-demo)
+- [Bubble companion app](#bubble--floating-sarvam-ai-assistant)
 - [Install](#install)
 - [Configuration](#configuration)
 - [API documentation](#api-documentation)
@@ -173,15 +186,28 @@ speakers `shubh` / `roopa`), **Mayura v1** / **sarvam-translate** (translation),
 
 ## Supported languages
 
-| Capability | Languages |
-| --- | --- |
-| Speech-to-text (Saaras v4) | 22 Indian languages + English — auto-detected |
-| Text-to-speech (Bulbul v3) | 11: Hindi, Bengali, Gujarati, Kannada, Malayalam, Marathi, Odia, Punjabi, Tamil, Telugu, English |
-| Translation (Mayura) | the same 11 languages |
-| Chat (Sarvam 105B) | 10 Indian languages + English, native script or code-mixed |
+| Language | Native name | Code |
+| --- | --- | --- |
+| Hindi | हिन्दी | `hi-IN` |
+| Bengali | বাংলা | `bn-IN` |
+| Tamil | தமிழ் | `ta-IN` |
+| Telugu | తెలుగు | `te-IN` |
+| Marathi | मराठी | `mr-IN` |
+| Gujarati | ગુજરાતી | `gu-IN` |
+| Kannada | ಕನ್ನಡ | `kn-IN` |
+| Malayalam | മലയാളം | `ml-IN` |
+| Punjabi | ਪੰਜਾਬੀ | `pa-IN` |
+| Odia | ଓଡ଼ିଆ | `od-IN` |
+| English (India) | English | `en-IN` |
 
-Language codes follow the Sarvam docs (`hi-IN`, `bn-IN`, `ta-IN`, `te-IN`, `mr-IN`, `gu-IN`,
-`kn-IN`, `ml-IN`, `pa-IN`, `od-IN`, `en-IN`).
+| Capability | Coverage |
+| --- | --- |
+| Chat (Sarvam 105B) | the 10 Indian languages above + English, native script, romanized or code-mixed |
+| Text-to-speech (Bulbul v3) | the same 11 |
+| Translation (Mayura) | the same 11 |
+| Speech-to-text (Saaras v4) | 22 Indian languages + English, auto-detected |
+
+Sources: Sarvam docs for [supported languages](https://docs.sarvam.ai/api/getting-started/supported-languages) and [models](https://docs.sarvam.ai/api/getting-started/models). Other chat models in the picker have their own language coverage.
 
 ## Install
 
@@ -270,18 +296,17 @@ Manual smoke test after installing:
 3. `sarvam_translate`: Hindi → Tamil; `sarvam_tts`: speak the reply; `sarvam_stt`: transcribe a 10 s clip.
 4. `sarvam_decide`: a yes/no question; `sarvam_document`: parse a PDF; `sarvam_dictate`: a short clip.
 
-## Screenshots
+## Screenshots and demo
 
-[all screenshot on X](https://x.com/SamirSayyadx/status/2136458035283533961?M5=VzR3RVp2lz0QuUlNAv4&s=19)
+- [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961)
+- [Bubble demo video on X](https://x.com/SamirSayyadx/status/2136322411591324010)
 
-## Demo video
-
-> Add the demo video link here once recorded. No demo video is published yet.
+A demo video of the Sarvam Code IDE itself has not been published yet.
 
 ## Roadmap
 
 - [ ] Record the demo video (setup → chat → tool calls → terminal → edit → run).
-- [ ] Screenshots in the README.
+- [ ] Screenshots embedded in the README.
 - [ ] One-tap "try all Sarvam tools" demo chat.
 - [ ] Offline fallback: on-device models (LiteRT-LM) when there is no network.
 - [ ] Streaming responses for `sarvam_chat`.
@@ -302,23 +327,19 @@ Sarvam AI APIs are used under the Sarvam AI terms of use.
 
 ## Bubble — Floating Sarvam AI Assistant
 
-Bubble is a planned Android floating assistant that stays above other apps. Tap the floating bubble to open a compact mini-chat without leaving the current screen.
+[Bubble](https://github.com/Sameer336s/Bubble) is a companion Android app (v1.0.1, Android 8.0+, MIT) in its own repository. A floating bubble sits above any app; tap it to type or talk in a mini-chat.
 
-### Demo video
+[Source and APK](https://github.com/Sameer336s/Bubble) · [Demo video](https://x.com/SamirSayyadx/status/2136322411591324010)
 
-[Watch the Bubble app demo on X](https://x.com/SamirSayyadx/status/2136322411591324010?s=19)
+**What v1.0.1 does**
 
-### Concept and interaction
+- Drag to move, tap to open the mini-chat, long-press to stop.
+- Text chat, push-to-talk or hands-free voice, optional spoken replies.
+- Pipeline: `mic / typing → Saaras v4 → sarvam-105b-conversations → Bulbul v3`
+- Your Sarvam API key is entered in the app and kept in its private preferences.
 
-- **Floating overlay:** drag the bubble to reposition it; tap to open the mini-chat.
-- **Mini-chat:** type a message or use the microphone, then send it without switching apps.
-- **Quick actions:** Ye samjhao, Translate, Summary, Doc padho, Haan/Na, and Yaad hai?
-- **Voice modes:** push-to-talk or hands-free, with an option to enable spoken replies.
-- **Permissions:** Android overlay and microphone permissions are required.
-- **API key:** use a Sarvam API key and keep it in app-private local storage; never commit keys to the repository.
+**Design sketch**
 
-### Proposed voice pipeline
+The sketch below is the design vision. The quick-action chips and the extra models shown in it are not in v1.0.1 yet.
 
-`Microphone / typing → Saaras v4 (speech-to-text) → Sarvam chat model → Bulbul v3 (text-to-speech)`
-
-The Bubble screens and workflow are a concept/demo showcase and are separate from the Sarvam Code IDE's existing chat interface.
+![Bubble main screen design sketch](docs/bubble-sketch.png)
