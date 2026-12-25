@@ -29,6 +29,10 @@ Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.c
 > **One-line pitch:** An Android-first, multilingual AI coding workspace that lets developers ask an agent to understand, edit and run real project code from a phone.  
 > **Suggested track fit:** **Stop Procrastinating** — the agent helps turn a coding task into executed work instead of leaving it as a chat response. Choose the final track that best matches the submission you actually make.
 
+### Hackathon context
+
+See the [official Sarvam Year-End Hackathon page](https://www.sarvam.ai/year-end-hackathon) for the current tracks, submission instructions and updates. The official page says the public leaderboard contributes **10%** of the final score, while judges review submissions for the remaining **90%**. That makes a clear, working demo and reproducible setup especially important.
+
 ### Why this project matters
 
 Most AI coding workflows are designed around a laptop. Sarvam Code brings an agentic development loop to Android: ask for a change, let the OpenCode agent work with project files, run commands in the terminal, and inspect the result in the built-in browser. Sarvam's Indian-language, speech and document capabilities extend that workflow beyond English-only text chat.
