@@ -3,6 +3,7 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/Sameer336s/sarvam-code)](https://github.com/Sameer336s/sarvam-code/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
+[![Build APK](https://github.com/Sameer336s/sarvam-code/actions/workflows/build-apk.yml/badge.svg)](https://github.com/Sameer336s/sarvam-code/actions/workflows/build-apk.yml)
 
 **An Android-first AI development workspace that brings an OpenCode coding agent, terminal, browser, code editor and Sarvam AI models together on one phone.**
 
@@ -50,7 +51,9 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 
 ### Demo assets
 
+- [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
 - [Sarvam Code screenshots](https://x.com/SamirSayyadx/status/2136458035283533961)
+- [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
 - [Bubble companion app demo video](https://x.com/SamirSayyadx/status/2136322411591324010) — this is the floating assistant companion, not a recording of the IDE workflow.
 - [Bubble source repository](https://github.com/Sameer336s/Bubble)
 
