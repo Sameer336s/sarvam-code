@@ -17,7 +17,7 @@ Built for the **Sarvam Year-End Hackathon** (GPL-3.0), with a focus on making ag
 | --- | --- |
 | Download the app | [Get the latest APK from GitHub Releases](https://github.com/Sameer336s/sarvam-code/releases/latest) |
 | Web playground | [Run or deploy Sarvam Studio](sarvam-studio-web/README.md) · [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Sameer336s/sarvam-code) |
-| Demo video | [Watch Sarvam Code overview](sarvam-code-overview.mp4) |
+| Demo video | [Watch Sarvam Code overview](https://x.com/SamirSayyadx/status/2136545445954683265?SJ=q6YSfTW_MAkBXVdemm0&s=19) |
 | Screenshots | [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961) |
 
 ---
