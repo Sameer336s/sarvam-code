@@ -6,7 +6,7 @@ This guide is the shortest reproducible path from a fresh Android install to a r
 
 Sarvam Code is an Android-first development workspace. It combines a Compose-based Android UI with an OpenCode coding agent, a Go workspace bridge, a Termux terminal, a WebView browser, and a Sarvam Tools MCP extension.
 
-![Sarvam Code architecture sketch](SARVAM-CODE-SKETCH-URL)
+![Sarvam Code architecture sketch](sarvam-code-architecture.svg)
 
 ## 2. System flow
 
