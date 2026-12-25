@@ -44,4 +44,4 @@ Only claim the operations that the app successfully completes during the recordi
 
 ## Known presentation gap
 
-The repository currently links screenshots and the separate Bubble companion-app demo. A dedicated end-to-end Sarvam Code IDE recording should be added when it has been captured and verified. The Bubble video is not a substitute for an IDE demo.
+The repository currently links Sarvam Code screenshots. A dedicated end-to-end Sarvam Code IDE recording should be added when it has been captured and verified.
