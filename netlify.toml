@@ -2,6 +2,11 @@
   publish = "sarvam-studio-web/public"
   functions = "sarvam-studio-web/netlify/functions"
 
+[build.environment]
+  # PORT is a common, non-sensitive number that also appears in docs and source.
+  # Skip only this key; SARVAM_API_KEY is still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "PORT"
+
 [functions]
   node_bundler = "esbuild"
 
