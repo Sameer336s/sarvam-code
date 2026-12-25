@@ -1,0 +1,11 @@
+[build]
+  publish = "sarvam-studio-web/public"
+  functions = "sarvam-studio-web/netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200

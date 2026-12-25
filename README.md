@@ -56,6 +56,7 @@ developers, almost none of those tools speak Hindi, Tamil, Telugu or Hinglish pr
 - **Built-in browser** — open docs, preview a local site, upload files, with WebView extensions.
 - **Code editor + git client** — edit files, review diffs, commit and push.
 - **Sarvam chat models in the model picker** — every Sarvam chat model (see the table below) appears next to the built-in providers.
+- **Sarvam Studio web playground** — a lightweight browser chat for all 11 Sarvam chat models; see [`sarvam-studio-web/`](sarvam-studio-web/README.md).
 - **14 Sarvam tools (MCP)** — speech, translation, documents, dubbing, agents — callable from the agent's chat.
 - **Voice in and out** — Saaras speech-to-text, Bulbul text-to-speech and Dictate for clean dictation.
 - **Multilingual** — 22 Indian languages + English for speech-to-text, 11 for text-to-speech and translation.
@@ -102,6 +103,7 @@ flowchart TB
 | `app/` | Android app (Kotlin, Jetpack Compose), package `ai.sarvamc` |
 | `chat-engine/`, `chat-models/` | chat backends, model/agent domain models (`AgentKind`, etc.) |
 | `agy_ide_bridge/` | Go bridge: OpenCode provider config, Sarvam model list, MCP host |
+| `sarvam-studio-web/` | Optional Node.js web playground for Sarvam chat models |
 | `extensions/sarvam-tools/` | Sarvam Tools plugin — `worker.js`, `manifest.json`, skill doc |
 | `extensions/google-flow/` | Google Flow extension |
 | `termux-terminal-emulator/`, `termux-am/` | bundled Termux terminal and Android terminal API |
