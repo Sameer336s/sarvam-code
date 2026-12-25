@@ -88,4 +88,4 @@ Use a tiny project that can be understood at a glance. Record the phone screen w
 
 ## 7. Honest demo status
 
-The Bubble companion application is a separate floating assistant app. Its demo video is not a Sarvam Code IDE walkthrough and should not be presented as one. Replace this note after publishing a dedicated recording of the actual Sarvam Code build.
+A dedicated Sarvam Code IDE walkthrough is not yet published. Replace this note after publishing a verified recording of the actual Sarvam Code build.
