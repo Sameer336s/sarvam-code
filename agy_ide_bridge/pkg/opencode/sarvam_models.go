@@ -6,9 +6,10 @@ import (
 	"strings"
 )
 
-// Sarvam Code: Sarvam's chat models (Sarvam 105B, the Token Factory open-weight models and Sarvam Prism) offered to
+// Sarvam Code: Sarvam's chat models (Sarvam 105B and the Token Factory open-weight models) offered to
 // OpenCode as one provider, so they show up in the app's model picker next to the built-in ones. They all answer on
-// the OpenAI-compatible /v2 Chat Completions endpoint. The key is the Sarvam API key the Sarvam Tools plugin saves
+// the OpenAI-compatible /v2 Chat Completions endpoint. Decision models (Sarvam Prism, Clef) do not: they are
+// reached through the plugin's sarvam_decide tool. The key is the Sarvam API key the Sarvam Tools plugin saves
 // (sarvam_api_key in the bridge data folder); without one the provider is left out of the config.
 
 func (m *Manager) sarvamKeyPath() string { return filepath.Join(m.dataDir(), "sarvam_api_key") }
@@ -44,7 +45,6 @@ var sarvamChatModels = []sarvamModel{
 	{"deepseekv4-pro", "DeepSeek V4 Pro (Token Factory)", 1048576, false},
 	{"kimi-k3.1-pro", "Kimi K3.1 Pro (Token Factory)", 1048576, true},
 	{"qwen38-27b", "Qwen 3.8 27B (Token Factory)", 262144, true},
-	{"clef", "Clef (Sarvam Prism decisions)", 65536, true},
 }
 
 // sarvamProvider is the OpenCode config entry for the Sarvam Code provider.

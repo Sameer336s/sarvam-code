@@ -18,8 +18,51 @@ const CHAT_MODELS = [
   'sarvam-105b', 'sarvam-105b-conversations',
   'glm5.3', 'glm5.3-flash', 'gemma4',
   'deepseekv4.1-flash-1017', 'deepseekv4.1-flash-1214', 'deepseekv4-pro',
-  'kimi-k3.1-pro', 'qwen38-27b', 'clef',
+  'kimi-k3.1-pro', 'qwen38-27b',
 ];
+
+// English + the 10 Indian languages that Sarvam 105B, Mayura and Bulbul all support.
+const CORE_LANGUAGES = {
+  english: 'en-IN', hindi: 'hi-IN', bengali: 'bn-IN', tamil: 'ta-IN', telugu: 'te-IN', gujarati: 'gu-IN',
+  kannada: 'kn-IN', malayalam: 'ml-IN', marathi: 'mr-IN', punjabi: 'pa-IN', odia: 'od-IN',
+};
+
+// Accepts "Marathi", "mr" or "mr-IN"; anything else is passed through for the API to check.
+function languageCode(value) {
+  const v = String(value || '').trim();
+  const low = v.toLowerCase();
+  if (CORE_LANGUAGES[low]) return CORE_LANGUAGES[low];
+  const match = Object.values(CORE_LANGUAGES).find((c) => c.toLowerCase() === low || c.slice(0, 2) === low);
+  return match || v;
+}
+
+const REQUEST_TIMEOUT_MS = 120000;
+const MAX_ATTEMPTS = 3;
+const STATUS_HINTS = {
+  401: 'Check the API key (sarvam_set_api_key).',
+  403: 'The key was refused. Check the API key and that your account has access.',
+  429: 'Rate limit or credits exhausted. Wait, or check your balance at dashboard.sarvam.ai.',
+  503: 'Sarvam is busy. Try again shortly.',
+};
+
+// 429 and 503 mean the request was not processed, so any method may be sent again. Network errors and other
+// 5xx are retried only for GET: a repeated POST could create (and bill) a second job.
+async function send(url, init) {
+  const isGet = init.method === 'GET';
+  for (let attempt = 1; ; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, Object.assign({signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)}, init));
+    } catch (e) {
+      if (isGet && attempt < MAX_ATTEMPTS) { await sleep(1000 * attempt); continue; }
+      const why = e && e.name === 'TimeoutError' ? 'timed out' : 'failed (' + ((e && e.message) || e) + ')';
+      throw new Error('Request to Sarvam ' + why + '. Check the internet connection and try again.');
+    }
+    const retry = res.status === 429 || res.status === 503 || (isGet && res.status >= 500);
+    if (!retry || attempt >= MAX_ATTEMPTS) return res;
+    await sleep(1000 * attempt);
+  }
+}
 
 const MIME = {
   wav: 'audio/wav', mp3: 'audio/mpeg', m4a: 'audio/mp4', aac: 'audio/aac', ogg: 'audio/ogg', opus: 'audio/opus',
@@ -81,9 +124,9 @@ async function request(url, key, method, body, extraHeaders) {
     h['Content-Type'] = 'application/json';
     payload = JSON.stringify(body);
   }
-  const res = await fetch(url, {method: method || 'GET', headers: h, body: payload});
+  const res = await send(url, {method: method || 'GET', headers: h, body: payload});
   const text = await res.text();
-  if (!res.ok) throw new Error('Sarvam ' + url.replace(API, '').slice(0, 120) + ' answered ' + res.status + ': ' + text.slice(0, 600));
+  if (!res.ok) throw new Error('Sarvam ' + url.replace(API, '').slice(0, 120) + ' answered ' + res.status + ': ' + text.slice(0, 600) + (STATUS_HINTS[res.status] ? ' ' + STATUS_HINTS[res.status] : ''));
   if (!text) return {};
   try { return JSON.parse(text); } catch (e) { return {raw: text}; }
 }
@@ -166,12 +209,16 @@ async function translate(args) {
   const input = typeof args.input === 'string' ? args.input : '';
   if (!input.trim()) throw new Error('input is required');
   if (!args.target_language_code) throw new Error('target_language_code is required, e.g. hi-IN');
-  const body = {
-    input,
-    source_language_code: args.source_language_code || 'auto',
-    target_language_code: args.target_language_code,
-    model: args.model || 'mayura:v1',
-  };
+  const source = args.source_language_code ? languageCode(args.source_language_code) : 'auto';
+  const target = languageCode(args.target_language_code);
+  // Mayura covers the core languages only; the other scheduled languages need Sarvam Translate.
+  const core = Object.values(CORE_LANGUAGES);
+  const extended = !core.includes(target) || (source !== 'auto' && !core.includes(source));
+  const model = args.model || (extended ? 'sarvam-translate:v1' : 'mayura:v1');
+  if (model === 'sarvam-translate:v1' && source === 'auto') {
+    throw new Error('source_language_code is required with sarvam-translate:v1 (used for languages outside the core 11)');
+  }
+  const body = {input, source_language_code: source, target_language_code: target, model};
   if (args.mode) body.mode = args.mode;
   const data = await sarvamJson('/translate', key, body);
   return data.translated_text || JSON.stringify(data);
@@ -185,7 +232,7 @@ async function tts(args) {
   if (!text.trim()) throw new Error('text is required');
   if (!args.language_code) throw new Error('language_code is required, e.g. hi-IN');
   const model = args.model || 'bulbul:v4-flash';
-  const body = {text, language_code: args.language_code, model};
+  const body = {text, language_code: languageCode(args.language_code), model};
   if (args.speaker) body.speaker = args.speaker;
   const data = await sarvamJson('/text-to-speech', key, body);
   const audio = data && data.audios && data.audios[0];
@@ -203,7 +250,7 @@ async function stt(args) {
   const form = await fileForm(args.audio_path);
   form.append('model', 'saaras:v4');
   form.append('mode', args.mode || 'transcribe');
-  if (args.language_code) form.append('language_code', args.language_code);
+  if (args.language_code) form.append('language_code', languageCode(args.language_code));
   const data = await request(API + '/speech-to-text', key, 'POST', form);
   const out = [];
   if (data.transcript) out.push(data.transcript);
@@ -294,10 +341,10 @@ async function documentTool(args) {
     const st = await sarvamGet('/doc-ai/v1/job/' + encodeURIComponent(jobId) + '/status', key);
     if (['completed', 'partially_completed'].includes(st.status)) return {done: true, status: st.status};
     if (['failed', 'rejected'].includes(st.status)) return {done: true, error: 'job ' + st.status + ': ' + JSON.stringify(st).slice(0, 300)};
-    return {done: false, status: st.status || 'pending'};
+    return {done: false, state: st.status || 'pending'};
   }, maxWait(args, 120), 5000);
   if (out.error) throw new Error('Document AI ' + out.error);
-  if (!out.status) return 'Document AI job ' + jobId + ' is still ' + out.status + '. Call sarvam_document with job_id "' + jobId + '" and action "' + action + '" to read the result.';
+  if (!out.done) return 'Document AI job ' + jobId + ' is still ' + out.state + '. Call sarvam_document with job_id "' + jobId + '" and action "' + action + '" to read the result.';
 
   const res = await sarvamGet('/doc-ai/v1/job/' + encodeURIComponent(jobId) + '/results', key);
   if (action === 'extract') {

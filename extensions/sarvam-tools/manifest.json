@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "id": "sarvam-tools",
   "name": "Sarvam Tools",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Sarvam AI tools: Sarvam 105B and Token Factory chat, Sarvam Prism decisions, Saaras speech-to-text, Bulbul text-to-speech, Dictate, Mayura translation, Document AI, Content Studio dubbing and voice cloning, Voice Agents and Cowork agents.",
   "permissions": [
     "storage",
@@ -45,7 +45,7 @@
     },
     {
       "name": "sarvam_chat",
-      "description": "Chat with a Sarvam chat model: sarvam-105b (default), sarvam-105b-conversations, or a Token Factory model (glm5.3, glm5.3-flash, gemma4, deepseekv4.1-flash-1017, deepseekv4.1-flash-1214, deepseekv4-pro, kimi-k3.1-pro, qwen38-27b) or clef (Sarvam Prism decisions).",
+      "description": "Chat with a Sarvam chat model: sarvam-105b (default), sarvam-105b-conversations, or a Token Factory model (glm5.3, glm5.3-flash, gemma4, deepseekv4.1-flash-1017, deepseekv4.1-flash-1214, deepseekv4-pro, kimi-k3.1-pro, qwen38-27b).",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -88,7 +88,7 @@
           },
           "model": {
             "type": "string",
-            "description": "sarvam-prism (default) or clef (also reads images, via sarvam_chat)."
+            "description": "sarvam-prism (default) or clef (Provisioned Throughput access needed)."
           }
         },
         "required": [

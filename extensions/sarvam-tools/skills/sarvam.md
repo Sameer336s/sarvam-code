@@ -15,8 +15,8 @@ The `sarvam_*` tools call Sarvam's APIs with the user's Sarvam API key.
 
 ## Tools
 
-- `sarvam_chat {prompt, model?, system?, temperature?}` — Sarvam 105B (default `sarvam-105b`), `sarvam-105b-conversations` for dialogue, Token Factory models (`glm5.3`, `glm5.3-flash`, `gemma4`, `deepseekv4.1-flash-1017`, `deepseekv4.1-flash-1214`, `deepseekv4-pro`, `kimi-k3.1-pro`, `qwen38-27b`) and `clef` (Sarvam Prism decisions). Use it for an answer in an Indian language or a second opinion; the app's own model is usually better for coding.
-- `sarvam_decide {state, questions, model?}` — Sarvam Prism Decisions API. Every answer comes back as a probability, with no text to parse. Question types: `noul` (yes/no, answer `noul` is the probability of yes), `choice` (`criteria` maps option ID → description, 2-255 options), `score` (`criteria` is a list of levels, lowest first, 2-10). Ask several questions about the same `state` in one call. `model`: `sarvam-prism` (default) or `clef` (also reads images).
+- `sarvam_chat {prompt, model?, system?, temperature?}` — Sarvam 105B (default `sarvam-105b`), `sarvam-105b-conversations` for dialogue, Token Factory models (`glm5.3`, `glm5.3-flash`, `gemma4`, `deepseekv4.1-flash-1017`, `deepseekv4.1-flash-1214`, `deepseekv4-pro`, `kimi-k3.1-pro`, `qwen38-27b`). Use it for an answer in an Indian language or a second opinion; the app's own model is usually better for coding.
+- `sarvam_decide {state, questions, model?}` — Sarvam Prism Decisions API. Every answer comes back as a probability, with no text to parse. Question types: `noul` (yes/no, answer `noul` is the probability of yes), `choice` (`criteria` maps option ID → description, 2-255 options), `score` (`criteria` is a list of levels, lowest first, 2-10). Ask several questions about the same `state` in one call. `model`: `sarvam-prism` (default) or `clef` (needs Provisioned Throughput access).
 - `sarvam_translate {input, target_language_code, source_language_code?, model?, mode?}` — Mayura (`mayura:v1`, 11 languages, `auto` source, modes formal / modern-colloquial / classic-colloquial / code-mixed) or `sarvam-translate:v1` (all 22 scheduled languages, formal only, 2000 characters). Codes look like `hi-IN`, `ta-IN`, `en-IN`.
 - `sarvam_tts {text, language_code, speaker?, model?}` — Bulbul v4 Flash (`bulbul:v4-flash`, default speaker `shubh_enhi_ads`) or `bulbul:v3` (names such as `shubh`, `ritu`, `simran`). It saves a WAV under `~/sarvam-audio/` and returns the path; show the path to the user.
 - `sarvam_stt {audio_path, language_code?, mode?}` — Saaras v4 for an audio file of 30 seconds or less. `mode`: `transcribe` (default), `translate` (English), `verbatim`, `translit`, `codemix`.
@@ -32,6 +32,6 @@ The `sarvam_*` tools call Sarvam's APIs with the user's Sarvam API key.
 
 - Sarvam 105B and Token Factory models are chat models; for speech, translation and transcription use the matching tool instead of asking a chat model to do it.
 - `sarvam_stt` and `sarvam_dictate` take 30 seconds or less; use `sarvam_dictate_job` for a long recording.
-- `sarvam_decide` returns probabilities only: no temperature, no streaming, and Sarvam Prism does not read images (use `clef` through `sarvam_chat`).
+- `sarvam_decide` returns probabilities only: no temperature, no streaming, and Sarvam Prism does not read images (and `sarvam_decide` sends text only).
 - Dubbing, Document AI and Dictate jobs are asynchronous and billed per request; do not send the same request twice.
 - An error from the API names the status and message; report it to the user instead of retrying blindly.

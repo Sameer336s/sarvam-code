@@ -277,7 +277,7 @@ func (m *Manager) writeConfig() error {
 		}
 		providers[p.ID] = entry
 	}
-	// Sarvam Code: Sarvam 105B, the Token Factory models and Sarvam Prism under one provider (sarvam_models.go),
+	// Sarvam Code: Sarvam 105B and the Token Factory models under one provider (sarvam_models.go),
 	// once the Sarvam API key is saved by the Sarvam Tools plugin.
 	if _, taken := providers["sarvam-code"]; !taken {
 		if key := m.sarvamAPIKey(); key != "" {

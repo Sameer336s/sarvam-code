@@ -10,6 +10,46 @@ Modified from [AntiGem](https://github.com/antigem/antigem) (GPL-3.0; see [LICEN
 
 ---
 
+## Problem and Solution
+
+Most AI coding agents assume a laptop and an English-speaking developer. Many learners and developers in India work from an Android phone and think in their own language.
+
+Sarvam Code runs a coding agent on the phone itself, uses Sarvam 105B by default, and asks every bundled agent to reply in the language you write in. The Sarvam Tools plugin lets the agent call Sarvam's speech, translation and document APIs while it works.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[User on Android] --> APP[Sarvam Code app<br/>Kotlin / Compose]
+  APP --> BR[Local bridge<br/>Go]
+  BR --> OC[OpenCode agent]
+  OC -->|chat| SV2[api.sarvam.ai/v2<br/>Sarvam 105B, Token Factory]
+  OC -->|MCP| PL[Sarvam Tools plugin<br/>JavaScript]
+  PL --> API[Sarvam APIs<br/>Saaras, Bulbul, Translate,<br/>Prism, Document AI and more]
+```
+
+**Stack:** Kotlin and Jetpack Compose (app), Go (bridge), JavaScript (Sarvam Tools plugin), OpenCode (agent), GitHub Actions (APK build).
+
+## Languages
+
+The plugin accepts a language name (`Marathi`), a short code (`mr`) or a full code (`mr-IN`) for translation and speech.
+
+| Language | Code | Language | Code |
+| --- | --- | --- | --- |
+| Hindi | `hi-IN` | Kannada | `kn-IN` |
+| Bengali | `bn-IN` | Malayalam | `ml-IN` |
+| Tamil | `ta-IN` | Marathi | `mr-IN` |
+| Telugu | `te-IN` | Punjabi | `pa-IN` |
+| Gujarati | `gu-IN` | Odia | `od-IN` |
+
+English (`en-IN`) is also supported. Other scheduled languages can be translated with `sarvam-translate:v1` when you give the source language. The app's own menus are in English.
+
+Example prompts, with Sarvam Tools added:
+
+- "मेरे प्रोजेक्ट का README मराठी में अनुवाद करो" (translate the README into Marathi)
+- "Say 'build passed' in Tamil and save the audio"
+- "Transcribe ~/Download/note.m4a"
+
 ## Download & Install
 
 Grab the latest Android APK from **[GitHub Releases](https://github.com/Sameer336s/sarvam-code/releases/latest)**:
@@ -49,7 +89,8 @@ The bundled **Sarvam Tools** plugin (`extensions/sarvam-tools`) saves your API k
 | DeepSeek V4 Pro | `deepseekv4-pro` |
 | Kimi K3.1 Pro | `kimi-k3.1-pro` |
 | Qwen 3.8 27B | `qwen38-27b` |
-| Clef (Sarvam Prism decisions) | `clef` |
+
+`deepseekv4-pro` and `kimi-k3.1-pro` need access enabled for your organisation. Decision models (Sarvam Prism, Clef) are not chat models; use the `sarvam_decide` tool.
 
 ---
 
@@ -59,7 +100,7 @@ The bundled **Sarvam Tools** plugin (`extensions/sarvam-tools`) saves your API k
 | --- | --- |
 | `sarvam_set_api_key` | Save the Sarvam API key (also unlocks the Sarvam Code models above) |
 | `sarvam_status` | Show whether a key is saved and which models/tools are available |
-| `sarvam_chat` | Sarvam 105B, Conversations, Token Factory models, and Clef (Prism) |
+| `sarvam_chat` | Sarvam 105B, Conversations and Token Factory models |
 | `sarvam_decide` | Sarvam Prism Decisions API (yes/no, choice, score with probabilities) |
 | `sarvam_translate` | Mayura / Sarvam Translate |
 | `sarvam_tts` | Bulbul text-to-speech (saves WAV under `~/sarvam-audio/`) |
@@ -75,6 +116,28 @@ The bundled **Sarvam Tools** plugin (`extensions/sarvam-tools`) saves your API k
 Products covered: **Sarvam 105B**, **Token Factory** (GLM, Gemma, DeepSeek, Kimi, Qwen), **Sarvam Prism**, **Saaras**, **Bulbul**, **Dictate**, **Mayura / Sarvam Translate**, **Document AI (Sarvam Vision)**, **Voice Agents**, **Content Studio** (dubbing, voice cloning), and **Cowork** (Managed Agents).
 
 ---
+
+## Error Handling and Security
+
+- Requests time out after 120 seconds. Rate-limit (429) and busy (503) replies are retried up to 3 times.
+- Failed POSTs are not repeated after a network error, to avoid creating a billed job twice.
+- No API key is committed to this repository. Your key is stored on the device, in the plugin storage and the bridge data folder (unencrypted).
+- Text, audio and files you pass to a `sarvam_*` tool are sent to Sarvam's servers.
+
+## Testing
+
+```bash
+node --experimental-vm-modules --test app/src/test/browserextensions/*.test.mjs
+cd agy_ide_bridge && go test ./...
+```
+
+The Sarvam Tools tests stub the network: they check request shape, language codes and error handling, not the live API.
+
+## Roadmap
+
+- Voice input and spoken replies in the chat screen using Saaras and Bulbul
+- App menus in Indian languages
+- Demo video and screenshots
 
 ## Building from Source
 
