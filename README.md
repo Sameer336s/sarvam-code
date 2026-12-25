@@ -56,6 +56,7 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 ### Demo assets
 
 - [Complete hackathon setup and judge guide](docs/HACKATHON-SETUP.md)
+- [Hackathon score plan and execution checklist](docs/HACKATHON-SCORE-PLAN.md)
 - [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
 - [Sarvam Code architecture sketch](docs/sarvam-code-architecture.svg)
 - [Sarvam Code screenshots](https://x.com/SamirSayyadx/status/2136458035283533961)
