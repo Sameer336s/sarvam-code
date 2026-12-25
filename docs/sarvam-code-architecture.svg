@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1100" viewBox="0 0 1600 1100">
+<defs>
+ <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#d8d0c4" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#473a2d" flood-opacity=".12"/></filter>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#9a6332"/></marker>
+ <style>
+ .ink{fill:#29251f;font-family:Inter,Arial,sans-serif}.muted{fill:#6e665b;font-family:Inter,Arial,sans-serif}
+ .h{font-size:29px;font-weight:800;letter-spacing:1px}.sub{font-size:17px}.label{font-size:19px;font-weight:700}.small{font-size:15px}
+ .panel{fill:#fffdf8;stroke:#8f7d68;stroke-width:2.2}.gold{fill:#f4d9a0;stroke:#b78345;stroke-width:2}.amber{fill:#f8e5cd;stroke:#c8792c;stroke-width:2}
+ .line{fill:none;stroke:#9a6332;stroke-width:3;marker-end:url(#arrow)}.dash{fill:none;stroke:#9a6332;stroke-width:2.5;stroke-dasharray:8 7;marker-end:url(#arrow)}
+ </style>
+</defs>
+<rect width="1600" height="1100" fill="#f7f2e9"/><rect width="1600" height="1100" fill="url(#grid)" opacity=".55"/>
+<text x="72" y="72" class="ink h" font-size="42">SARVAM CODE</text>
+<text x="74" y="108" class="muted sub">ANDROID-FIRST • MULTILINGUAL • AGENTIC DEVELOPMENT WORKSPACE</text>
+<path d="M72 132H1528" stroke="#bda98e" stroke-width="2"/>
+<!-- phone frame -->
+<rect x="65" y="180" width="420" height="760" rx="38" fill="#29251f" filter="url(#shadow)"/>
+<rect x="82" y="198" width="386" height="724" rx="27" fill="#fbf8f2"/>
+<text x="275" y="238" text-anchor="middle" class="ink label">SARVAM CODE • ANDROID</text>
+<rect x="105" y="260" width="340" height="78" rx="12" class="gold"/>
+<text x="126" y="291" class="ink label">Chat + Voice</text><text x="126" y="316" class="muted small">Hindi • English • Indian languages</text>
+<rect x="105" y="358" width="160" height="95" rx="12" class="panel"/><text x="122" y="392" class="ink label">Project</text><text x="122" y="418" class="muted small">Files • Search</text><text x="122" y="439" class="muted small">Git • Diffs</text>
+<rect x="285" y="358" width="160" height="95" rx="12" class="panel"/><text x="302" y="392" class="ink label">Agent</text><text x="302" y="418" class="muted small">OpenCode</text><text x="302" y="439" class="muted small">Plan • Edit</text>
+<rect x="105" y="473" width="340" height="105" rx="12" class="panel"/><text x="126" y="508" class="ink label">Terminal</text><text x="126" y="536" class="muted small">Run build • tests • scripts</text><text x="126" y="558" class="muted small">Inspect output and errors</text>
+<rect x="105" y="598" width="340" height="94" rx="12" class="panel"/><text x="126" y="633" class="ink label">Built-in Browser</text><text x="126" y="660" class="muted small">Preview localhost / web docs</text>
+<rect x="105" y="712" width="340" height="78" rx="12" class="amber"/><text x="126" y="744" class="ink label">Settings + Sarvam Key</text><text x="126" y="769" class="muted small">Private app storage • user supplied</text>
+<text x="275" y="860" text-anchor="middle" class="muted small">User owns the API key • Cloud calls need internet</text>
+<!-- center agent -->
+<rect x="585" y="245" width="390" height="150" rx="18" class="gold" filter="url(#shadow)"/>
+<text x="780" y="287" text-anchor="middle" class="ink h">OpenCode Agent</text>
+<text x="780" y="323" text-anchor="middle" class="muted sub">Understands task • plans • edits files</text>
+<text x="780" y="353" text-anchor="middle" class="muted sub">Calls tools • returns result to chat</text>
+<rect x="585" y="470" width="390" height="170" rx="18" class="panel" filter="url(#shadow)"/>
+<text x="780" y="512" text-anchor="middle" class="ink h">Local Workspace Bridge</text>
+<text x="780" y="550" text-anchor="middle" class="muted sub">agy_ide_bridge (Go)</text>
+<text x="780" y="580" text-anchor="middle" class="muted sub">Provider registration • MCP host</text>
+<text x="780" y="610" text-anchor="middle" class="muted sub">Routes agent requests and tool calls</text>
+<rect x="585" y="720" width="185" height="110" rx="15" class="panel"/><text x="677" y="760" text-anchor="middle" class="ink label">Termux</text><text x="677" y="790" text-anchor="middle" class="muted small">Commands • Build</text><text x="677" y="812" text-anchor="middle" class="muted small">Tests • Git</text>
+<rect x="790" y="720" width="185" height="110" rx="15" class="panel"/><text x="882" y="760" text-anchor="middle" class="ink label">WebView</text><text x="882" y="790" text-anchor="middle" class="muted small">Docs • Preview</text><text x="882" y="812" text-anchor="middle" class="muted small">Local web apps</text>
+<!-- sarvam cloud -->
+<rect x="1080" y="185" width="455" height="645" rx="22" fill="#f4e4d0" stroke="#c8792c" stroke-width="2.5" filter="url(#shadow)"/>
+<text x="1307" y="230" text-anchor="middle" class="ink h">SARVAM AI CLOUD</text>
+<text x="1307" y="260" text-anchor="middle" class="muted small">api.sarvam.ai • HTTPS • internet required</text>
+<rect x="1115" y="292" width="385" height="94" rx="13" class="gold"/><text x="1307" y="329" text-anchor="middle" class="ink label">Chat Models</text><text x="1307" y="357" text-anchor="middle" class="muted small">Sarvam 105B • Token Factory • Prism</text>
+<rect x="1115" y="405" width="385" height="94" rx="13" class="panel"/><text x="1307" y="442" text-anchor="middle" class="ink label">Speech + Language</text><text x="1307" y="470" text-anchor="middle" class="muted small">Saaras STT • Bulbul TTS • Mayura Translate</text>
+<rect x="1115" y="518" width="385" height="94" rx="13" class="panel"/><text x="1307" y="555" text-anchor="middle" class="ink label">Documents + Agents</text><text x="1307" y="583" text-anchor="middle" class="muted small">Document AI • Cowork • Voice Agents</text>
+<rect x="1115" y="631" width="385" height="145" rx="13" class="amber"/><text x="1307" y="670" text-anchor="middle" class="ink label">Sarvam Tools MCP</text><text x="1307" y="702" text-anchor="middle" class="muted small">14 declared tools in extension</text><text x="1307" y="730" text-anchor="middle" class="muted small">worker.js • manifest.json</text><text x="1307" y="755" text-anchor="middle" class="muted small">Agent invokes only enabled tools</text>
+<!-- connectors -->
+<path d="M485 330H560V320H585" class="line"/><path d="M485 510H545V545H585" class="line"/><path d="M780 395V470" class="line"/>
+<path d="M975 545H1035V340H1080" class="line"/><path d="M975 580H1038V700H1080" class="line"/>
+<path d="M780 640V690H677V720" class="line"/><path d="M780 640V690H882V720" class="line"/>
+<text x="800" y="165" text-anchor="middle" class="muted small">REQUEST → PLAN → TOOL / FILE ACTION → RESULT</text>
+<!-- bottom loop -->
+<rect x="65" y="975" width="1470" height="78" rx="15" fill="#29251f"/>
+<text x="800" y="1007" text-anchor="middle" fill="#f4d9a0" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800">THE DEMO LOOP</text>
+<text x="800" y="1034" text-anchor="middle" fill="#fffdf8" font-family="Inter,Arial,sans-serif" font-size="17">Ask in Hindi / English → Agent plans → edits a real file → run command → preview result → explain changes</text>
+<text x="1530" y="1080" text-anchor="end" class="muted small">Conceptual architecture • verify each capability on the submitted build</text>
+</svg>
