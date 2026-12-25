@@ -4,9 +4,9 @@
 [![Latest Release](https://img.shields.io/github/v/release/Sameer336s/sarvam-code)](https://github.com/Sameer336s/sarvam-code/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-**An Android coding workspace that runs entirely on your phone — OpenCode agent, a real terminal, a browser, a code editor, and every Sarvam AI model behind one API key.**
+**An Android-first AI development workspace that brings an OpenCode coding agent, terminal, browser, code editor and Sarvam AI models together on one phone.**
 
-Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0).
+Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0), with a focus on making agentic software development accessible from Android.
 
 **10 Indian languages + English** in chat, voice replies and translation · speech-to-text in **22 Indian languages + English**
 
@@ -14,15 +14,56 @@ Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.c
 
 | | |
 | --- | --- |
-| Download the app | [SarvamCode APK (release v1.0)](https://github.com/Sameer336s/sarvam-code/releases/download/v1.0/SarvamCode-v3.0.0-beta.5-debug.apk) |
+| Download the app | [Get the latest APK from GitHub Releases](https://github.com/Sameer336s/sarvam-code/releases/latest) |
 | Web playground | [Run or deploy Sarvam Studio](sarvam-studio-web/README.md) · [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Sameer336s/sarvam-code) |
 | Screenshots | [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961) |
 | Bubble companion app | [Source and APK](https://github.com/Sameer336s/Bubble) · [Demo video](https://x.com/SamirSayyadx/status/2136322411591324010) |
 
 ---
 
+
+## Hackathon submission at a glance
+
+> **Project:** Sarvam Code  
+> **One-line pitch:** An Android-first, multilingual AI coding workspace that lets developers ask an agent to understand, edit and run real project code from a phone.  
+> **Suggested track fit:** **Stop Procrastinating** — the agent helps turn a coding task into executed work instead of leaving it as a chat response. Choose the final track that best matches the submission you actually make.
+
+### Why this project matters
+
+Most AI coding workflows are designed around a laptop. Sarvam Code brings an agentic development loop to Android: ask for a change, let the OpenCode agent work with project files, run commands in the terminal, and inspect the result in the built-in browser. Sarvam's Indian-language, speech and document capabilities extend that workflow beyond English-only text chat.
+
+### What judges should evaluate
+
+1. **Real development workflow:** agent + project files + terminal + browser, not just a chatbot mock-up.
+2. **Sarvam integration:** Sarvam chat models through the provider bridge and Sarvam product tools through the MCP extension.
+3. **India-first interaction:** Hindi and other supported Indian-language chat/voice workflows.
+4. **Practical mobile access:** core development tools are brought into an Android application.
+5. **Reproducibility:** setup instructions, API-key configuration, build commands and tests are documented below.
+
+### Judge quick path
+
+- Start with the [architecture](#architecture) to understand the app and bridge.
+- Review [Sarvam product integrations](#sarvam-product-integrations) and [supported models](#supported-sarvam-models).
+- Follow [Install](#install) and [Configuration](#configuration) to run the app with your own key.
+- Use the [manual smoke test](#testing) to verify the main Sarvam workflows.
+- Review [screenshots and demo](#screenshots-and-demo) for current visual evidence.
+
+### Demo assets
+
+- [Sarvam Code screenshots](https://x.com/SamirSayyadx/status/2136458035283533961)
+- [Bubble companion app demo video](https://x.com/SamirSayyadx/status/2136322411591324010) — this is the floating assistant companion, not a recording of the IDE workflow.
+- [Bubble source repository](https://github.com/Sameer336s/Bubble)
+
+### Current demo status
+
+The repository currently links screenshots and the Bubble companion demo. A dedicated Sarvam Code IDE walkthrough is **not yet published**. Do not treat the Bubble video or the design sketch as proof of IDE features. The project walkthrough should show a fresh install, API-key setup, a real agent request, a file change, terminal execution and the resulting preview.
+
+---
+
+
 ## Table of contents
 
+- [Hackathon submission at a glance](#hackathon-submission-at-a-glance)
 - [Problem statement](#problem-statement)
 - [Solution](#solution)
 - [Features](#features)
@@ -53,7 +94,7 @@ developers, almost none of those tools speak Hindi, Tamil, Telugu or Hinglish pr
 
 ## Solution
 
-**Sarvam Code** turns an Android phone into a complete, offline-capable coding workspace:
+**Sarvam Code** turns an Android phone into an AI-powered coding workspace (an internet connection is required for Sarvam cloud APIs):
 
 - an **OpenCode** coding agent runs inside the app and edits real project files,
 - a **Termux terminal**, a **built-in browser**, a **code editor** and **git** are built in,
@@ -229,8 +270,7 @@ Requirements: Android 7.0+ (API 24+), `arm64-v8a` / `armeabi-v7a`, internet.
 4. (Optional) **Settings → WebView Extensions → Sarvam Tools** → enable it, then
    **Settings → MCP → Custom AntiGem Plugin MCP → Sarvam Tools** to give the agent the 14 Sarvam tools.
 
-The key is stored only on the phone: `~/.antigem_bridge/opencode/sarvam_api_key`. It is never
-written to the repository and never sent anywhere except `api.sarvam.ai`.
+The key is stored in the app's private local storage at `~/.antigem_bridge/opencode/sarvam_api_key`. It must not be committed to Git or embedded in source code. Sarvam requests send it to `api.sarvam.ai`; review the app's storage and network implementation before making stronger security guarantees.
 
 ## API documentation
 
@@ -301,7 +341,7 @@ Manual smoke test after installing:
 - [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961)
 - [Bubble demo video on X](https://x.com/SamirSayyadx/status/2136322411591324010)
 
-A demo video of the Sarvam Code IDE itself has not been published yet.
+A dedicated end-to-end Sarvam Code IDE demo video is still pending. Until it is published, use the linked screenshots and the reproducible judge walkthrough below; the Bubble video demonstrates the companion app, not the IDE.
 
 ## Roadmap
 
