@@ -272,8 +272,7 @@ Manual smoke test after installing:
 
 ## Screenshots
 
-> Add the phone screenshots here (chat with a Sarvam model, terminal, editor, Sarvam Tools list).
-> No screenshots are committed yet — the repository does not contain any.
+[all screenshot on X](https://x.com/SamirSayyadx/status/2136458035283533961?M5=VzR3RVp2lz0QuUlNAv4&s=19)
 
 ## Demo video
 
