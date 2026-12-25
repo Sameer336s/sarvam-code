@@ -18,7 +18,7 @@ Built for the **Sarvam Year-End Hackathon** on top of [AntiGem](https://github.c
 | Download the app | [Get the latest APK from GitHub Releases](https://github.com/Sameer336s/sarvam-code/releases/latest) |
 | Web playground | [Run or deploy Sarvam Studio](sarvam-studio-web/README.md) · [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Sameer336s/sarvam-code) |
 | Screenshots | [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961) |
-| Bubble companion app | [Source and APK](https://github.com/Sameer336s/Bubble) · [Demo video](https://x.com/SamirSayyadx/status/2136322411591324010) |
+
 
 ---
 
@@ -60,12 +60,10 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 - [Sarvam Code architecture sketch](docs/sarvam-code-architecture.svg)
 - [Sarvam Code screenshots](https://x.com/SamirSayyadx/status/2136458035283533961)
 - [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
-- [Bubble companion app demo video](https://x.com/SamirSayyadx/status/2136322411591324010) — this is the floating assistant companion, not a recording of the IDE workflow.
-- [Bubble source repository](https://github.com/Sameer336s/Bubble)
 
 ### Current demo status
 
-The repository currently links screenshots and the Bubble companion demo. A dedicated Sarvam Code IDE walkthrough is **not yet published**. Do not treat the Bubble video or the design sketch as proof of IDE features. The project walkthrough should show a fresh install, API-key setup, a real agent request, a file change, terminal execution and the resulting preview.
+The repository currently links Sarvam Code screenshots. A dedicated Sarvam Code IDE walkthrough is **not yet published**. The project walkthrough should show a fresh install, API-key setup, a real agent request, a file change, terminal execution and the resulting preview.
 
 ---
 
@@ -82,7 +80,6 @@ The repository currently links screenshots and the Bubble companion demo. A dedi
 - [Supported Sarvam models](#supported-sarvam-models)
 - [Supported languages](#supported-languages)
 - [Screenshots and demo](#screenshots-and-demo)
-- [Bubble companion app](#bubble--floating-sarvam-ai-assistant)
 - [Install](#install)
 - [Configuration](#configuration)
 - [API documentation](#api-documentation)
@@ -352,9 +349,8 @@ Manual smoke test after installing:
 ## Screenshots and demo
 
 - [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961)
-- [Bubble demo video on X](https://x.com/SamirSayyadx/status/2136322411591324010)
 
-A dedicated end-to-end Sarvam Code IDE demo video is still pending. Until it is published, use the linked screenshots and the reproducible judge walkthrough below; the Bubble video demonstrates the companion app, not the IDE.
+A dedicated end-to-end Sarvam Code IDE demo video is still pending. Until it is published, use the linked screenshots and the reproducible judge walkthrough below.
 
 ## Roadmap
 
@@ -376,21 +372,3 @@ Licensed under the **GNU General Public License v3.0 (GPL-3.0)**. See [LICENSE](
 
 Sarvam Code is a modified fork of [AntiGem](https://github.com/antigem/antigem) (GPL-3.0).
 Sarvam AI APIs are used under the Sarvam AI terms of use.
-
-
-## Bubble — Floating Sarvam AI Assistant
-
-[Bubble](https://github.com/Sameer336s/Bubble) is a companion Android app (v1.0.1, Android 8.0+, MIT) in its own repository. A floating bubble sits above any app; tap it to type or talk in a mini-chat.
-
-[Source and APK](https://github.com/Sameer336s/Bubble) · [Demo video](https://x.com/SamirSayyadx/status/2136322411591324010)
-
-**What v1.0.1 does**
-
-- Drag to move, tap to open the mini-chat, long-press to stop.
-- Text chat, push-to-talk or hands-free voice, optional spoken replies.
-- Pipeline: `mic / typing → Saaras v4 → sarvam-105b-conversations → Bulbul v3`
-- Your Sarvam API key is entered in the app and kept in its private preferences.
-
-**Bubble design**
-
-Bubble is a separate companion app; its UI concept is not the Sarvam Code IDE architecture. The Sarvam Code system sketch is documented in [docs/sarvam-code-architecture.svg](docs/sarvam-code-architecture.svg).
