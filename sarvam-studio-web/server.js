@@ -6,17 +6,7 @@ const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, "public");
 const PORT = Number(process.env.PORT) || 3000;
 const MODELS = new Set([
-  "sarvam-105b",
   "sarvam-105b-conversations",
-  "glm5.3",
-  "glm5.3-flash",
-  "gemma4",
-  "deepseekv4.1-flash-1017",
-  "deepseekv4.1-flash-1214",
-  "deepseekv4-pro",
-  "kimi-k3.1-pro",
-  "qwen38-27b",
-  "clef",
 ]);
 const MIME_TYPES = {
   ".css": "text/css; charset=utf-8",

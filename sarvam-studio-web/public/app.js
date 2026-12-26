@@ -7,8 +7,7 @@ const modelSelect = document.querySelector("#model-select");
 
 const history = [];
 const modelNames = {
-  "sarvam-105b": "Sarvam 105B",
-  "sarvam-105b-conversations": "Sarvam 105B Conversations",
+    "sarvam-105b-conversations": "Sarvam 105B Conversations",
   "glm5.3": "GLM 5.3",
   "glm5.3-flash": "GLM 5.3 Flash",
   "gemma4": "Gemma 4 31B",

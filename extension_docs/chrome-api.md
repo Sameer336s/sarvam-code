@@ -194,6 +194,6 @@ No toolbar, popup, side panel or options-page UI is supported. `chrome.browserAc
 | `action.setPopup(...)`, `action.getPopup(...)`, `action.openPopup(...)` | Reject: extension UI unsupported. |
 | `sidePanel.open(...)`, `sidePanel.close(...)`, `sidePanel.setOptions(...)`, `sidePanel.getOptions(...)`, `sidePanel.setPanelBehavior(...)`, `sidePanel.getPanelBehavior(...)` | Reject: extension UI unsupported. |
 
-`action.onClicked` is inert. `chrome.antigem` is fully documented in [the native API reference](antigem-api.md).
+`action.onClicked` is inert. `chrome.antigem` is fully documented in [the native API reference](sarvam-code-api.md).
 
 Unsupported namespaces include webRequest, declarativeNetRequest, navigation/history/bookmarks/contextMenus/notifications, commands, identity, management and nativeMessaging. Do not infer support merely because a similar Chrome extension loads. User-facing UI APIs must be replaced by MCP tools.

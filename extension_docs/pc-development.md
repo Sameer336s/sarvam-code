@@ -8,7 +8,7 @@ In the app, **Settings → Custom Sarvam Code Plugins → Repositories → Plugi
 
 1. Read [README.md](README.md), then [lifecycle.md](lifecycle.md) for the manifest and package rules.
 2. Copy `examples/hello-mcp/` into a new folder as your starting point.
-3. Use [chrome-api.md](chrome-api.md) and [antigem-api.md](antigem-api.md) for the APIs a worker may call; anything not listed there is unsupported.
+3. Use [chrome-api.md](chrome-api.md) and [sarvam-code-api.md](sarvam-code-api.md) for the APIs a worker may call; anything not listed there is unsupported.
 4. Add skills (`skills/<name>.md`) as described in [skills.md](skills.md), an `icon`, and a `version`.
 
 ## Using a coding model on the PC

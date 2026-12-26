@@ -9,7 +9,7 @@ This SDK documents the APIs provided by Sarvam Code, not all Chrome APIs. In the
 - [Host a plugin repository on GitHub (antigem-plugins.json)](plugin-repository.md)
 - [Build plugins on a PC with this SDK](pc-development.md)
 - [Every extension-facing Chrome API](chrome-api.md)
-- [Sarvam Code native automation, file uploads and files](antigem-api.md)
+- [Sarvam Code native automation, file uploads and files](sarvam-code-api.md)
 - [MCP protocol and management endpoints](mcp.md)
 - [Flow tools, compatibility and batch recipes](google-flow.md)
 - [Complete Flow tool JSON schemas](flow-tools.json)
