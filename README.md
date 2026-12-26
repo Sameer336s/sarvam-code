@@ -360,6 +360,10 @@ The latest walkthrough is hosted on X. The repository copy remains available at 
 | --- | --- |
 | <img src="docs/screenshots/sarvam-models.jpg" width="320" alt="Model picker listing Sarvam Code models"> | <img src="docs/screenshots/sarvam-provider.jpg" width="320" alt="Custom provider form with the Sarvam base URL"> |
 
+| Hinglish chat with Sarvam 105B | Greetings across Indian languages |
+| --- | --- |
+| <img src="docs/screenshots/hinglish-chat.jpg" width="320" alt="Sarvam 105B answering in Hinglish"> | <img src="docs/screenshots/multilingual.jpg" width="320" alt="Sarvam 105B listing greetings in many Indian languages"> |
+
 - [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961)
 
 ## Roadmap
