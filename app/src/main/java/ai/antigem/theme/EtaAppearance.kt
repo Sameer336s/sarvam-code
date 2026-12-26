@@ -38,7 +38,7 @@ internal enum class Accent(val seed: Color?) {
 internal data class EtaAppearance(
     val monet: Boolean = false,
     val palette: Palette = Palette.TONAL_SPOT,
-    val accent: Accent = Accent.SARVAM,
+    val accent: Accent = Accent.SYSTEM,
     val pureBlack: Boolean = false
 ) {
     companion object {
@@ -51,7 +51,7 @@ internal data class EtaAppearance(
         fun read(values: Map<String, *>): EtaAppearance = EtaAppearance(
             monet = values["eta_monet"] == true,
             palette = Palette.entries.firstOrNull { it.name.lowercase() == values["eta_palette"] } ?: Palette.TONAL_SPOT,
-            accent = Accent.entries.firstOrNull { it.name.lowercase() == values["eta_accent"] } ?: Accent.SARVAM,
+            accent = Accent.entries.firstOrNull { it.name.lowercase() == values["eta_accent"] } ?: Accent.SYSTEM,
             pureBlack = values["eta_black"] == true
         )
     }
@@ -72,7 +72,7 @@ internal inline fun EtaAppearance.seedColor(sdk: Int, systemPrimary: () -> Color
     when {
         !monet -> null
         accent != Accent.SYSTEM -> accent.seed
-        sdk < 31 -> Accent.SARVAM.seed
+        sdk < 31 -> Accent.BLUE.seed
         palette == Palette.TONAL_SPOT -> null
         else -> systemPrimary()
     }
@@ -82,7 +82,7 @@ internal fun EtaAppearance.rememberController(
     dark: Boolean,
     system: Boolean,
     sdk: Int,
-    systemPrimary: () -> Color = { Accent.SARVAM.seed ?: Color(0xFF4250D5) },
+    systemPrimary: () -> Color = { Accent.BLUE.seed ?: Color(0xFF4285F4) },
 ): ThemeController {
     val mode = colorMode(dark, system)
     val seed = seedColor(sdk, systemPrimary)
