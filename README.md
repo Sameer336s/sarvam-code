@@ -25,15 +25,15 @@ You (chat / voice, any Indian language)
         │
         ▼
 ┌─────────────────────────── Android phone ───────────────────────────┐
-│  Compose chat UI → OpenCode coding agent (reads / edits / runs code)│
-│        │                         │                                  │
-│  Termux terminal            agy_ide_bridge (Go)                     │
-│  (pkg, python, node, git)   ├── registers the Sarvam provider     │
-│        │                    └── hosts the Sarvam Tools MCP plugin  │
-│  Built-in browser ◄──────────────┘         │                        │
-│  (live preview of what      Sarvam API key │ (private storage,      │
-│   the agent just built)     never leaves the phone)                │
-└─────────────────────────────────────────────────────────────────────┘
+│  Compose chat UI → OpenCode coding agent (reads / edits / runs code).        │
+│        │                         │                                            |
+│  Termux terminal            agy_ide_bridge (Go)                               |
+│  (pkg, python, node, git)   ├── registers the Sarvam provider                │
+│        │                    └── hosts the Sarvam Tools MCP plugin            │
+│  Built-in browser ◄──────────────┘         │                               │
+│  (live preview of what      Sarvam API key │ (private storage,                │
+│   the agent just built)     never leaves the phone)                           │
+└───────────────────────────────────────────────────────────────────┘
         │
         ▼
   api.sarvam.ai — chat, decisions, speech, translation, documents, dubbing, agents
