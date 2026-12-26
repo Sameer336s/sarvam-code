@@ -65,7 +65,7 @@ jobs:
             fi
           fi
           mkdir -p output
-          cp app/build/outputs/apk/debug/antiGem-debug.apk "output/SarvamCode-v${VERSION_NAME}-debug.apk"
+          cp app/build/outputs/apk/debug/SarvamCode-debug.apk "output/SarvamCode-v${VERSION_NAME}-debug.apk"
           sha256sum "output/SarvamCode-v${VERSION_NAME}-debug.apk" > "output/SarvamCode-v${VERSION_NAME}-debug.apk.sha256"
           echo "release_tag=$RELEASE_TAG" >> "$GITHUB_OUTPUT"
 

@@ -19,7 +19,7 @@ import java.util.concurrent.TimeUnit
 import ai.antigem.i18n.L
 
 private const val TAG = "AppUpdateManager"
-private const val DEFAULT_VERSION_URL = "https://raw.githubusercontent.com/antigem/antigem/main/version.json"
+private const val DEFAULT_VERSION_URL = "https://raw.githubusercontent.com/Sameer336s/sarvam-code/main/version.json"
 // the updater's prefs (UpdateCheckWorker keeps its "last notified" version there too)
 private const val UPDATE_PREFS = "app_update_prefs"
 // the version_code beta updates were turned on at (on a beta build: the beta's own, kept up to date by offNoticeDue)
@@ -138,8 +138,8 @@ class AppUpdateManager(private val context: Context) {
 
             val release = releaseFor(JSONObject(rawJson)) ?: return@withContext Result.success(null)
 
-            // each release (tag v<version>) has the app as Sarvam Code-v<version>.apk, the chroot build as
-            // Sarvam Code-v<version>-chroot.apk and the x86_64 build as Sarvam Code-v<version>-x86_64.apk
+            // each release (tag v<version>) has the app as SarvamCode-v<version>.apk, the chroot build as
+            // SarvamCode-v<version>-chroot.apk and the x86_64 build as SarvamCode-v<version>-x86_64.apk
             // (scripts/build_all_apks.sh): an install keeps getting its own kind
             val downloadUrl = apkUrl(release.name, BuildConfig.APK_SUFFIX)
 
@@ -204,7 +204,7 @@ class AppUpdateManager(private val context: Context) {
     }
 
     private fun apkUrl(versionName: String, suffix: String) =
-        "https://github.com/antigem/antigem/releases/download/v$versionName/Sarvam Code-v$versionName$suffix.apk"
+        "https://github.com/Sameer336s/sarvam-code/releases/download/v$versionName/SarvamCode-v$versionName$suffix.apk"
 
     /** Whether the release file is on GitHub (a release is published before CI has uploaded its APKs). */
     private fun isPublished(url: String): Boolean = try {
