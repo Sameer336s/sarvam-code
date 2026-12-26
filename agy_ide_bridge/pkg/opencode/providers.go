@@ -642,6 +642,10 @@ type fetchedModel struct {
 	Detected string `json:"detected,omitempty"`
 }
 
+// isEmbeddingModel reports whether a listed model only makes embeddings. Such a model cannot answer a chat
+// (Sarvam serves embeddinggemma-2 only on /v2/embeddings), so it is not offered as one.
+func isEmbeddingModel(id string) bool { return strings.Contains(strings.ToLower(id), "embed") }
+
 // handleFetchModels lists an endpoint's models (GET {base}/models, the OpenAI and Anthropic shape both have data[].id)
 // and what each can do (capabilities.go).
 func (m *Manager) handleFetchModels(w http.ResponseWriter, r *http.Request) {
@@ -720,7 +724,7 @@ func (m *Manager) handleFetchModels(w http.ResponseWriter, r *http.Request) {
 	var list []*found
 	for _, d := range parsed.Data {
 		id := strings.TrimSpace(strOf(d["id"]))
-		if id == "" {
+		if id == "" || isEmbeddingModel(id) {
 			continue
 		}
 		name := strOf(d["display_name"])
@@ -738,7 +742,7 @@ func (m *Manager) handleFetchModels(w http.ResponseWriter, r *http.Request) {
 		if id == "" {
 			id = d.Name
 		}
-		if id != "" {
+		if id != "" && !isEmbeddingModel(id) {
 			list = append(list, &found{md: CustomModel{ID: id, Name: d.Name}})
 		}
 	}
