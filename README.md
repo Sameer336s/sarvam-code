@@ -26,7 +26,6 @@ Built for the **Sarvam Year-End Hackathon** (GPL-3.0), with a focus on making ag
 
 > **Project:** Sarvam Code  
 > **One-line pitch:** An Android-first, multilingual AI coding workspace that lets developers ask an agent to understand, edit and run real project code from a phone.  
-> **Suggested track fit:** **Stop Procrastinating** — the agent helps turn a coding task into executed work instead of leaving it as a chat response. Choose the final track that best matches the submission you actually make.
 
 ### Hackathon context
 
@@ -35,6 +34,15 @@ See the [official Sarvam Year-End Hackathon page](https://www.sarvam.ai/year-end
 ### Why this project matters
 
 Most AI coding workflows are designed around a laptop. Sarvam Code brings an agentic development loop to Android: ask for a change, let the OpenCode agent work with project files, run commands in the terminal, and inspect the result in the built-in browser. Sarvam's Indian-language, speech and document capabilities extend that workflow beyond English-only text chat.
+
+### What Sarvam Code adds on top of AntiGem
+
+Sarvam Code is a fork of [AntiGem](https://github.com/antigem/antigem). The Android workspace
+comes from that project. The Sarvam-specific work includes:
+
+- **Sarvam provider for OpenCode** with built-in Sarvam and Token Factory chat models (`agy_ide_bridge/pkg/opencode/sarvam_models.go`).
+- **Sarvam Tools MCP plugin** with 14 tools for speech, translation, documents, dubbing and agents (`extensions/sarvam-tools/`).
+- **Sarvam Studio web playground** (`sarvam-studio-web/`).
 
 ### What judges should evaluate
 
@@ -49,7 +57,6 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 - Start with the [architecture](#architecture) to understand the app and bridge.
 - Review [Sarvam product integrations](#sarvam-product-integrations) and [supported models](#supported-sarvam-models).
 - Follow [Install](#install) and [Configuration](#configuration) to run the app with your own key.
-- Use the [judge validation checklist](docs/HACKATHON-JUDGE-VALIDATION.md) to reproduce the five judging dimensions and attach evidence.
 - Review the [security policy](SECURITY.md) before configuring API keys or producing a release build.
 - Use the [manual smoke test](#testing) to verify the main Sarvam workflows.
 - Watch the [demo video](#screenshots-and-demo) for a project walkthrough.
@@ -57,12 +64,10 @@ Most AI coding workflows are designed around a laptop. Sarvam Code brings an age
 ### Demo assets
 
 - [Complete hackathon setup and judge guide](docs/HACKATHON-SETUP.md)
-- [Evidence-based judge validation checklist](docs/HACKATHON-JUDGE-VALIDATION.md)
 - [Security policy and release signing setup](SECURITY.md)
-- [Hackathon score plan and execution checklist](docs/HACKATHON-SCORE-PLAN.md)
 - [3-minute IDE demo recording guide](docs/HACKATHON-DEMO.md)
 - [Sarvam Code architecture sketch](docs/sarvam-code-architecture.svg)
-- [Sarvam Code demo video](docs/demo/sarvam-code-overview.mp4)
+- [Sarvam Code demo video](sarvam-code-overview.mp4)
 - [Sarvam Code screenshots](https://x.com/SamirSayyadx/status/2136458035283533961)
 
 ---
@@ -203,15 +208,14 @@ Every integration below is a real HTTP call to the official Sarvam API — no mo
 | 10 | **Content Studio** (dubbing, voice cloning) | `sarvam_dub`, `sarvam_voice_clone` | dubbing / voice-clone jobs |
 | 11 | **Cowork** (Sarvam Managed Agents) | `sarvam_agent` | Managed Agents API |
 
-Plus **Embeddings** (`embeddinggemma-2`, `POST /v2/embeddings`) — see the model table.
 
 All 14 tools are declared in `extensions/sarvam-tools/manifest.json` and implemented in
 `extensions/sarvam-tools/worker.js`.
 
 ## Supported Sarvam models
 
-Live list from `GET https://api.sarvam.ai/v2/models` (25 Dec 2026). Chat models are registered
-with OpenCode as the **Sarvam Code** provider by `agy_ide_bridge/pkg/opencode/sarvam_models.go`.
+Built-in chat models that `agy_ide_bridge/pkg/opencode/sarvam_models.go` registers with OpenCode
+as the **Sarvam Code** provider.
 
 | Model | ID | Context | Images |
 | --- | --- | --- | --- |
@@ -221,14 +225,11 @@ with OpenCode as the **Sarvam Code** provider by `agy_ide_bridge/pkg/opencode/sa
 | GLM 5.3 Flash | `glm5.3-flash` | 1M | ✓ |
 | Gemma 4 31B | `gemma4` | 256K | ✓ |
 | DeepSeek V4.1 Flash 1017 | `deepseekv4.1-flash-1017` | 1M | ✓ |
-| DeepSeek V4.1 Flash 1017 Interactive | `deepseekv4.1-flash-1017-interactive` | 1M | ✓ |
 | DeepSeek V4.1 Flash 1214 | `deepseekv4.1-flash-1214` | 1M | ✓ |
 | DeepSeek V4 Pro | `deepseekv4-pro` | 1M | — |
 | Kimi K3.1 Pro | `kimi-k3.1-pro` | 1M | ✓ |
 | Qwen 3.8 27B | `qwen38-27b` | 256K | ✓ |
 | Clef (Prism decisions) | `clef` | 64K | — |
-| Sarvam Prism | `sarvam-prism` | 32K | — |
-| EmbeddingGemma 2 | `embeddinggemma-2` | 8K | — |
 
 Speech and language models: **Saaras v4** (speech-to-text), **Bulbul v3** (text-to-speech,
 speakers `shubh` / `roopa`), **Mayura v1** / **sarvam-translate** (translation),
@@ -351,15 +352,22 @@ Manual smoke test after installing:
 
 [▶ Watch the latest Sarvam Code demo video on X](https://x.com/SamirSayyadx/status/2136545445954683265)
 
-The latest walkthrough is hosted on X. The repository copy remains available at [`docs/demo/sarvam-code-overview.mp4`](docs/demo/sarvam-code-overview.mp4).
+The latest walkthrough is hosted on X. The repository copy remains available at [`sarvam-code-overview.mp4`](sarvam-code-overview.mp4).
 
 ### Screenshots
+
+| Sarvam models in the picker | Custom provider on Sarvam's `/v2` endpoint |
+| --- | --- |
+| <img src="docs/screenshots/sarvam-models.jpg" width="320" alt="Model picker listing Sarvam Code models"> | <img src="docs/screenshots/sarvam-provider.jpg" width="320" alt="Custom provider form with the Sarvam base URL"> |
+
+| Hinglish chat with Sarvam 105B | Greetings across Indian languages |
+| --- | --- |
+| <img src="docs/screenshots/hinglish-chat.jpg" width="320" alt="Sarvam 105B answering in Hinglish"> | <img src="docs/screenshots/multilingual.jpg" width="320" alt="Sarvam 105B listing greetings in many Indian languages"> |
 
 - [Sarvam Code screenshots on X](https://x.com/SamirSayyadx/status/2136458035283533961)
 
 ## Roadmap
 
-- [ ] Embed screenshots in the README.
 - [ ] One-tap "try all Sarvam tools" demo chat.
 - [ ] Offline fallback: on-device models (LiteRT-LM) when there is no network.
 - [ ] Streaming responses for `sarvam_chat`.
