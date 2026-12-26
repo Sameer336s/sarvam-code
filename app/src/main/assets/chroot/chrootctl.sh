@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# AntiGem chroot control. Runs as root (Magisk / KernelSU / APatch su); the app writes it to files/chroot/ and runs
+# Sarvam Code chroot control. Runs as root (Magisk / KernelSU / APatch su); the app writes it to files/chroot/ and runs
 #   su -c 'sh <files>/chroot/chrootctl.sh <command> --root <rootfs> [options]'
 # Every argument is a plain path / name / number or base64 (commands, folders), so nothing is re-quoted by a shell.
 #
@@ -245,7 +245,7 @@ sdcard_link() {
     t="$ROOT/sdcard"
     if [ -L "$t" ]; then
         [ "$(readlink "$t")" = "$SDCARD_LINK" ] && return 0
-        echo "$t is a symlink AntiGem did not make: leaving it" >&2
+        echo "$t is a symlink Sarvam Code did not make: leaving it" >&2
         return 1
     fi
     if [ -d "$t" ]; then
@@ -258,7 +258,7 @@ sdcard_link() {
 sdcard_bind() {
     t="$ROOT/sdcard"
     if [ -L "$t" ]; then
-        [ "$(readlink "$t")" = "$SDCARD_LINK" ] || { echo "$t is a symlink AntiGem did not make: not mounting /sdcard" >&2; return 0; }
+        [ "$(readlink "$t")" = "$SDCARD_LINK" ] || { echo "$t is a symlink Sarvam Code did not make: not mounting /sdcard" >&2; return 0; }
         rm -f "$t"
     fi
     src=$(sdcard_source)
@@ -509,7 +509,7 @@ write_exec_file() {  # $1 = uid, $2 = gid
         if [ "$lsfix" = 1 ]; then
             cat <<'EOS'
 if [ ! -e "$HOME/.dircolors" ] && command -v dircolors >/dev/null 2>&1; then
-    { echo "# ls colors made by AntiGem: the defaults without colored boxes behind some names. Edit or delete it freely."
+    { echo "# ls colors made by Sarvam Code: the defaults without colored boxes behind some names. Edit or delete it freely."
       dircolors -p | sed -e 's/^OTHER_WRITABLE .*/OTHER_WRITABLE 01;34/' -e 's/^STICKY_OTHER_WRITABLE .*/STICKY_OTHER_WRITABLE 01;34/' \
           -e 's/^STICKY .*/STICKY 01;34/' -e 's/^SETUID .*/SETUID 01;31/' -e 's/^SETGID .*/SETGID 01;33/' \
           -e 's/^ORPHAN .*/ORPHAN 01;31/' -e 's/^BLK .*/BLK 01;33/' -e 's/^CHR .*/CHR 01;33/' -e 's/^FIFO .*/FIFO 33/'
@@ -840,7 +840,7 @@ cmd_mounts_all() {
 }
 
 # stdout = an uncompressed tar of the rootfs (the app compresses it). --clean: a shareable image without the homes,
-# logins, history, logs, apt lists and AntiGem's own files. Messages go to stderr only: stdout is the archive.
+# logins, history, logs, apt lists and Sarvam Code's own files. Messages go to stderr only: stdout is the archive.
 cmd_backup() {
     read_conf
     # private mode: the chroot's mounts are not in this namespace, so tar sees plain empty folders even while it runs.
@@ -964,7 +964,7 @@ cmd_kill() {
 }
 
 cmd_delete() {
-    owned_rootfs || die "$ROOT has no AntiGem manifest: refusing to delete it"
+    owned_rootfs || die "$ROOT has no Sarvam Code manifest: refusing to delete it"
     ( cmd_stop ) >/dev/null 2>&1
     umount_everywhere
     left=$(mounts_anywhere)

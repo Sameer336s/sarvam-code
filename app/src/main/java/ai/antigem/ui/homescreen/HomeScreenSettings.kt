@@ -82,6 +82,7 @@ import ai.antigem.data.homescreen.HomeScripts
 import ai.antigem.data.homescreen.HomeShortcuts
 import ai.antigem.data.homescreen.HomeSnapshot
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.ui.chat.ChatViewModelHolder
 import ai.antigem.ui.components.AppToastHelper
 import ai.antigem.ui.components.ChatToastType
@@ -94,7 +95,7 @@ import ai.antigem.ui.settings.search.SearchableSetting
 import ai.antigem.ui.settings.search.searchableSetting
 
 /**
- * Settings → Home screen: AntiGem's widgets, shortcuts (pages, new chats, one chat, scripts), the app icon's menu and
+ * Settings → Home screen: Sarvam Code's widgets, shortcuts (pages, new chats, one chat, scripts), the app icon's menu and
  * how the widgets look.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -105,7 +106,7 @@ internal fun HomeScreenSettingsCard(
     val context = LocalContext.current
     remember { HomePrefs.init(context); HomeSnapshot.load(context) }
     val snap by HomeSnapshot.state.collectAsState()
-    val enabledFlow = remember { ChatViewModelHolder.peek()?.enabledAgents ?: MutableStateFlow(snap?.enabledAgents?.toSet() ?: AgentKind.entries.toSet()) }
+    val enabledFlow = remember { ChatViewModelHolder.peek()?.enabledAgents ?: MutableStateFlow(snap?.enabledAgents?.toSet() ?: ShippedAgentKinds.toSet()) }
     val enabled by enabledFlow.collectAsState()
     val recentOn by HomePrefs.recentInMenu.collectAsState()
     val colors by HomePrefs.colors.collectAsState()
@@ -533,7 +534,7 @@ private fun ChatPickerDialog(title: String, chats: List<HomeChat>, onDismiss: ()
 }
 
 /**
- * Picks a script anywhere in the home (AntiGem's, or the Ubuntu chroot's) and puts a link to it in ~/.shortcuts, or in
+ * Picks a script anywhere in the home (Sarvam Code's, or the Ubuntu chroot's) and puts a link to it in ~/.shortcuts, or in
  * ~/.shortcuts/tasks to run in the background: the script stays where it is, no copy.
  */
 @Composable

@@ -492,7 +492,7 @@ object YouTubeMediaSessionManager {
         ensureChannelCreated(context)
         registerReceiver(context)
 
-        mediaSession = MediaSession(context.applicationContext, "AntiGemYouTubeMedia").apply {
+        mediaSession = MediaSession(context.applicationContext, "Sarvam CodeYouTubeMedia").apply {
             setCallback(object : MediaSession.Callback() {
                 override fun onPlay() {
                     runOnMainThread { play() }

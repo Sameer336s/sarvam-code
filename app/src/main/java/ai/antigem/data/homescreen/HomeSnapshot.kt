@@ -8,6 +8,7 @@ import ai.antigem.data.agent.ChatCompletionMonitor
 import ai.antigem.data.preferences.PinnedChats
 import ai.antigem.data.voice.VoiceCallLauncher
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.domain.model.Conversation
 import ai.antigem.ui.chat.ChatViewModel
 import ai.antigem.ui.homescreen.HomeWidgets
@@ -48,7 +49,7 @@ data class HomeChat(
     /** It finished while you were not looking at it, and you have not opened it since. */
     val done: Boolean = false
 ) {
-    val agentKind: AgentKind get() = AgentKind.entries.firstOrNull { it.name == agent } ?: AgentKind.AGY
+    val agentKind: AgentKind get() = AgentKind.entries.firstOrNull { it.name == agent } ?: AgentKind.OPENCODE
 }
 
 @Serializable
@@ -59,7 +60,7 @@ data class HomeData(
     /** The new-chat default (AgentKind name). */
     val defaultAgent: String? = null,
     val savedAt: Long = 0L,
-    /** The app has written this at least once (false: the widgets ask to open AntiGem once). */
+    /** The app has written this at least once (false: the widgets ask to open Sarvam Code once). */
     val loaded: Boolean = false
 ) {
     val enabledAgents: List<AgentKind> get() = agents.mapNotNull { a -> AgentKind.entries.firstOrNull { it.name == a } }
@@ -68,7 +69,7 @@ data class HomeData(
 /**
  * The chats the home screen shows, saved by the app whenever its chat list changes: the widgets and the app icon's
  * menu only read this, so they work while the server is down or the app is not running (then they show the last
- * saved list; it updates live while AntiGem runs, in the background too).
+ * saved list; it updates live while Sarvam Code runs, in the background too).
  *
  * Kept: the newest chats and every pinned chat. Subagent, read-only and archived chats are left out.
  */
@@ -238,7 +239,7 @@ object HomeSnapshot {
         val chats = (fresh + kept).distinctBy { it.id }.sortedByDescending { it.updatedAt }
         val data = HomeData(
             chats = chats,
-            agents = AgentKind.entries.filter { it in inp.enabled }.map { it.name },
+            agents = ShippedAgentKinds.filter { it in inp.enabled }.map { it.name },
             defaultAgent = inp.defaultAgent.name,
             savedAt = System.currentTimeMillis(),
             loaded = true

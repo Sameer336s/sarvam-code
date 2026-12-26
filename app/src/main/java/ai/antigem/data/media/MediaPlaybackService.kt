@@ -16,7 +16,7 @@ import androidx.core.content.IntentCompat
 
 /**
  * Lightweight mediaPlayback foreground service that keeps browser and YouTube WebView audio alive
- * when AntiGem is minimized or the screen is turned off/locked.
+ * when Sarvam Code is minimized or the screen is turned off/locked.
  *
  * Holds a partial WakeLock & WifiLock only while media is playing (or briefly during track transitions
  * / notification resume), and releases them while paused to avoid draining battery while keeping the
@@ -24,8 +24,8 @@ import androidx.core.content.IntentCompat
  */
 class MediaPlaybackService : Service() {
     private val mainHandler = Handler(Looper.getMainLooper())
-    private val wakeLock = ai.antigem.data.power.CpuLock("AntiGem:browser-media")
-    private val wifiLock = ai.antigem.data.power.WifiPerformanceLock("AntiGem:browser-media-wifi")
+    private val wakeLock = ai.antigem.data.power.CpuLock("Sarvam Code:browser-media")
+    private val wifiLock = ai.antigem.data.power.WifiPerformanceLock("Sarvam Code:browser-media-wifi")
     private val expireWifi = Runnable { wifiLock.set(this, false) }
     private var isForeground = false
     private var pendingWakeRelease: Runnable? = null
@@ -206,7 +206,7 @@ class MediaPlaybackService : Service() {
                 }
                 return
             }
-            ai.antigem.data.power.CpuLock("AntiGem:browser-media-pulse").acquire(context, durationMs)
+            ai.antigem.data.power.CpuLock("Sarvam Code:browser-media-pulse").acquire(context, durationMs)
         }
 
         fun stop(context: Context) {

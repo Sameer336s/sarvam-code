@@ -12,7 +12,7 @@ This folder is already shaped for that (`app/src/main/...`, Gradle, `fastlane/`,
 
 | Requirement | Status here |
 |---|---|
-| Public source repo with a real FOSS licence file | `LICENSE` = GPL-3.0 (required: the mascot comes from AntiGem, which is GPL-3.0) |
+| Public source repo with a real FOSS licence file | `LICENSE` = GPL-3.0 (required: the mascot comes from Sarvam Code, which is GPL-3.0) |
 | Only FOSS dependencies | none at all — no AndroidX, no Firebase, no Play Services, no trackers |
 | Buildable with command-line tools on Linux | Gradle wrapper + AGP, or `tools/build.sh` (aapt2/javac/d8) |
 | No prebuilt binaries or blobs | only the standard `gradle-wrapper.jar` |
@@ -66,7 +66,7 @@ App name: Gemmy
 Package id: com.gemmy.overlay
 Source code: https://github.com/Sameer336s/gemmy
 Licence: GPL-3.0-only
-Description: A tiny floating mascot (the AntiGem mascot) that sits on top of the
+Description: A tiny floating mascot (the Sarvam Code mascot) that sits on top of the
 home screen and every app. Tap, drag, double-tap, long-press for a small menu.
 No internet permission, no trackers, no dependencies.
 Build: ./gradlew assembleRelease (Gradle 8.9, AGP 8.7.3, compileSdk 35, minSdk 26)
@@ -166,7 +166,7 @@ queue is volunteer-run.
 
 * Proprietary SDKs (Firebase, GMS, Crashlytics, ad networks) — none.
 * Prebuilt `.jar`/`.so` blobs without source — none (wrapper jar is standard tooling).
-* A licence that is not FOSS, or no licence file — GPL-3.0, matching AntiGem.
+* A licence that is not FOSS, or no licence file — GPL-3.0, matching Sarvam Code.
 * Tracking, telemetry, "phone home" — no internet permission at all.
 * A build that needs a proprietary IDE — Gradle only.
 

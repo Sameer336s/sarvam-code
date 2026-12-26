@@ -6,7 +6,7 @@ func sarvamAgents() map[string]interface{} {
 		a := map[string]interface{}{
 			"description": description,
 			"mode":        "primary",
-			"model":       "sarvam/sarvam-105b",
+			"model":       "sarvam/sarvam-105b-conversations",
 			"system":      system + " Reply in the language the user writes in, including Indian languages and code-mixed text.",
 		}
 		if readOnly {

@@ -138,8 +138,8 @@ class AppUpdateManager(private val context: Context) {
 
             val release = releaseFor(JSONObject(rawJson)) ?: return@withContext Result.success(null)
 
-            // each release (tag v<version>) has the app as AntiGem-v<version>.apk, the chroot build as
-            // AntiGem-v<version>-chroot.apk and the x86_64 build as AntiGem-v<version>-x86_64.apk
+            // each release (tag v<version>) has the app as Sarvam Code-v<version>.apk, the chroot build as
+            // Sarvam Code-v<version>-chroot.apk and the x86_64 build as Sarvam Code-v<version>-x86_64.apk
             // (scripts/build_all_apks.sh): an install keeps getting its own kind
             val downloadUrl = apkUrl(release.name, BuildConfig.APK_SUFFIX)
 
@@ -204,7 +204,7 @@ class AppUpdateManager(private val context: Context) {
     }
 
     private fun apkUrl(versionName: String, suffix: String) =
-        "https://github.com/antigem/antigem/releases/download/v$versionName/AntiGem-v$versionName$suffix.apk"
+        "https://github.com/antigem/antigem/releases/download/v$versionName/Sarvam Code-v$versionName$suffix.apk"
 
     /** Whether the release file is on GitHub (a release is published before CI has uploaded its APKs). */
     private fun isPublished(url: String): Boolean = try {
@@ -219,7 +219,7 @@ class AppUpdateManager(private val context: Context) {
     }
 
     /**
-     * The chroot build (AntiGem-v<version>-chroot.apk) for an install of the normal build, which has no Ubuntu chroot:
+     * The chroot build (Sarvam Code-v<version>-chroot.apk) for an install of the normal build, which has no Ubuntu chroot:
      * try the newest compatible release first, then this app's own version. Both use the same package and key.
      */
     suspend fun findChrootBuild(versionJsonUrl: String = DEFAULT_VERSION_URL): Result<String> = withContext(Dispatchers.IO) {
@@ -240,7 +240,7 @@ class AppUpdateManager(private val context: Context) {
             }.distinct()
             val url = versions.map { apkUrl(it, "-chroot") }.firstOrNull { isPublished(it) }
             if (url != null) Result.success(url)
-            else Result.failure(Exception("The chroot build of AntiGem ${versions.first()} is not on GitHub yet. Try again later, or open the releases page."))
+            else Result.failure(Exception("The chroot build of Sarvam Code ${versions.first()} is not on GitHub yet. Try again later, or open the releases page."))
         } catch (e: Exception) {
             Log.e(TAG, "Chroot build lookup failed: ${e.message}", e)
             Result.failure(e)

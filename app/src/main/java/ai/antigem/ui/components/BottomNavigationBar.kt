@@ -272,7 +272,7 @@ internal fun BottomNavigationPreview(config: BottomNavigation, pins: List<String
 }
 
 // Miuix's stock bar clamps a missing selection to index zero and disables shading.
-// Share its material with the rest of AntiGem's liquid panels, including the optional lens.
+// Share its material with the rest of Sarvam Code's liquid panels, including the optional lens.
 @Composable
 private fun Modifier.navigationSurface(page: ChatBackdrop?, surface: Color, ink: Color): Modifier {
     if (page == null) {

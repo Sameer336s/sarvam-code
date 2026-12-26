@@ -1,6 +1,7 @@
 package ai.antigem.ui.settings.home
 
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.i18n.L
 import ai.antigem.ui.components.AgentLogo
 import ai.antigem.ui.settings.*
@@ -28,7 +29,7 @@ internal fun SettingsDirectory(
     fun link(id: SettingsSection, icon: ImageVector) = SettingsRowItem(
         icon, accents[id.accentIndex], id.title, id = id.name
     ) { open(SettingsRoute.of(id)) }
-    fun agentLinks() = AgentKind.entries.mapNotNull { kind ->
+    fun agentLinks() = ShippedAgentKinds.mapNotNull { kind ->
         val id = kind.settingsSection
         if (!access.allows(id)) return@mapNotNull null
         SettingsRowItem({ AgentLogo(kind, it) }, id.title, id = id.name) { open(SettingsRoute.of(id)) }

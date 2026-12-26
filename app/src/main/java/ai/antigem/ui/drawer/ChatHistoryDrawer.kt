@@ -6,6 +6,7 @@ import ai.antigem.data.preferences.NavigationChat
 import ai.antigem.ui.components.LocalChatPinActions
 import ai.antigem.data.teams.ChatKind
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.ui.components.rememberBouncyLazyScroll
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -245,7 +246,7 @@ internal fun ChatHistoryDrawer(
     val count = snapshot.count
     val visibleAgents = remember(enabledAgents, snapshot.catalog.agents) {
         val base = enabledAgents.ifEmpty { snapshot.catalog.agents }
-        AgentKind.entries.filter { it in base }
+        ShippedAgentKinds.filter { it in base }
     }
     LaunchedEffect(visibleAgents, jarvisEnabled, teamsEnabled, filter, state) {
         if ((agentFilter != null && agentFilter !in visibleAgents && state.snapshot != null) ||
@@ -480,7 +481,7 @@ internal fun ChatHistoryDrawer(
                             }
                         }
                         try {
-                            ai.antigem.data.service.AntiGemService.stop(context)
+                            ai.antigem.data.service.Sarvam CodeService.stop(context)
                         } catch (e: Exception) {
                             Log.e("ChatHistoryDrawer", "Error stopping service", e)
                             try {

@@ -19,7 +19,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import ai.antigem.i18n.L
 
-/** PATH for SSH sessions; also finds the tools of AntiGem or Termux when the host is an Android phone. */
+/** PATH for SSH sessions; also finds the tools of Sarvam Code or Termux when the host is an Android phone. */
 val UNIVERSAL_SSH_PATH =
     "export PATH=\"\$HOME/.local/bin:\$HOME/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:" +
         linkedSetOf(BuildConfig.APPLICATION_ID, "ai.antigem", "com.termux").joinToString(":") { "/data/data/$it/files/usr/bin" } +
@@ -105,7 +105,7 @@ class LocalPtySession(
     /** A new Termux installation must never run pkg in the previously selected Ubuntu runtime. */
     private val forceTermux: Boolean = false
 ) : TerminalSessionClient {
-    private val TAG = "AntiGemTerminal"
+    private val TAG = "Sarvam CodeTerminal"
 
     var assignedPaneId: String? = initialPaneId
     var assignedWindowId: String? = initialWindowId
@@ -1201,7 +1201,7 @@ class LocalPtySession(
 }
 
 object LocalTerminalManager {
-    private const val TAG = "AntiGemTerminal"
+    private const val TAG = "Sarvam CodeTerminal"
     private const val TMUX_SESSION_NAME = "antigem"
 
     var lastKnownCols: Int = 60

@@ -1,13 +1,13 @@
 # Getting started
 
-This page builds a first mini app step by step: a folder, a manifest, a page, a script, a stylesheet with the UI kit, and an icon. It then shows how to open the app, how hot reload works, where the console and developer tools are, how to reset the app's data, the rules every good app follows, and the development loop with the Mini App Developer MCP. No build step and no install are needed: AntiGem runs the folder as it is.
+This page builds a first mini app step by step: a folder, a manifest, a page, a script, a stylesheet with the UI kit, and an icon. It then shows how to open the app, how hot reload works, where the console and developer tools are, how to reset the app's data, the rules every good app follows, and the development loop with the Mini App Developer MCP. No build step and no install are needed: Sarvam Code runs the folder as it is.
 
 ## What you need
 
-- AntiGem with **Developer mode** on (Mini Apps → `</>`; on by default in the beta).
-- A way to write files into `~/mini-apps/`: an agent, AntiGem's IDE or terminal, or the [Mini App Developer MCP](developer-mcp.md).
+- Sarvam Code with **Developer mode** on (Mini Apps → `</>`; on by default in the beta).
+- A way to write files into `~/mini-apps/`: an agent, Sarvam Code's IDE or terminal, or the [Mini App Developer MCP](developer-mcp.md).
 
-`~` is AntiGem's home folder (in the `com.termux` build, `/data/data/com.termux/files/home`).
+`~` is Sarvam Code's home folder (in the `com.termux` build, `/data/data/com.termux/files/home`).
 
 ## 1. Create the folder
 
@@ -74,8 +74,8 @@ Each folder with a `manifest.json` is one app. Write plain HTML, CSS and JavaScr
 </html>
 ```
 
-- `/_antigem/ui.css` is AntiGem's UI kit: Material 3 components that follow the user's AntiGem theme, light and dark ([ui.md](ui.md)).
-- Don't add the SDK yourself. AntiGem puts `<script src="/_antigem/sdk.js">` at the top of `<head>` of every HTML page, so `window.AntiGem` exists before your scripts run. A viewport tag is added too when the page has none.
+- `/_antigem/ui.css` is Sarvam Code's UI kit: Material 3 components that follow the user's Sarvam Code theme, light and dark ([ui.md](ui.md)).
+- Don't add the SDK yourself. Sarvam Code puts `<script src="/_antigem/sdk.js">` at the top of `<head>` of every HTML page, so `window.Sarvam Code` exists before your scripts run. A viewport tag is added too when the page has none.
 - The app is served at its own origin, `https://com-example-tally.antigem.invalid/`, with the app folder as the root: `/style.css` is `tally/style.css`.
 
 ## 4. style.css
@@ -91,10 +91,10 @@ Use the theme variables (`--ag-primary`, `--ag-surface`, `--ag-on-surface`, …)
 ## 5. app.js
 
 ```js
-const AG = window.AntiGem;
+const AG = window.Sarvam Code;
 const countEl = document.getElementById('count');
 
-// AntiGem.storage: native, synchronous, JSON values, survives restarts
+// Sarvam Code.storage: native, synchronous, JSON values, survives restarts
 let count = AG.storage.get('count', 0);
 render();
 
@@ -125,11 +125,11 @@ The full API is in [api-reference.md](api-reference.md); storage options in [sto
 
 ## 6. icon.png
 
-A square PNG, 192 × 192 or larger. Without an icon (or with one Android can't decode, such as SVG), AntiGem draws a rounded tile in `theme_color` with the first letter of the name.
+A square PNG, 192 × 192 or larger. Without an icon (or with one Android can't decode, such as SVG), Sarvam Code draws a rounded tile in `theme_color` with the first letter of the name.
 
 ## 7. Open it
 
-1. In AntiGem, open the chat drawer and tap the **Mini Apps** icon (the apps grid icon, next to the Themes palette).
+1. In Sarvam Code, open the chat drawer and tap the **Mini Apps** icon (the apps grid icon, next to the Themes palette).
 2. **Tally** is in the grid with the label `DEV · 1.0.0`. The grid rescans every time the screen comes back; the refresh icon rescans by hand. If the manifest has an error, the folder is listed in red with the reason instead (`~/mini-apps/tally isn't an app: …`).
 3. Tap it. The app opens full screen with a splash in its color (marked `DEV`), and gets its own card in Android's Recents.
 
@@ -164,7 +164,7 @@ The same console is written to a file, for agents and for `tail -f`:
 tail -f ~/.antigem/mini-apps/com.example.tally/console.log
 ```
 
-Lines look like `14:03:22.418 ERROR Uncaught TypeError: … (/app.js:12)`. Blocked requests, 404s and permission errors are logged there too. From code: `AntiGem.dev.console()` opens the console, `AntiGem.dev.devtools()` opens Eruda.
+Lines look like `14:03:22.418 ERROR Uncaught TypeError: … (/app.js:12)`. Blocked requests, 404s and permission errors are logged there too. From code: `Sarvam Code.dev.console()` opens the console, `Sarvam Code.dev.devtools()` opens Eruda.
 
 ## 10. Reset the app's data
 
@@ -174,7 +174,7 @@ The data lives in `~/.antigem/mini-apps/<id>/`, outside the app folder, so editi
 
 | File | Holds |
 |---|---|
-| `kv.db` | `localStorage` and `AntiGem.storage` |
+| `kv.db` | `localStorage` and `Sarvam Code.storage` |
 | `idb.db` | IndexedDB |
 | `cookies.db` | The app's cookie jar |
 | `files/` | The app's `data/` folder |
@@ -201,8 +201,8 @@ Saving the manifest reloads the app; `request()` shows the native prompt. See [n
 
 - [ ] **Offline first.** Don't load CDNs or web fonts unless the app truly needs the network and declares it. Bundle small libraries into the folder.
 - [ ] **Theme colors only.** Use the UI kit or the `--ag-*` variables for every color; test in light and dark. Never hard-code white or black backgrounds.
-- [ ] **Native UI.** Use `AntiGem.ui` for dialogs, sheets, pickers and toasts, and `AntiGem.device.haptic` on important taps.
-- [ ] **Handle back.** Register `AntiGem.onBack` to close in-page panels and go back to the first tab before the app closes.
+- [ ] **Native UI.** Use `Sarvam Code.ui` for dialogs, sheets, pickers and toasts, and `Sarvam Code.device.haptic` on important taps.
+- [ ] **Handle back.** Register `Sarvam Code.onBack` to close in-page panels and go back to the first tab before the app closes.
 - [ ] **Fewest permissions.** Declare only what you use, the narrowest hosts and folders, and handle `NotAllowedError` with a friendly message.
 - [ ] **No errors.** Test with the console or `console.log`, and fix every error before calling the app done.
 - [ ] **Stable id, growing version.** Never change `id`; bump `version` with every change you ship.
@@ -217,7 +217,7 @@ With the **Mini App Developer** preset added to an agent's MCP settings (or the 
 3. Open it on the phone (`miniapp_open`); hot reload picks up later writes, `miniapp_reload` forces one.
 4. Check it: read the console (`miniapp_console`), run JavaScript in the page (`miniapp_eval`), look at it (`miniapp_screenshot`).
 5. Fix and repeat until the console is clean.
-6. Check the manifest and files (`miniapp_validate`), then sign (`miniapp_sign`) and install (`miniapp_install`) a package to test it as users get it. Installing opens AntiGem's install screen on the phone, and you confirm it there.
+6. Check the manifest and files (`miniapp_validate`), then sign (`miniapp_sign`) and install (`miniapp_install`) a package to test it as users get it. Installing opens Sarvam Code's install screen on the phone, and you confirm it there.
 
 The tools and their parameters are in [developer-mcp.md](developer-mcp.md). Signing uses the phone's developer key; the model never sees the key or its password ([signing-and-distribution.md](signing-and-distribution.md#back-up-the-key)). A package can't take the id of a development app that is still in `~/mini-apps`, so to install a signed copy on the phone you develop on, use another id or remove the development folder first.
 
@@ -225,6 +225,6 @@ The tools and their parameters are in [developer-mcp.md](developer-mcp.md). Sign
 
 - [manifest.md](manifest.md): every manifest field.
 - [permissions.md](permissions.md): what each permission allows.
-- [api-reference.md](api-reference.md): the whole `AntiGem` API.
+- [api-reference.md](api-reference.md): the whole `Sarvam Code` API.
 - [signing-and-distribution.md](signing-and-distribution.md): ship the app to other phones.
 - The sample apps in `~/mini-apps` (Habits, Pocket Notes, Focus, Gallery, Sky, Explorer, Dev Toolbox, Showcase) show every feature in working code.

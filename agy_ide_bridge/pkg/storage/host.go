@@ -141,7 +141,7 @@ func (h *Host) allowed(path string) bool {
 		} else {
 			return false
 		}
-		if len(parts) > 0 && strings.EqualFold(parts[0], ".AntiGem-Recycle") {
+		if len(parts) > 0 && strings.EqualFold(parts[0], ".Sarvam Code-Recycle") {
 			return false
 		}
 		return len(parts) < 2 || !strings.EqualFold(parts[0], "Android") || !(strings.EqualFold(parts[1], "data") || strings.EqualFold(parts[1], "obb"))

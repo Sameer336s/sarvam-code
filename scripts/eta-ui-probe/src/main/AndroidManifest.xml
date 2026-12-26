@@ -5,7 +5,7 @@
     <application
         android:allowBackup="false"
         android:icon="@drawable/ic_probe"
-        android:label="AntiGem UI Probe"
+        android:label="Sarvam Code UI Probe"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".ProbeActivity"

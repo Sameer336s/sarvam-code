@@ -202,13 +202,26 @@ internal fun AppInformation() {
             SettingsDetailRow(details.nativeArchitecture, Build.SUPPORTED_ABIS.firstOrNull() ?: BuildConfig.TARGET_ABI,
                 Modifier.searchableSetting(SettingsSection.ABOUT, L.settings.dialog.nativeArchitecture, keywords = "cpu abi"))
         }
+        ConnectionCard {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Icon(Icons.Outlined.Person, null, Modifier.size(24.dp), tint = colors[0])
+                Text(L.settings.dialog.developer, fontSize = 14.sp, lineHeight = 19.sp, fontWeight = FontWeight.SemiBold)
+            }
+            SettingsDetailRow(L.settings.dialog.developerName, "Sameer Sayyad",
+                Modifier.searchableSetting(SettingsSection.ABOUT, L.settings.dialog.developerName))
+            SettingsDetailRow(L.settings.dialog.developerDiscord, "sameer336s",
+                Modifier.searchableSetting(SettingsSection.ABOUT, L.settings.dialog.developerDiscord))
+            SettingsDetailRow(L.settings.dialog.developerWebsite, "sameer-sayyad.netlify.app",
+                Modifier.searchableSetting(SettingsSection.ABOUT, L.settings.dialog.developerWebsite))
+        }
         SearchableSetting(SettingsSection.ABOUT, L.settings.dialog.resourcesRepository, keywords = "discord github community links help") {
             Column {
                 SettingsGroupLabel(details.resourcesRepository)
                 SettingsRowGroup(listOf(
-                    link(details.discordCommunity, stringResource(R.string.discord_invite_url), Icons.Outlined.Forum),
-                    link(details.githubRepository, "https://github.com/antigem/antigem", Icons.Outlined.Code),
-                    link(details.releaseChangelogs, "https://github.com/antigem/antigem/releases", Icons.Outlined.History)
+                    link(details.discordCommunity, "https://discord.com/invite/sarvamcode", Icons.Outlined.Forum),
+                    link(details.githubRepository, "https://github.com/Sameer336s/sarvam-code", Icons.Outlined.Code),
+                    link(details.releaseChangelogs, "https://github.com/Sameer336s/sarvam-code/releases", Icons.Outlined.History),
+                    link(L.settings.dialog.developerWebsite, "https://sameer-sayyad.netlify.app", Icons.Outlined.Language)
                 ))
             }
         }

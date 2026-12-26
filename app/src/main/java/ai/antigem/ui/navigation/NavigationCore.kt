@@ -2,6 +2,7 @@ package ai.antigem.ui.navigation
 
 import ai.antigem.AppViewMode
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -403,7 +404,7 @@ internal class NavigationStack(
             records: List<SavedVisitRecord>,
             enabledModes: Set<AppViewMode>,
             enabledSettingsSections: Set<String>,
-            enabledAgents: Set<AgentKind> = AgentKind.entries.toSet(),
+            enabledAgents: Set<AgentKind> = ShippedAgentKinds.toSet(),
         ): RestoreResult {
             var dropped = false
             val restored = mutableListOf<NavigationEntry>()

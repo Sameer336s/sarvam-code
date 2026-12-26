@@ -9,6 +9,7 @@ import ai.antigem.data.remote.AndroidLocalBridgeServer
 import ai.antigem.data.remote.LocalServerAuth
 import ai.antigem.data.teams.health.MemberHealth
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.isShipped
 import ai.antigem.domain.model.McpServerSpec
 import ai.antigem.i18n.L
 import ai.antigem.ui.settings.LocalSettingsReady
@@ -49,7 +50,7 @@ private fun resumeCount(): Int {
 internal fun SetupNextStep(voice: Boolean, checks: Map<AgentKind, Boolean>) {
     val vm = JarvisController.vm
     val id by P.agent.state.collectAsState()
-    val agent = AgentKind.entries.firstOrNull { it.name == id && it != AgentKind.LOCAL }
+    val agent = AgentKind.entries.firstOrNull { it.name == id && it != AgentKind.LOCAL && it.isShipped() }
     val enabled by vm.enabledAgents.collectAsState()
     val next = when {
         agent == null -> L.jarvis.settings.pickTheAgentJarvisTalksTo
@@ -69,7 +70,7 @@ internal fun SetupNextStep(voice: Boolean, checks: Map<AgentKind, Boolean>) {
 @Composable
 internal fun JarvisSetup(checks: MutableMap<AgentKind, Boolean>, open: (SettingsSection) -> Unit) {
     val id by P.agent.state.collectAsState()
-    val agent = AgentKind.entries.firstOrNull { it.name == id && it != AgentKind.LOCAL }
+    val agent = AgentKind.entries.firstOrNull { it.name == id && it != AgentKind.LOCAL && it.isShipped() }
     val enabled by JarvisController.vm.enabledAgents.collectAsState()
     val voice by P.voiceAssistant.state.collectAsState()
     searchDependency(agent == null || agent !in enabled, "settings.assistants.setupAgent", L.settings.assistants.setupAgent) { true }

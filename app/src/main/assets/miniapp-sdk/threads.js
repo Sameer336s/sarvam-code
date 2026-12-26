@@ -1,6 +1,6 @@
 /*
- * AntiGem Mini Apps SDK: threads. Runs in pages and workers.
- *  - Every Worker gets the SDK first (native fetch/XHR/WebSocket/indexedDB/AntiGem inside the thread):
+ * Sarvam Code Mini Apps SDK: threads. Runs in pages and workers.
+ *  - Every Worker gets the SDK first (native fetch/XHR/WebSocket/indexedDB and the AntiGem SDK inside the thread):
  *    same-origin worker files get it injected by the runtime (?__agw), blob: workers get a small bootstrap.
  *  - AntiGem.thread: run a function on another CPU core without writing a worker file. Each thread is a real
  *    OS thread with its own V8 engine; a pool sized to the phone's cores is kept warm and reused.
@@ -41,7 +41,7 @@
     AG.define(G, 'Worker', Worker);
   }
 
-  // ------------------------------------------------------------------ AntiGem.thread
+  // ------------------------------------------------------------------ AntiGem.thread (Sarvam Code threads)
   // What each pool thread runs: receive {src, args}, call the function, send the result back.
   var RUNNER = '(' + function () {
     var cache = new Map();

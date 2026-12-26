@@ -532,7 +532,7 @@ private fun PermissionRow(
     }
 }
 
-/** Includes changes made outside AntiGem while the user was in Android Settings. */
+/** Includes changes made outside Sarvam Code while the user was in Android Settings. */
 @Composable
 internal fun rememberBatteryExemption(): Boolean {
     val context = LocalContext.current

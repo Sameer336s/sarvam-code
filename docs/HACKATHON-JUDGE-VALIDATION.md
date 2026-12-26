@@ -54,7 +54,7 @@ Demonstrate a specific problem solved for a real mobile developer:
 
 ## 4. Originality — 10 points target
 
-Sarvam Code is based on the GPL-3.0 AntiGem project. Be transparent about that foundation. The original contribution should be demonstrated as the Sarvam-centred Android workflow, not claimed as a wholly new IDE engine.
+Sarvam Code is based on the GPL-3.0 Sarvam Code project. Be transparent about that foundation. The original contribution should be demonstrated as the Sarvam-centred Android workflow, not claimed as a wholly new IDE engine.
 
 - [ ] Show Sarvam as the primary model/tool layer in the real workflow.
 - [ ] Demonstrate a complete Indian-language-to-code task, not only translation in isolation.

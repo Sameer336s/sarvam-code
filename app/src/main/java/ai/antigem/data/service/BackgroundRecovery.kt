@@ -59,10 +59,10 @@ class BackgroundRecoveryReceiver : BroadcastReceiver() {
                 val pet = withTimeoutOrNull(4000) { outsidePetSettings(AuthPreferences(app)).first() }
                 // After a reboot there is no local agent turn to bring back for "While an agent works".
                 if (pet?.outsideWhen != PetSettings.OUTSIDE_ALWAYS || BackgroundRecovery.hasExited(app)) return@launch
-                AntiGemService.restoreAfterBoot(app)
+                Sarvam CodeService.restoreAfterBoot(app)
                 PetFloating.attach(app)
             } catch (e: Exception) {
-                Log.w("BackgroundRecovery", "Could not restore AntiGem after boot", e)
+                Log.w("BackgroundRecovery", "Could not restore Sarvam Code after boot", e)
             } finally {
                 pending.finish()
             }

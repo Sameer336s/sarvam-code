@@ -17,7 +17,7 @@ object PromptExpansion {
     /** The rest is the user's question, including any examples of other slash commands. */
     internal fun withGuide(text: String, guide: String): String {
         val start = text.indexOf('/')
-        val end = start + 1 + AntiGemGuide.COMMAND.length
+        val end = start + 1 + Sarvam CodeGuide.COMMAND.length
         return text.substring(0, start) + labeled(text.substring(start, end), guide) + text.substring(end)
     }
 
@@ -71,9 +71,9 @@ object PromptExpansion {
     /** Where [text] (as the user typed it) has a command that expands: an enabled plugin's `/plu:` or a custom command. For highlighting. */
     fun commandRanges(text: String): List<IntRange> {
         if (!text.contains('/')) return emptyList()
-        if (AntiGemGuide.question(text) != null) {
+        if (Sarvam CodeGuide.question(text) != null) {
             val start = text.indexOf('/')
-            return listOf(start..start + AntiGemGuide.COMMAND.length)
+            return listOf(start..start + Sarvam CodeGuide.COMMAND.length)
         }
         return TOKEN.findAll(text).filter { match ->
             val token = match.groupValues[1]
@@ -110,19 +110,19 @@ object PromptExpansion {
         val skill = skillName?.let { name -> plugin.skills.firstOrNull { it.name == name } }
         if (skill != null) {
             val name = skill.name
-            lines += "The user wants you to use the custom AntiGem plugin \"${plugin.name}\" (id: ${plugin.id}) and its skill \"$name\"."
+            lines += "The user wants you to use the custom Sarvam Code plugin \"${plugin.name}\" (id: ${plugin.id}) and its skill \"$name\"."
             lines += "- Read the skill file fully before acting: ${skill.path}"
             skill.detailDir?.let { lines += "- Its detail files are in $it/ — open them only when the skill refers to them." }
             lines += "- If you cannot read that file but have the MCP server \"$server\", call its get_skill tool with name \"$name\" instead."
         } else {
-            lines += "The user wants you to use the custom AntiGem plugin \"${plugin.name}\" (id: ${plugin.id})" + (if (plugin.description.isNotBlank()) ": ${plugin.description}" else ".")
+            lines += "The user wants you to use the custom Sarvam Code plugin \"${plugin.name}\" (id: ${plugin.id})" + (if (plugin.description.isNotBlank()) ": ${plugin.description}" else ".")
             val skills = plugin.skills.map { it.name }
             val skillsDir = plugin.skills.firstOrNull()?.path?.substringBeforeLast('/')
             if (skillsDir != null) lines += "- Its skills (guides) are in $skillsDir/: ${skills.take(30).joinToString(", ")}${if (skills.size > 30) ", …" else ""}. Read the one that matches the task before acting."
         }
         // The skill text arrives either way; only the plugin's own tools need its MCP server
         lines += if (plugin.toolCount > 0) {
-            "- The plugin's own tools come from the MCP server \"$server\". Check whether the task depends on them. If it does and you don't have that server's tools, stop and ask the user to enable it in MCP settings → Custom AntiGem Plugin MCP. If it doesn't, do the task with the tools you already have."
+            "- The plugin's own tools come from the MCP server \"$server\". Check whether the task depends on them. If it does and you don't have that server's tools, stop and ask the user to enable it in MCP settings → Custom Sarvam Code Plugin MCP. If it doesn't, do the task with the tools you already have."
         } else {
             "- This plugin has no tools of its own: follow its instructions with the tools you already have."
         }
@@ -130,7 +130,7 @@ object PromptExpansion {
         val others = BrowserExtensionManager.instance.extensions.filter { it.isEnabled && it.id != plugin.id && it.skills.isNotEmpty() }
         if (others.isNotEmpty()) {
             val listed = others.take(10).joinToString("; ") { other -> "${other.id} (${other.skills.first().path.substringBeforeLast('/')}/)" }
-            lines += "- If this plugin depends on another custom AntiGem plugin, also read that plugin's matching skill before using it. Other installed plugins with skills: $listed${if (others.size > 10) "; …" else ""}."
+            lines += "- If this plugin depends on another custom Sarvam Code plugin, also read that plugin's matching skill before using it. Other installed plugins with skills: $listed${if (others.size > 10) "; …" else ""}."
         }
         return lines.joinToString("\n")
     }
@@ -158,11 +158,11 @@ object PromptExpansion {
 
     /** The `/plu` entry point, the EGM commands (when installed) and the user's custom commands, shown in the normal `/` list. */
     fun baseSlashItems(atStart: Boolean = true): List<SlashCommandItem> = buildList {
-        if (atStart && CustomSlashCommands.find(AntiGemGuide.COMMAND) == null) {
-            add(SlashCommandItem(AntiGemGuide.COMMAND, "/antigem", ai.antigem.i18n.L.chat.appGuide.description,
+        if (atStart && CustomSlashCommands.find(Sarvam CodeGuide.COMMAND) == null) {
+            add(SlashCommandItem(Sarvam CodeGuide.COMMAND, "/antigem", ai.antigem.i18n.L.chat.appGuide.description,
                 "skill", argumentHint = ai.antigem.i18n.L.chat.appGuide.question, pinned = true))
         }
-        add(SlashCommandItem("plu", "/plu:", "Use a custom AntiGem plugin and its skills", "plugin"))
+        add(SlashCommandItem("plu", "/plu:", "Use a custom Sarvam Code plugin and its skills", "plugin"))
         addAll(ai.antigem.data.egm.EgmManager.slashItems())
         addAll(CustomSlashCommands.slashItems())
     }

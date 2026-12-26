@@ -33,7 +33,7 @@ import ai.antigem.i18n.L
 class AgyVoiceCallService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var job: Job? = null
-    private val wakeLock = ai.antigem.data.power.CpuLock("AntiGem:agy-voice-call")
+    private val wakeLock = ai.antigem.data.power.CpuLock("Sarvam Code:agy-voice-call")
 
     override fun onBind(intent: Intent?): IBinder? = null
 

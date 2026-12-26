@@ -43,7 +43,9 @@ import java.io.File
  */
 object LanguageManager {
     const val ENGLISH = "en"
-    const val FORMAT = "antigem-language"
+    const val FORMAT = "sarvam-code-language"
+    /** Community language packs built before the rename still say "antigem-language"; both load. */
+    val LANGUAGE_FORMATS = setOf(FORMAT, "antigem-language")
     const val FORMAT_VERSION = 2
     /** Community languages' ids: "repo." + their pack id (user ids never have a dot, see [freeId]). */
     const val REPO_PREFIX = "repo."
@@ -701,7 +703,7 @@ object LanguageManager {
     fun installRepoPack(packId: String, bytes: ByteArray): Language = synchronized(lock) {
         require(LanguageRepo.PACK_ID.matches(packId)) { "bad pack id $packId" }
         val o = JSONObject(String(bytes, Charsets.UTF_8).removePrefix("\uFEFF"))
-        require(o.optString("format") == FORMAT && o.optJSONObject("strings") != null) { "not a language file" }
+        require(o.optString("format") in LANGUAGE_FORMATS && o.optJSONObject("strings") != null) { "not a language file" }
         val id = repoId(packId)
         val f = repoFile(id)
         val tmp = File(f.parentFile, "${f.name}.tmp")

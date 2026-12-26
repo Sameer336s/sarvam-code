@@ -1,4 +1,4 @@
-// Sarvam Tools: Sarvam AI's model APIs as AntiGem plugin (MCP) tools.
+// Sarvam Tools: Sarvam AI's model APIs as Sarvam Code extension (MCP) tools.
 // Docs: https://docs.sarvam.ai — every call sends the Sarvam API key in the api-subscription-key header.
 
 const API = 'https://api.sarvam.ai';
@@ -9,16 +9,14 @@ const VOICE_AGENTS_API = 'https://apps.sarvam.ai/api/scheduling';
 
 const KEY_STORE = 'sarvam_api_key';
 const VOICE_AGENTS_KEY_STORE = 'sarvam_voice_agents_key';
-// The bridge reads this file to add the Sarvam Code provider (Sarvam 105B, Token Factory, Prism) to the model picker.
+// The bridge reads this file to add the Sarvam Code provider (Sarvam 105B Conversations) to the model picker.
 const KEY_FILE = '~/.antigem_bridge/opencode/sarvam_api_key';
 const AUDIO_DIR = '~/sarvam-audio';
 const DOC_DIR = '~/sarvam-docs';
 
+// Sarvam Code runs Sarvam 105B Conversations as its only chat model (docs.sarvam.ai: Token Factory chat).
 const CHAT_MODELS = [
-  'sarvam-105b', 'sarvam-105b-conversations',
-  'glm5.3', 'glm5.3-flash', 'gemma4',
-  'deepseekv4.1-flash-1017', 'deepseekv4.1-flash-1214', 'deepseekv4-pro',
-  'kimi-k3.1-pro', 'qwen38-27b', 'clef',
+  'sarvam-105b-conversations',
 ];
 
 const MIME = {
@@ -131,7 +129,7 @@ async function chat(args) {
   const key = await needKey();
   const prompt = typeof args.prompt === 'string' ? args.prompt.trim() : '';
   if (!prompt) throw new Error('prompt is required');
-  const model = args.model || 'sarvam-105b';
+  const model = args.model || 'sarvam-105b-conversations';
   if (!CHAT_MODELS.includes(model)) throw new Error('Unknown Sarvam model ' + model + '. Use one of: ' + CHAT_MODELS.join(', '));
   const messages = [];
   if (args.system) messages.push({role: 'system', content: String(args.system)});

@@ -37,7 +37,7 @@ open class SafeActivity : Activity() {
 /** Alternate launchers must not start a terminal, script or mini app before the first Alpha opt-in.
  * Open Main without forwarding a foreign intent. The user can repeat the original action after setup. */
 internal fun Activity.redirectToAlphaPreview(): Boolean {
-    if ((application as? AntiGemApplication)?.waitingForAlpha != true) return false
+    if ((application as? Sarvam CodeApplication)?.waitingForAlpha != true) return false
     startActivity(Intent(this, MainActivity::class.java).setAction(Intent.ACTION_MAIN))
     finish()
     return true

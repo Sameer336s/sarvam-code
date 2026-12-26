@@ -1,6 +1,7 @@
 package ai.antigem.ui.onboarding
 
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.isShipped
 import android.content.Context
 import android.content.SharedPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -71,7 +72,7 @@ object FirstSetup {
     /** The agents ticked on the agents step (applied when the setup finishes); empty until then. */
     val agents: Set<AgentKind>
         get() = prefs?.getStringSet(KEY_AGENTS, null).orEmpty()
-            .mapNotNull { n -> AgentKind.entries.firstOrNull { it.name == n } }.toSet()
+            .mapNotNull { n -> AgentKind.entries.firstOrNull { it.name == n } }.filter { it.isShipped() }.toSet()
 
     fun setAgents(value: Set<AgentKind>) {
         prefs?.edit()?.putStringSet(KEY_AGENTS, value.map { it.name }.toSet())?.apply()

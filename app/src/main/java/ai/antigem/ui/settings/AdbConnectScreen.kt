@@ -58,7 +58,7 @@ internal val Amber: androidx.compose.ui.graphics.Color get() = ai.antigem.theme.
 
 @Composable
 fun AdbConnectScreen(cardBg: Color, cardBorder: BorderStroke) {
-    // Both managers are initialized by AntiGemApplication. A refresh must not hide the mode picker.
+    // Both managers are initialized by Sarvam CodeApplication. A refresh must not hide the mode picker.
     val mode by DeviceAccess.mode.collectAsState()
     if (setupForeground(waitForTransition = false)) LaunchedEffect(mode) {
         AdbConnectManager.reconcileAccess()
@@ -735,7 +735,7 @@ internal fun Mono(text: String) = Surface(shape = RoundedCornerShape(8.dp), colo
     Text(text, fontFamily = FontFamily.Monospace, fontSize = 12.sp, modifier = Modifier.fillMaxWidth().padding(10.dp))
 }
 
-/** Under "Turn Wireless debugging on by itself": how long Wireless debugging AntiGem switched on may go unused (Off: it stays on). */
+/** Under "Turn Wireless debugging on by itself": how long Wireless debugging Sarvam Code switched on may go unused (Off: it stays on). */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun WirelessIdleOffChoice(minutes: Int) {

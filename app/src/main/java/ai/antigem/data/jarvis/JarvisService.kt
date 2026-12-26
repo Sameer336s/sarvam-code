@@ -38,7 +38,7 @@ import java.util.UUID
 class JarvisService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var job: Job? = null
-    private val wakeLock = ai.antigem.data.power.CpuLock("AntiGem:jarvis")
+    private val wakeLock = ai.antigem.data.power.CpuLock("Sarvam Code:jarvis")
     private var session: MediaSession? = null
     private var clicks = 0
     private var clickJob: Job? = null
@@ -127,7 +127,7 @@ class JarvisService : Service() {
 
     /**
      * Shows the notification and becomes a microphone foreground service. False when Android refuses: on Android 14+ a
-     * microphone service can't start while AntiGem is in the background (SecurityException /
+     * microphone service can't start while Sarvam Code is in the background (SecurityException /
      * ForegroundServiceStartNotAllowedException).
      */
     private fun enterForeground(intent: Intent?): Boolean = try {

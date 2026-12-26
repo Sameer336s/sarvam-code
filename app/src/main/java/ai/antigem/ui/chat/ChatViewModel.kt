@@ -17,7 +17,7 @@ import ai.antigem.data.daemon.IdeDaemonManager
 import ai.antigem.data.preferences.AuthPreferences
 import ai.antigem.data.power.WorkPower
 import ai.antigem.data.remote.AgyHubClient
-import ai.antigem.data.remote.AntiGemGuide
+import ai.antigem.data.remote.Sarvam CodeGuide
 import ai.antigem.data.remote.PromptExpansion
 import ai.antigem.domain.model.AgentKind
 import ai.antigem.domain.model.AiModel
@@ -167,7 +167,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         val before = enabledAgents.value
         val firstChoice = !hasChosenAgents.value
         agentPrefs.setEnabled(agents)
-        if (newChatAgent.value !in agents) claudePrefs.setNewChatAgent(if (AgentKind.AGY in agents) AgentKind.AGY else agents.first())
+        if (newChatAgent.value !in agents) claudePrefs.setNewChatAgent(if (AgentKind.OPENCODE in agents) AgentKind.OPENCODE else agents.first())
         if (AgentKind.CLAUDE in agents) {
             claudeBackend.start()
             claudeAccount.refreshStatus()
@@ -857,7 +857,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             }
             QueueDecision.SEND -> Unit
         }
-        val question = AntiGemGuide.question(content)
+        val question = Sarvam CodeGuide.question(content)
         if (_contextSend.value != null || (memoryWait != null && (question != null || PromptVariables.config.value.enabled) && delivery == null)) {
             if (delivery == null) {
                 ai.antigem.ui.components.AppToastHelper.showToast(L.chat.screen.preparingContext, ai.antigem.ui.components.ChatToastType.INFO)
@@ -872,9 +872,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         if (question != null && destination != null) {
             val cloud = currentConversation.value?.isCloud == true
             prepareContextSend(destination, content, attachments, delivery, prepare = {
-                AntiGemGuide.prepare(getApplication(), question, cloud)
+                Sarvam CodeGuide.prepare(getApplication(), question, cloud)
             }) { guide ->
-                val typed = PromptExpansion.withGuide(content, "Active AntiGem agent: ${destination.agent.label()}.\n$guide")
+                val typed = PromptExpansion.withGuide(content, "Active Sarvam Code agent: ${destination.agent.label()}.\n$guide")
                 withSendAttachments(attachments, delivery) {
                     sendExpanded(content, typed, attachments, delivery, destination)
                 }
@@ -2637,7 +2637,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
     val sharedBytes = _sharedBytes.asStateFlow()
 
     /**
-     * A chat file another app opened or shared with AntiGem. It is imported only after the user agrees (a planted chat
+     * A chat file another app opened or shared with Sarvam Code. It is imported only after the user agrees (a planted chat
      * is a prompt injection waiting for "continue"), and replaces a chat with the same id only after a second yes.
      */
     fun loadSharedConversationFromUri(context: Context, uri: Uri, name: String? = null) {

@@ -16,7 +16,7 @@ internal fun File.inside(root: File) = this == root || path.startsWith(root.path
 internal data class StorageLocation(val root: File, val title: String, val termux: Boolean = false, val bridge: StorageBridge? = null) {
     val home = File(root, "home")
     val prefix = File(root, "usr")
-    val bin = File(root, if (termux) ".antigem-recycle" else ".AntiGem-Recycle")
+    val bin = File(root, if (termux) ".antigem-recycle" else ".Sarvam Code-Recycle")
     fun accessible(ctx: Context) = bridge != null || termux || TermuxStorageSetupManager.hasStoragePermission(ctx)
 
     fun includes(file: File): Boolean {
@@ -59,7 +59,7 @@ internal data class StorageLocation(val root: File, val title: String, val termu
             ".netrc", ".git-credentials", ".bashrc", ".profile", ".zshrc", ".codex", ".claude", ".gemini")
 
         fun locations(ctx: Context): List<StorageLocation> = buildList {
-            add(StorageLocation(LocalEnvironmentManager.termuxFilesDir(ctx), "AntiGem · Termux", true))
+            add(StorageLocation(LocalEnvironmentManager.termuxFilesDir(ctx), "Sarvam Code · Termux", true))
             val primary = Environment.getExternalStorageDirectory()
             add(StorageLocation(primary, L.files.explorerSource.internalStorage))
             val volumes = ctx.getSystemService(StorageManager::class.java)?.storageVolumes.orEmpty()

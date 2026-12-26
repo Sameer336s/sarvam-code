@@ -293,8 +293,8 @@ func (m *Manager) writeConfig() error {
 		providers["lmstudio"] = map[string]interface{}{"settings": map[string]interface{}{"baseURL": ""}}
 	}
 	cfg := map[string]interface{}{"$schema": "https://opencode.ai/config.json", "providers": providers}
-	// New chats start on Sarvam's flagship; the key is added in the app (OpenCode settings, Providers, Sarvam AI)
-	cfg["model"] = "sarvam/sarvam-105b"
+	// New chats start on Sarvam 105B Conversations; the key is added in the app (OpenCode settings, Providers, Sarvam AI)
+	cfg["model"] = "sarvam/sarvam-105b-conversations"
 	cfg["agents"] = sarvamAgents()
 	cfg["default_agent"] = "sarvam-code"
 	if !lmstudioTaken {

@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.i18n.L
 import ai.antigem.ui.jarvis.Cyan
 import ai.antigem.ui.jarvis.JarvisBotIcon
@@ -69,14 +70,14 @@ fun AgentPicker(
     selected: AgentKind,
     onSelect: (AgentKind) -> Unit,
     modifier: Modifier = Modifier,
-    agents: Collection<AgentKind> = AgentKind.entries,
+    agents: Collection<AgentKind> = ShippedAgentKinds,
     statusColors: Map<AgentKind, Color> = emptyMap(),
     statusLabels: Map<AgentKind, String> = emptyMap(),
     onNewJarvisChat: (() -> Unit)? = null,
     teamsSelected: Boolean = false,
     onOpenTeams: (() -> Unit)? = null
 ) {
-    val visibleAgents = AgentKind.entries.filter { it in agents }
+    val visibleAgents = ShippedAgentKinds.filter { it in agents }
     if (ai.antigem.theme.ModernUi.compact) {
         CompactAgentPicker(selected, visibleAgents, statusColors, statusLabels, teamsSelected, onSelect, onNewJarvisChat, onOpenTeams, modifier)
         return

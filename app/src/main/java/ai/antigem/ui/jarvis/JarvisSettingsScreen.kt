@@ -3,6 +3,7 @@ package ai.antigem.ui.jarvis
 import ai.antigem.data.jarvis.JarvisController
 import ai.antigem.data.jarvis.JarvisPreferences as P
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.isShipped
 import ai.antigem.i18n.L
 import ai.antigem.ui.agents.AgentStatusEntry
 import ai.antigem.ui.settings.SettingsSection
@@ -140,7 +141,7 @@ private fun AgentModel(statuses: List<AgentStatusEntry>, open: (SettingsSection)
     val vm = JarvisController.vm
     val enabled by vm.enabledAgents.collectAsState()
     val name by P.agent.state.collectAsState()
-    val agent = AgentKind.entries.firstOrNull { it.name == name && it != AgentKind.LOCAL }
+    val agent = AgentKind.entries.firstOrNull { it.name == name && it != AgentKind.LOCAL && it.isShipped() }
     val options = listOf(AgentKind.CLAUDE to L.common.claudeCode, AgentKind.AGY to L.common.antigravity,
         AgentKind.OPENCODE to L.drawer.chatHistoryDrawer.opencode, AgentKind.CODEX to L.common.codex,
         AgentKind.DSH to L.common.deepseekHarness)

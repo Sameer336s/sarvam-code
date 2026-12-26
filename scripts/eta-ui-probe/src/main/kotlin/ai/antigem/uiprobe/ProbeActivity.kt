@@ -296,7 +296,7 @@ private fun Composer(modifier: Modifier, backdrop: Backdrop?, dark: Boolean, onA
         .55f to surface.copy(alpha = .98f), 1f to surface
     )).padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 10.dp)) {
         Column(panel.padding(horizontal = 10.dp, vertical = 8.dp)) {
-            // Preserve AntiGem's 120 dp minimum: 56 dp editor, 48 dp actions, 16 dp padding.
+            // Preserve Sarvam Code's 120 dp minimum: 56 dp editor, 48 dp actions, 16 dp padding.
             Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 6.dp, vertical = 5.dp)) {
                 if (input.text.isEmpty()) {
                     Text("Write a note…", style = style, color = colors.onSurface.copy(alpha = .55f))

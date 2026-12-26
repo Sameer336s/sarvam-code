@@ -1,4 +1,4 @@
-// Package term runs shells in pseudo terminals for the browser version of AntiGem (antigem-web): its Terminal panel.
+// Package term runs shells in pseudo terminals for the browser version of Sarvam Code (antigem-web): its Terminal panel.
 // A session lives in the bridge, so it keeps running while the page reloads or closes; a page that comes back
 // reattaches and gets the recent output again. Nothing else uses these routes (the app has its own terminal), so they
 // change nothing for the phone or VS Code.
@@ -278,7 +278,7 @@ func termEnv() []string {
 		}
 		env = append(env, kv)
 	}
-	return append(env, "TERM=xterm-256color", "COLORTERM=truecolor", "TERM_PROGRAM=AntiGem")
+	return append(env, "TERM=xterm-256color", "COLORTERM=truecolor", "TERM_PROGRAM=Sarvam Code")
 }
 
 func homeDir() string {

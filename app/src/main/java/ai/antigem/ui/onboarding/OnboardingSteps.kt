@@ -3,6 +3,7 @@ package ai.antigem.ui.onboarding
 import ai.antigem.data.preferences.TerminalLauncherManager
 import ai.antigem.data.updater.AppUpdateInfo
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.i18n.L
 import ai.antigem.i18n.LanguageManager
 import ai.antigem.i18n.LanguageRepo
@@ -87,7 +88,7 @@ import kotlinx.coroutines.withContext
 // ------------------------------------------------------------------ welcome
 
 /**
- * The first page: what AntiGem is, the language button (top corner; opens [onOpenLanguage]), a suggestion to use the
+ * The first page: what Sarvam Code is, the language button (top corner; opens [onOpenLanguage]), a suggestion to use the
  * phone's own language when the community has translated the app into it, and a newer app version when there is one.
  */
 @Composable
@@ -241,12 +242,12 @@ internal fun AgentsStep(selected: Set<AgentKind>, onSelect: (Set<AgentKind>) -> 
         icon = null,
         hero = {
             BoxWithConstraints {
-                val markSize = ((maxWidth - 36.dp) / AgentKind.entries.size).coerceIn(12.dp, 28.dp)
+                val markSize = ((maxWidth - 36.dp) / ShippedAgentKinds.size).coerceIn(12.dp, 28.dp)
                 Row(
                     Modifier.chatGlass(CircleShape).padding(8.dp).clearAndSetSemantics { },
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    AgentKind.entries.forEach { AgentMark(it, size = markSize) }
+                    ShippedAgentKinds.forEach { AgentMark(it, size = markSize) }
                 }
             }
         },

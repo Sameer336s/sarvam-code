@@ -194,7 +194,7 @@ internal class Pairing(
         val message = call("prepare").text("Sign")
         val parts = message.split('.')
         val now = System.currentTimeMillis() / 1000
-        if (parts.size != 3 || parts[0] != "AntiGem-Link-TLS-v1" ||
+        if (parts.size != 3 || parts[0] != "Sarvam Code-Link-TLS-v1" ||
             (parts[1].toLongOrNull() ?: 0L) !in (now + 1)..(now + 3600) ||
             !parts[2].matches(Regex("[0-9a-f]{64}"))
         ) throw PairFailure("identity_changed")

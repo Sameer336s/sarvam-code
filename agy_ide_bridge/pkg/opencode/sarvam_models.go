@@ -32,19 +32,11 @@ type sarvamModel struct {
 	images  bool
 }
 
-// The model IDs and context sizes are the ones listed at docs.sarvam.ai (Models on Sarvam / Open-Weight Models).
+// The model IDs and context sizes are the ones listed at docs.sarvam.ai (Models on Sarvam / Token Factory).
+// Sarvam Code ships with Sarvam 105B Conversations as its one and only chat model: it is the dialogue-tuned
+// Sarvam model (32K context, no reasoning) that the app's chat and voice flows are built around.
 var sarvamChatModels = []sarvamModel{
-	{"sarvam-105b", "Sarvam 105B", 131072, false},
 	{"sarvam-105b-conversations", "Sarvam 105B Conversations", 32768, false},
-	{"glm5.3", "GLM-5.3 (Token Factory)", 1048576, false},
-	{"glm5.3-flash", "GLM-5.3 Flash (Token Factory)", 1048576, true},
-	{"gemma4", "Gemma 4 31B (Token Factory)", 262144, true},
-	{"deepseekv4.1-flash-1017", "DeepSeek V4.1 Flash 1017 (Token Factory)", 1048576, true},
-	{"deepseekv4.1-flash-1214", "DeepSeek V4.1 Flash 1214 (Token Factory)", 1048576, true},
-	{"deepseekv4-pro", "DeepSeek V4 Pro (Token Factory)", 1048576, false},
-	{"kimi-k3.1-pro", "Kimi K3.1 Pro (Token Factory)", 1048576, true},
-	{"qwen38-27b", "Qwen 3.8 27B (Token Factory)", 262144, true},
-	{"clef", "Clef (Sarvam Prism decisions)", 65536, true},
 }
 
 // sarvamProvider is the OpenCode config entry for the Sarvam Code provider.

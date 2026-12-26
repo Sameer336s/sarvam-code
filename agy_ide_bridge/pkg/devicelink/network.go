@@ -304,7 +304,7 @@ type joined struct {
 }
 
 func group(cs tls.ConnectionState) ([32]byte, error) {
-	b, err := cs.ExportKeyingMaterial("EXPORTER-AntiGem-Link-v1", nil, 32)
+	b, err := cs.ExportKeyingMaterial("EXPORTER-Sarvam Code-Link-v1", nil, 32)
 	if err != nil {
 		return [32]byte{}, err
 	}

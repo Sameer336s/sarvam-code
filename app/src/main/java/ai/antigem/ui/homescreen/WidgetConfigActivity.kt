@@ -72,6 +72,7 @@ import ai.antigem.data.homescreen.HomePrefs
 import ai.antigem.data.homescreen.HomeSnapshot
 import ai.antigem.data.preferences.AuthPreferences
 import ai.antigem.domain.model.AgentKind
+import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.theme.GeminiTheme
 import ai.antigem.theme.isSystemInDarkThemeRobust
 import ai.antigem.ui.components.mergedIntoRow
@@ -157,7 +158,7 @@ class WidgetConfigActivity : SafeComponentActivity() {
     }
 
     private fun enabledAgents(): List<AgentKind> =
-        HomeSnapshot.state.value?.enabledAgents?.takeIf { it.isNotEmpty() } ?: AgentKind.entries
+        HomeSnapshot.state.value?.enabledAgents?.takeIf { it.isNotEmpty() } ?: ShippedAgentKinds
 
     // ------------------------------------------------------------------ Chats
 

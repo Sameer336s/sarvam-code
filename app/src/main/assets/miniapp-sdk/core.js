@@ -1,5 +1,5 @@
 /*
- * AntiGem Mini Apps SDK: core. Injected first in <head> of every page, before any app script.
+ * Sarvam Code Mini Apps SDK: core. Injected first in <head> of every page, before any app script.
  * The WebView only renders: storage, network, files, dialogs and devices are native, reached through
  * one origin-locked message channel. window.__AG is the internal API used by net.js and idb.js.
  */
@@ -20,7 +20,7 @@
     var s = JSON.stringify(obj);
     if (nativeObj) nativeObj.postMessage(s);
     else if (legacyObj) legacyObj.postMessage(s);
-    else console.warn('[AntiGem] native bridge missing (not running inside AntiGem?)');
+    else console.warn('[Sarvam Code] native bridge missing (not running inside Sarvam Code?)');
   }
 
   function makeError(e) {
@@ -103,7 +103,7 @@
 
   function define(obj, name, value) {
     try { Object.defineProperty(obj, name, { value: value, configurable: true, enumerable: true, writable: true }); }
-    catch (e) { try { obj[name] = value; } catch (x) { console.warn('[AntiGem] could not install ' + name, e); } }
+    catch (e) { try { obj[name] = value; } catch (x) { console.warn('[Sarvam Code] could not install ' + name, e); } }
   }
 
   var backHandlers = [];
@@ -269,7 +269,7 @@
     /** URL for <img>/<video>/fetch. {thumb: px}: a native JPEG thumbnail (photos and video frames). HEIC/HEIF become JPEG. */
     url: function (path, o) { return location.origin + '/_antigem/fs?p=' + encodeURIComponent(path) + (o && o.thumb ? '&thumb=' + Math.round(o.thumb) : ''); },
     pick: function (o) { return call('fs.pick', { accept: (o && o.accept) || '*/*', multiple: !!(o && o.multiple) }); },
-    /** The user picks a folder in AntiGem's file explorer; the app gets the manifest's "pick" access to it. → {path, access} | null */
+    /** The user picks a folder in Sarvam Code's file explorer; the app gets the manifest's "pick" access to it. → {path, access} | null */
     pickFolder: function () { return call('fs.pickFolder'); },
     /** Folders this app may use: [{path, access: "read"|"write"|"readwrite", source: "own"|"shared"|"manifest"|"picked"}] */
     folders: function () { return call('fs.folders'); },
