@@ -1,0 +1,62 @@
+# Bitrise CI for Sarvam Code — builds the debug APK
+# Docs: https://devcenter.bitrise.io/en/builds/configuration-yaml
+format_version: '11'
+default_step_lib_source: https://github.com/bitrise-io/bitrise-steplib.git
+project_type: android
+
+workflows:
+  primary:
+    envs:
+      - GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=768m"
+      - TERM: dumb
+    steps:
+      - git-clone@8: {}
+
+      - script@1:
+          title: Install Go 1.26 and Android SDK 37.2 / NDK 27.1
+          inputs:
+            - content: |-
+                #!/usr/bin/env bash
+                set -ex
+                # --- Go (the agy_ide_bridge and netcap engines build with Go) ---
+                if ! command -v go >/dev/null 2>&1; then
+                  curl -fsSL -o /tmp/go.tgz https://go.dev/dl/go1.26.12.linux-amd64.tar.gz
+                  sudo tar -C /usr/local -xzf /tmp/go.tgz
+                  echo "export PATH=/usr/local/go/bin:$PATH" >> ~/.bashrc
+                fi
+                export PATH=/usr/local/go/bin:$PATH
+                go version
+                # --- Android SDK components (37.2 platform, NDK 27.1) ---
+                yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+                "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+                  "platforms;android-37.2" "build-tools;37.0.0" "ndk;27.1.12297006"
+                echo "sdk.dir=$ANDROID_HOME" > local.properties
+
+      - script@1:
+          title: Build Sarvam Code debug APK
+          inputs:
+            - content: |-
+                #!/usr/bin/env bash
+                set -ex
+                export PATH=/usr/local/go/bin:$PATH
+                # Use JDK 21 if the stack ships one
+                for j in /usr/lib/jvm/*21* "$JAVA_HOME_21_X64"; do
+                  [ -d "$j" ] && export JAVA_HOME="$j" && break
+                done
+                java -version
+                chmod +x gradlew
+                ./gradlew :app:assembleDebug -PappId=ai.sarvamc -PappName="Sarvam Code" --stacktrace
+
+      - script@1:
+          title: Stage APK
+          inputs:
+            - content: |-
+                #!/usr/bin/env bash
+                set -ex
+                VERSION_NAME=$(python3 scripts/release_version.py name version.json)
+                mkdir -p "$BITRISE_DEPLOY_DIR"
+                cp app/build/outputs/apk/debug/SarvamCode-debug.apk \
+                   "$BITRISE_DEPLOY_DIR/SarvamCode-v${VERSION_NAME}-debug.apk"
+
+      - deploy-to-bitrise-io@2:
+          title: Deploy APK artifact
