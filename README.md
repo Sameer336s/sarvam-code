@@ -10,6 +10,8 @@
 
 **Developer:** Sameer Sayyad · Discord: `sameer336s` · [sameer-sayyad.netlify.app](https://sameer-sayyad.netlify.app)
 
+> 📱 **New here?** Simple step-by-step usage guide: **[docs/HOW-TO-USE.md](docs/HOW-TO-USE.md)**
+
 ---
 
 ## The problem it solves
