@@ -33,6 +33,12 @@ The agent will:
 
 **Want changes? Just ask:** *"colour blue kar do"* · *"ek button aur add karo"* · *"bug fix karo"*
 
+## Use the app in your language 🌐
+
+**Settings → Language** — the app ships with Hindi, Bengali, Tamil, Telugu, Marathi,
+Gujarati, Kannada, Malayalam, Punjabi, Odia and English built in. No download needed.
+Any language the agent translates later can be added from the same screen.
+
 ## Talk instead of typing 🎙️
 
 Tap the **mic** and speak. Saaras converts your speech to text in 22+ Indian languages.

@@ -95,6 +95,7 @@ Every row is a real HTTP call to Sarvam's official API (`https://api.sarvam.ai`)
 - **Reproducible:** install the APK, paste your Sarvam key, chat. Setup and validation steps: [docs/HACKATHON.md](docs/HACKATHON.md).
 - **Demoable:** one prompt → the agent builds an animated web app → it runs in the terminal → it opens in the browser. All on the phone screen.
 - **India-first:** chat, voice and translation in 10 Indian languages + English — native script, romanized or code-mixed.
+- **UI in your language:** the app **ships built-in in 10 Indian languages + English** (Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia) — Settings → Language, works offline.
 
 ## Quickstart
 
