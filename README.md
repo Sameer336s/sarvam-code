@@ -64,7 +64,7 @@ Every row is a real HTTP call to Sarvam's official API (`https://api.sarvam.ai`)
 | 9 | **Content Studio (Voice Cloning)** | `sarvam_voice_clone` | voice-clone jobs API |
 | 10 | **Voice Agents (Samvaad)** | `sarvam_voice_agents` | Voice Agents API |
 | 11 | **Cowork (Managed Agents)** | `sarvam_agent` | Managed Agents API |
-| 12 | **Embeddings** | semantic search support | `POST /v2/embeddings` |
+| 12 | **Embeddings** | `sarvam_embeddings` — semantic search (embeddinggemma-2, 768 dims) | `POST /v2/embeddings` |
 
 ## Why this is buildable in 5 days and judged well
 

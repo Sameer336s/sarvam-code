@@ -398,6 +398,28 @@ async function voiceClone(args) {
   throw new Error("action must be 'create', 'list' or 'speak'");
 }
 
+// ---------------------------------------------------------------- Embeddings
+
+// POST /v2/embeddings (model embeddinggemma-2, 768 dimensions). Useful for semantic search over
+// notes, files or chat history: embed a query and a set of texts, compare cosine similarity.
+async function embeddings(args) {
+  const key = await needKey();
+  const input = args.input ?? args.texts;
+  const texts = Array.isArray(input) ? input.map(String) : (typeof input === 'string' && input.trim() ? [input] : []);
+  if (!texts.length) throw new Error('input is required: a string or an array of strings to embed');
+  const model = args.model || 'embeddinggemma-2';
+  const data = await sarvamJson('/v2/embeddings', key, {model, input: texts});
+  const rows = (data && data.data) || [];
+  const dims = rows[0] && rows[0].embedding ? rows[0].embedding.length : 0;
+  if (args.save && rows.length) {
+    const path = args.save === true ? '~/sarvam-docs/embeddings-' + stamp() + '.json' : String(args.save);
+    await chrome.antigem.writeFile({path, data: JSON.stringify({model, input: texts, embeddings: rows.map(r => r.embedding)}), encoding: 'text'});
+    return 'Saved ' + rows.length + ' embeddings (' + dims + ' dims, model ' + model + ') to ' + path;
+  }
+  return JSON.stringify({model, count: rows.length, dimensions: dims,
+    embeddings: rows.map((r, i) => ({index: i, input: texts[i], embedding: r.embedding}))});
+}
+
 // ---------------------------------------------------------------- Cowork (Managed Agents)
 
 function managedHeaders(key) {
@@ -497,7 +519,7 @@ async function status() {
     tools: [
       'sarvam_status', 'sarvam_set_api_key', 'sarvam_chat', 'sarvam_decide', 'sarvam_translate',
       'sarvam_tts', 'sarvam_stt', 'sarvam_dictate', 'sarvam_dictate_job', 'sarvam_document',
-      'sarvam_dub', 'sarvam_voice_clone', 'sarvam_agent', 'sarvam_voice_agents',
+      'sarvam_dub', 'sarvam_voice_clone', 'sarvam_agent', 'sarvam_voice_agents', 'sarvam_embeddings',
     ],
   });
 }
@@ -517,6 +539,7 @@ const TOOLS = {
   sarvam_voice_clone: voiceClone,
   sarvam_agent: agent,
   sarvam_voice_agents: voiceAgents,
+  sarvam_embeddings: embeddings,
 };
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

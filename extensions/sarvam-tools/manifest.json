@@ -473,6 +473,40 @@
         ],
         "additionalProperties": false
       }
+    },
+    {
+      "name": "sarvam_embeddings",
+      "description": "Embed texts with Sarvam Embeddings (embeddinggemma-2, 768 dims) for semantic search. Pass input as a string or array of strings; optionally save the vectors to a JSON file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "description": "A string or an array of strings to embed",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            ]
+          },
+          "model": {
+            "type": "string",
+            "description": "Embeddings model (default embeddinggemma-2)"
+          },
+          "save": {
+            "description": "true or a file path: save the vectors as JSON instead of returning them"
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "additionalProperties": false
+      }
     }
   ]
 }

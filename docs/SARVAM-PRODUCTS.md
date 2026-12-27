@@ -80,16 +80,17 @@ Settings → OpenCode → Providers → Sarvam AI).
 
 - **Model ID:** `embeddinggemma-2` (768-dim)
 - **Endpoint:** `POST /v2/embeddings`
-- **Used for:** semantic search support
+- **Tool:** `sarvam_embeddings(input, model?, save?)` — embed queries and texts for semantic search over notes, files or chat history
+- **Code:** `extensions/sarvam-tools/worker.js`
 
 ## Tool catalogue
 
 All 14 tools are declared in `extensions/sarvam-tools/manifest.json` (MCP schema) and
-implemented in `extensions/sarvam-tools/worker.js` (MV3 service worker):
+implemented in `extensions/sarvam-tools/worker.js` (MV3 service worker) — 15 tools:
 
 `sarvam_status` · `sarvam_set_api_key` · `sarvam_chat` · `sarvam_decide` · `sarvam_translate` ·
 `sarvam_tts` · `sarvam_stt` · `sarvam_dictate` · `sarvam_dictate_job` · `sarvam_document` ·
-`sarvam_dub` · `sarvam_voice_clone` · `sarvam_agent` · `sarvam_voice_agents`
+`sarvam_dub` · `sarvam_voice_clone` · `sarvam_agent` · `sarvam_voice_agents` · `sarvam_embeddings`
 
 ## Language coverage
 
