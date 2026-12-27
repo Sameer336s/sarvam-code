@@ -279,9 +279,9 @@ func (m *Manager) writeConfig() error {
 	}
 	// Sarvam Code: Sarvam 105B, the Token Factory models and Sarvam Prism under one provider (sarvam_models.go),
 	// once the Sarvam API key is saved by the Sarvam Tools plugin.
-	if _, taken := providers["sarvam-code"]; !taken {
+	if _, taken := providers[sarvamProviderID]; !taken {
 		if key := m.sarvamAPIKey(); key != "" {
-			providers["sarvam-code"] = sarvamProvider(key)
+			providers[sarvamProviderID] = sarvamProvider(key)
 		}
 	}
 	// OpenCode's built-in LM Studio plugin polls http://127.0.0.1:1234/api/v1/models every 30 s, which is the
@@ -294,7 +294,7 @@ func (m *Manager) writeConfig() error {
 	}
 	cfg := map[string]interface{}{"$schema": "https://opencode.ai/config.json", "providers": providers}
 	// New chats start on Sarvam 105B Conversations; the key is added in the app (OpenCode settings, Providers, Sarvam AI)
-	cfg["model"] = "sarvam/sarvam-105b-conversations"
+	cfg["model"] = sarvamDefaultModel
 	cfg["agents"] = sarvamAgents()
 	cfg["default_agent"] = "sarvam-code"
 	if !lmstudioTaken {

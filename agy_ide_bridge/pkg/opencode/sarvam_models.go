@@ -39,6 +39,13 @@ var sarvamChatModels = []sarvamModel{
 	{"sarvam-105b-conversations", "Sarvam 105B Conversations", 32768, false},
 }
 
+// sarvamProviderID is the key the Sarvam provider is written under in the OpenCode config. A model reference in
+// that config is "<provider id>/<model id>", so the default model and the agent models must use this same id.
+const sarvamProviderID = "sarvam-code"
+
+// sarvamDefaultModel is the model reference new chats and the Sarvam agents start on.
+const sarvamDefaultModel = sarvamProviderID + "/sarvam-105b-conversations"
+
 // sarvamProvider is the OpenCode config entry for the Sarvam Code provider.
 func sarvamProvider(apiKey string) map[string]interface{} {
 	models := map[string]interface{}{}
