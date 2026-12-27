@@ -17,7 +17,7 @@ import ai.antigem.data.daemon.IdeDaemonManager
 import ai.antigem.data.preferences.AuthPreferences
 import ai.antigem.data.power.WorkPower
 import ai.antigem.data.remote.AgyHubClient
-import ai.antigem.data.remote.Sarvam CodeGuide
+import ai.antigem.data.remote.SarvamCodeGuide
 import ai.antigem.data.remote.PromptExpansion
 import ai.antigem.domain.model.AgentKind
 import ai.antigem.domain.model.AiModel
@@ -857,7 +857,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             }
             QueueDecision.SEND -> Unit
         }
-        val question = Sarvam CodeGuide.question(content)
+        val question = SarvamCodeGuide.question(content)
         if (_contextSend.value != null || (memoryWait != null && (question != null || PromptVariables.config.value.enabled) && delivery == null)) {
             if (delivery == null) {
                 ai.antigem.ui.components.AppToastHelper.showToast(L.chat.screen.preparingContext, ai.antigem.ui.components.ChatToastType.INFO)
@@ -872,7 +872,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         if (question != null && destination != null) {
             val cloud = currentConversation.value?.isCloud == true
             prepareContextSend(destination, content, attachments, delivery, prepare = {
-                Sarvam CodeGuide.prepare(getApplication(), question, cloud)
+                SarvamCodeGuide.prepare(getApplication(), question, cloud)
             }) { guide ->
                 val typed = PromptExpansion.withGuide(content, "Active Sarvam Code agent: ${destination.agent.label()}.\n$guide")
                 withSendAttachments(attachments, delivery) {

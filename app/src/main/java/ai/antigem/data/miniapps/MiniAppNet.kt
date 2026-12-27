@@ -215,7 +215,7 @@ object MiniAppNet {
     }
 
     private fun ua(context: Context): String = userAgent ?: runCatching { WebSettings.getDefaultUserAgent(context) }.getOrDefault("Mozilla/5.0 (Linux; Android)")
-        .plus(" Sarvam CodeMiniApp/${MiniApps.SDK_VERSION}").also { userAgent = it }
+        .plus(" SarvamCodeMiniApp/${MiniApps.SDK_VERSION}").also { userAgent = it }
 
     private fun check(context: Context, app: MiniApp, url: HttpUrl) {
         MiniAppPermissions.checkNetwork(context, app, url.host, url.port)?.let { throw MiniAppError("NotAllowedError", "Network request to ${url.host} blocked: $it") }

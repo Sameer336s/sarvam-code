@@ -481,7 +481,7 @@ internal fun ChatHistoryDrawer(
                             }
                         }
                         try {
-                            ai.antigem.data.service.Sarvam CodeService.stop(context)
+                            ai.antigem.data.service.SarvamCodeService.stop(context)
                         } catch (e: Exception) {
                             Log.e("ChatHistoryDrawer", "Error stopping service", e)
                             try {

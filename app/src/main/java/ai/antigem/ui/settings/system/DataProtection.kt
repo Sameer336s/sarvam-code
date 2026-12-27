@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import ai.antigem.data.admin.Sarvam CodeDeviceAdminReceiver
+import ai.antigem.data.admin.SarvamCodeDeviceAdminReceiver
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -78,21 +78,21 @@ private fun StorageAction() {
 internal fun DataProtectionSubScreen() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    var isAdminActive by remember { mutableStateOf(Sarvam CodeDeviceAdminReceiver.isAdminActive(context)) }
+    var isAdminActive by remember { mutableStateOf(SarvamCodeDeviceAdminReceiver.isAdminActive(context)) }
     var isShieldEnabled by remember { mutableStateOf(ManageSpaceActivity.isShieldEnabled(context)) }
     var showDeactivateAdminDialog by remember { mutableStateOf(false) }
 
     val adminLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) {
-        isAdminActive = Sarvam CodeDeviceAdminReceiver.isAdminActive(context)
+        isAdminActive = SarvamCodeDeviceAdminReceiver.isAdminActive(context)
     }
 
     val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
             if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
-                isAdminActive = Sarvam CodeDeviceAdminReceiver.isAdminActive(context)
+                isAdminActive = SarvamCodeDeviceAdminReceiver.isAdminActive(context)
                 isShieldEnabled = ManageSpaceActivity.isShieldEnabled(context)
             }
         }
@@ -120,15 +120,15 @@ internal fun DataProtectionSubScreen() {
                     SettingsSection.DATA_PROTECTION, L.settings.dialog.deactivateUninstallProtection)) { Text(t.deactivateUninstallProtection) }
             } else {
                 TextButton(onClick = {
-                    runCatching { adminLauncher.launch(Sarvam CodeDeviceAdminReceiver.createActivationIntent(context)) }
-                        .onFailure { open(Sarvam CodeDeviceAdminReceiver.createDeviceAdminSettingsIntent()) }
+                    runCatching { adminLauncher.launch(SarvamCodeDeviceAdminReceiver.createActivationIntent(context)) }
+                        .onFailure { open(SarvamCodeDeviceAdminReceiver.createDeviceAdminSettingsIntent()) }
                 }, modifier = Modifier.searchableSetting(SettingsSection.DATA_PROTECTION,
                     L.settings.dialog.activateUninstallProtection)) { Text(t.activateUninstallProtection) }
             }
             if (android.os.Build.VERSION.SDK_INT >= 33 && !isAdminActive) Text(t.sideloadedAppTipAndroid13If)
             TextButton(onClick = { open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))) },
                 modifier = Modifier.searchableSetting(SettingsSection.DATA_PROTECTION, L.settings.dialog.openAppInfo)) { Text(t.openAppInfo) }
-            TextButton(onClick = { open(Sarvam CodeDeviceAdminReceiver.createDeviceAdminSettingsIntent()) },
+            TextButton(onClick = { open(SarvamCodeDeviceAdminReceiver.createDeviceAdminSettingsIntent()) },
                 modifier = Modifier.searchableSetting(SettingsSection.DATA_PROTECTION, L.settings.dialog.openSystemDeviceAdminAppsList)) {
                 Text(t.openSystemDeviceAdminAppsList)
             }
@@ -162,10 +162,10 @@ internal fun DataProtectionSubScreen() {
                 Button(
                     onClick = {
                         showDeactivateAdminDialog = false
-                        Sarvam CodeDeviceAdminReceiver.deactivateAdmin(context)
+                        SarvamCodeDeviceAdminReceiver.deactivateAdmin(context)
                         scope.launch {
                             delay(300)
-                            isAdminActive = Sarvam CodeDeviceAdminReceiver.isAdminActive(context)
+                            isAdminActive = SarvamCodeDeviceAdminReceiver.isAdminActive(context)
                         }
                     },
                     colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)

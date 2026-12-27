@@ -21,7 +21,7 @@ class TerminalActivity : SafeComponentActivity() {
         if (redirectToAlphaPreview()) return
         enableEdgeToEdge()
         showTermuxIconInRecents()
-        ai.antigem.data.service.Sarvam CodeService.start(this, fromForeground = true)
+        ai.antigem.data.service.SarvamCodeService.start(this, fromForeground = true)
 
         setContent {
             val initialThemeMode = remember { authPreferences.getThemeModeSync() }

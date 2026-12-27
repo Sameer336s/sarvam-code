@@ -9,7 +9,7 @@ import ai.antigem.data.miniapps.MiniAppSigning
  * WhatsApp / Telegram / email keeps that type and tapping it on the other phone opens Sarvam Code's installer
  * (Android doesn't know the extension, so plain FileProvider would say application/octet-stream).
  */
-class Sarvam CodeFileProvider : FileProvider() {
+class SarvamCodeFileProvider : FileProvider() {
     override fun getType(uri: Uri): String? =
         if (uri.path?.endsWith(".agapp", ignoreCase = true) == true) MiniAppSigning.MIME else super.getType(uri)
 

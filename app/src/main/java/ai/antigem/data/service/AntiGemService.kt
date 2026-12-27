@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
 import ai.antigem.i18n.L
 
-open class Sarvam CodeService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
+open class SarvamCodeService : Service(), LifecycleOwner, ViewModelStoreOwner, SavedStateRegistryOwner {
 
     private val lifecycleRegistry = LifecycleRegistry(this)
     private val store = ViewModelStore()
@@ -62,11 +62,11 @@ open class Sarvam CodeService : Service(), LifecycleOwner, ViewModelStoreOwner, 
     private val serviceScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
     companion object {
-        private const val TAG = "Sarvam CodeService"
+        private const val TAG = "SarvamCodeService"
         private const val CHANNEL_ID = "antigem_termux_service_channel"
         private const val NOTIFICATION_ID = 1337
         private const val ACTION_RESTORE_AFTER_BOOT = "ai.antigem.service_restore_after_boot"
-        private val foreground = MutableStateFlow<Sarvam CodeService?>(null)
+        private val foreground = MutableStateFlow<SarvamCodeService?>(null)
 
         const val ACTION_WAKE_LOCK = "ai.antigem.service_wake_lock"
         const val ACTION_WAKE_UNLOCK = "ai.antigem.service_wake_unlock"
@@ -156,7 +156,7 @@ open class Sarvam CodeService : Service(), LifecycleOwner, ViewModelStoreOwner, 
         lifecycleRegistry.handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
 
         // A restart after a Recents swipe can deliver onTaskRemoved without onStartCommand.
-        serviceScope.launch { PetFloating.attach(this@Sarvam CodeService) }
+        serviceScope.launch { PetFloating.attach(this@SarvamCodeService) }
         WorkPower.serviceStarted(true)
         serviceScope.launch { WorkPower.status.collect { updateNotification() } }
         observeTerminalSessions()

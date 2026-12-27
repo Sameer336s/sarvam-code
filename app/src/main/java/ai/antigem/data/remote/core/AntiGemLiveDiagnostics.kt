@@ -22,7 +22,7 @@ data class DiagnosticsSnapshot(
     val topBlockedThreads: List<String> = emptyList()
 )
 
-object Sarvam CodeLiveDiagnostics {
+object SarvamCodeLiveDiagnostics {
     private val _snapshot = MutableStateFlow(DiagnosticsSnapshot())
     val snapshot: StateFlow<DiagnosticsSnapshot> = _snapshot.asStateFlow()
 

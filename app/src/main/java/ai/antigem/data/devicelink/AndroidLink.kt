@@ -1,6 +1,6 @@
 package ai.antigem.data.devicelink
 
-import ai.antigem.Sarvam CodeApplication
+import ai.antigem.SarvamCodeApplication
 import ai.antigem.crash.CrashHandler
 import ai.antigem.data.local.LocalServerManager
 import android.content.ContentResolver
@@ -32,7 +32,7 @@ internal fun hostWindowActive(): Boolean {
 internal suspend fun <T> ComponentActivity.withDeviceLink(
     selection: StateFlow<LinkBinding?>, port: Int, bind: String = "127.0.0.1", use: suspend LinkSession.() -> T,
 ): T = withContext(Dispatchers.Main.immediate) {
-    val app = application as Sarvam CodeApplication
+    val app = application as SarvamCodeApplication
     if (CrashHandler.isCrashProcess(app) || lifecycle.currentState == Lifecycle.State.DESTROYED) {
         throw LinkFailure(LinkFault.UNAVAILABLE)
     }

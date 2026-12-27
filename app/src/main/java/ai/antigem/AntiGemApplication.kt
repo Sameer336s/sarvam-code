@@ -9,7 +9,7 @@ import androidx.compose.ui.ComposeUiFlags
 import androidx.compose.ui.ExperimentalComposeUiApi
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
-class Sarvam CodeApplication : Application(), coil.ImageLoaderFactory, androidx.work.Configuration.Provider {
+class SarvamCodeApplication : Application(), coil.ImageLoaderFactory, androidx.work.Configuration.Provider {
     /**
      * WorkManager sets itself up from this on its first use (its startup provider entry is removed in the manifest).
      * Android sometimes creates the app without running the startup providers first (seen when it started the

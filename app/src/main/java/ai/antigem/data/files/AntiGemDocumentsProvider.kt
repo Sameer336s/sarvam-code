@@ -71,10 +71,10 @@ import ai.antigem.i18n.L
  * Nothing here may crash the app: provider calls only throw the exception types a client understands, and the
  * threads it starts (file reads, uploads after a save) catch everything.
  */
-class Sarvam CodeDocumentsProvider : DocumentsProvider() {
+class SarvamCodeDocumentsProvider : DocumentsProvider() {
 
     companion object {
-        private const val TAG = "Sarvam CodeDocs"
+        private const val TAG = "SarvamCodeDocs"
 
         const val ROOT_HOME = "antigem"
         const val ROOT_CHROOT = "ubuntu"
@@ -106,7 +106,7 @@ class Sarvam CodeDocumentsProvider : DocumentsProvider() {
 
         fun authority(context: Context) = context.packageName + ".documents"
 
-        private fun component(context: Context) = ComponentName(context, Sarvam CodeDocumentsProvider::class.java)
+        private fun component(context: Context) = ComponentName(context, SarvamCodeDocumentsProvider::class.java)
 
         /** On unless the user turned it off (the manifest enables it). */
         fun isEnabled(context: Context): Boolean = runCatching {

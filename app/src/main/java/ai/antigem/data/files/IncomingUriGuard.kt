@@ -21,7 +21,7 @@ import java.io.File
  */
 object IncomingUriGuard {
 
-    fun isSarvam CodePrivate(context: Context, uri: Uri): Boolean = when (uri.scheme?.lowercase()) {
+    fun isSarvamCodePrivate(context: Context, uri: Uri): Boolean = when (uri.scheme?.lowercase()) {
         "content" -> {
             val authority = uri.authority
             if (authority.isNullOrBlank()) true
@@ -48,7 +48,7 @@ object IncomingUriGuard {
 
     /** Whether [uri] may be used for this [intent]: not a private one, or one Sarvam Code sent itself. */
     fun allowed(context: Context, intent: Intent?, uri: Uri): Boolean =
-        !isSarvam CodePrivate(context, uri) || AppIntentKey.isTrusted(context, intent, AppIntentKey.OPEN_OWN_URI)
+        !isSarvamCodePrivate(context, uri) || AppIntentKey.isTrusted(context, intent, AppIntentKey.OPEN_OWN_URI)
 
     fun toastRefused(context: Context) {
         Toast.makeText(context, L.files.incomingUriGuard.antigemDoesNotOpenItsOwn, Toast.LENGTH_LONG).show()

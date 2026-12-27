@@ -145,7 +145,7 @@ class MainActivity : ComponentActivity() {
         // web data in a spare folder because an old Sarvam Code process is stuck closing: says so once
         ai.antigem.ui.browser.WebViewDataDir.noticeIfSpare(this)
 
-        ai.antigem.data.service.Sarvam CodeService.startForChatScreen(this)
+        ai.antigem.data.service.SarvamCodeService.startForChatScreen(this)
         ai.antigem.data.daemon.IdeDaemonManager.init(this)
         ai.antigem.ui.browser.BrowserSessionManager.instance.init(this)
         ai.antigem.data.local.LocalTerminalBridge.instance.init(this)
@@ -223,7 +223,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val app = application as Sarvam CodeApplication
+        val app = application as SarvamCodeApplication
         if (!app.waitingForAlpha) prepareMain(savedInstanceState)
 
         setContent {
@@ -388,9 +388,9 @@ class MainActivity : ComponentActivity() {
 
             LaunchedEffect(isFloatingDiagnosticsEnabled) {
                 if (isFloatingDiagnosticsEnabled) {
-                    ai.antigem.data.remote.core.Sarvam CodeLiveDiagnostics.start()
+                    ai.antigem.data.remote.core.SarvamCodeLiveDiagnostics.start()
                 } else {
-                    ai.antigem.data.remote.core.Sarvam CodeLiveDiagnostics.stop()
+                    ai.antigem.data.remote.core.SarvamCodeLiveDiagnostics.stop()
                 }
             }
 
@@ -521,7 +521,7 @@ class MainActivity : ComponentActivity() {
                         ai.antigem.ui.components.AppPermissionsDialog(
                             onDismissOrCompleted = {
                                 showPermissionsDialog = false
-                                ai.antigem.data.service.Sarvam CodeService.start(context, fromForeground = true)
+                                ai.antigem.data.service.SarvamCodeService.start(context, fromForeground = true)
                                 ai.antigem.data.local.LocalServerManager.autoStartOnAppLaunch(context)
                             }
                         )
@@ -1364,7 +1364,7 @@ class MainActivity : ComponentActivity() {
             recreate()
             return
         }
-        ai.antigem.data.service.Sarvam CodeService.startForChatScreen(this)
+        ai.antigem.data.service.SarvamCodeService.startForChatScreen(this)
         // the chroot's DNS: a network switch the callback missed while Sarvam Code was in the background (no root call when unchanged)
         val chroot = ai.antigem.data.local.chroot.ChrootManager
         if (chroot.isActiveNow()) chroot.scope.launch { chroot.refreshDns(applicationContext) }
@@ -1467,7 +1467,7 @@ class MainActivity : ComponentActivity() {
                     val install = Intent(this@MainActivity, ai.antigem.ui.miniapps.MiniAppInstallActivity::class.java).setAction(Intent.ACTION_VIEW)
                         .setDataAndType(item.uri, ai.antigem.data.miniapps.MiniAppSigning.MIME).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     // a private uri got here only from Sarvam Code itself (checked above): the installer may open it too
-                    if (ai.antigem.data.files.IncomingUriGuard.isSarvam CodePrivate(this@MainActivity, item.uri!!)) ai.antigem.data.files.IncomingUriGuard.signOwn(this@MainActivity, install)
+                    if (ai.antigem.data.files.IncomingUriGuard.isSarvamCodePrivate(this@MainActivity, item.uri!!)) ai.antigem.data.files.IncomingUriGuard.signOwn(this@MainActivity, install)
                     startActivity(install)
                     return@launch
                 }

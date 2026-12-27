@@ -1,6 +1,6 @@
 package ai.antigem.ui.files
 
-import ai.antigem.data.files.Sarvam CodeDocumentsProvider
+import ai.antigem.data.files.SarvamCodeDocumentsProvider
 import ai.antigem.data.local.LocalEnvironmentManager
 import ai.antigem.data.local.chroot.ChrootManager
 import android.widget.Toast
@@ -54,14 +54,14 @@ import ai.antigem.ui.components.toggleRowSemantics
 
 /**
  * Settings → Files in other apps: Sarvam Code's home and the Ubuntu chroot's home in Android's file picker
- * (see [Sarvam CodeDocumentsProvider]).
+ * (see [SarvamCodeDocumentsProvider]).
  */
 @Composable
 fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    var enabled by remember { mutableStateOf(Sarvam CodeDocumentsProvider.isEnabled(context)) }
-    var chrootShown by remember { mutableStateOf(Sarvam CodeDocumentsProvider.isChrootShown(context)) }
-    var hiddenShown by remember { mutableStateOf(Sarvam CodeDocumentsProvider.isHiddenShown(context)) }
+    var enabled by remember { mutableStateOf(SarvamCodeDocumentsProvider.isEnabled(context)) }
+    var chrootShown by remember { mutableStateOf(SarvamCodeDocumentsProvider.isChrootShown(context)) }
+    var hiddenShown by remember { mutableStateOf(SarvamCodeDocumentsProvider.isHiddenShown(context)) }
     remember { runCatching { ChrootManager.init(context) } }
     val installs by ChrootManager.installs.collectAsState()
     val activePath by ChrootManager.activePath.collectAsState()
@@ -73,13 +73,13 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
     var homeReady by remember { mutableStateOf(homeDir.isDirectory) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         homeReady = homeDir.isDirectory
-        enabled = Sarvam CodeDocumentsProvider.isEnabled(context)
-        hiddenShown = Sarvam CodeDocumentsProvider.isHiddenShown(context)
-        chrootShown = Sarvam CodeDocumentsProvider.isChrootShown(context)
+        enabled = SarvamCodeDocumentsProvider.isEnabled(context)
+        hiddenShown = SarvamCodeDocumentsProvider.isHiddenShown(context)
+        chrootShown = SarvamCodeDocumentsProvider.isChrootShown(context)
     }
 
     fun open(rootId: String, documentId: String) {
-        if (!Sarvam CodeDocumentsProvider.openInFilesApp(context, rootId, documentId)) {
+        if (!SarvamCodeDocumentsProvider.openInFilesApp(context, rootId, documentId)) {
             Toast.makeText(
                 context,
                 L.files.filePickerSettings.thisPhoneHasNoFilesApp,
@@ -112,14 +112,14 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
             SearchableSetting(SettingsSection.FILE_PICKER, L.files.filePickerSettings.showAntigemInTheFilePicker, keywords = "documents provider other apps saf") {
                 SwitchLine(L.files.filePickerSettings.showAntigemInTheFilePicker, null, enabled) {
                     enabled = it
-                    Sarvam CodeDocumentsProvider.setEnabled(context, it)
+                    SarvamCodeDocumentsProvider.setEnabled(context, it)
                 }
             }
             SettingsRule()
             SearchableSetting(SettingsSection.FILE_PICKER, L.files.filePickerSettings.showHiddenFolders, hint = L.files.filePickerSettings.sshClaudeBashrcAndOtherDot, keywords = "dotfiles dot files") {
                 SwitchLine(L.files.filePickerSettings.showHiddenFolders, L.files.filePickerSettings.sshClaudeBashrcAndOtherDot, hiddenShown && enabled, enabled = enabled) {
                     hiddenShown = it
-                    Sarvam CodeDocumentsProvider.setHiddenShown(context, it)
+                    SarvamCodeDocumentsProvider.setHiddenShown(context, it)
                 }
             }
         }
@@ -135,7 +135,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
                 }
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(
-                    onClick = { open(Sarvam CodeDocumentsProvider.ROOT_HOME, "${Sarvam CodeDocumentsProvider.ROOT_HOME}:") },
+                    onClick = { open(SarvamCodeDocumentsProvider.ROOT_HOME, "${SarvamCodeDocumentsProvider.ROOT_HOME}:") },
                     enabled = enabled && homeReady,
                     modifier = Modifier.padding(horizontal = 16.dp).searchableSetting(SettingsSection.FILE_PICKER, L.files.filePickerSettings.openInFiles)
                 ) {
@@ -147,7 +147,7 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
         }
 
         if (chroot != null) {
-            val home = Sarvam CodeDocumentsProvider.chrootHome(chroot.user.ifBlank { "ubuntu" })
+            val home = SarvamCodeDocumentsProvider.chrootHome(chroot.user.ifBlank { "ubuntu" })
             Section(Icons.Outlined.Terminal, L.common.ubuntuChroot) {
                 Hint(L.settings.systemPages.ubuntuFiles)
                 Spacer(Modifier.height(6.dp))
@@ -156,12 +156,12 @@ fun FilePickerSettingsCard(modifier: Modifier = Modifier) {
                 SearchableSetting(SettingsSection.FILE_PICKER, L.files.filePickerSettings.showUbuntusHome, hint = L.files.filePickerSettings.asAntigemUbuntuInThePicker, keywords = "chroot folder") {
                     SwitchLine(L.files.filePickerSettings.showUbuntusHome, L.files.filePickerSettings.asAntigemUbuntuInThePicker, chrootShown && enabled, enabled = enabled) {
                         chrootShown = it
-                        Sarvam CodeDocumentsProvider.setChrootShown(context, it)
+                        SarvamCodeDocumentsProvider.setChrootShown(context, it)
                     }
                 }
                 Spacer(Modifier.height(4.dp))
                 OutlinedButton(
-                    onClick = { open(Sarvam CodeDocumentsProvider.ROOT_CHROOT, "${Sarvam CodeDocumentsProvider.ROOT_CHROOT}:$home") },
+                    onClick = { open(SarvamCodeDocumentsProvider.ROOT_CHROOT, "${SarvamCodeDocumentsProvider.ROOT_CHROOT}:$home") },
                     enabled = enabled && chrootShown,
                     modifier = Modifier.padding(horizontal = 16.dp).searchableSetting(SettingsSection.FILE_PICKER, L.settings.systemPages.openUbuntu)
                 ) {

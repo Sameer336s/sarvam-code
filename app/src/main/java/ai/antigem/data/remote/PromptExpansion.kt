@@ -17,7 +17,7 @@ object PromptExpansion {
     /** The rest is the user's question, including any examples of other slash commands. */
     internal fun withGuide(text: String, guide: String): String {
         val start = text.indexOf('/')
-        val end = start + 1 + Sarvam CodeGuide.COMMAND.length
+        val end = start + 1 + SarvamCodeGuide.COMMAND.length
         return text.substring(0, start) + labeled(text.substring(start, end), guide) + text.substring(end)
     }
 
@@ -71,9 +71,9 @@ object PromptExpansion {
     /** Where [text] (as the user typed it) has a command that expands: an enabled plugin's `/plu:` or a custom command. For highlighting. */
     fun commandRanges(text: String): List<IntRange> {
         if (!text.contains('/')) return emptyList()
-        if (Sarvam CodeGuide.question(text) != null) {
+        if (SarvamCodeGuide.question(text) != null) {
             val start = text.indexOf('/')
-            return listOf(start..start + Sarvam CodeGuide.COMMAND.length)
+            return listOf(start..start + SarvamCodeGuide.COMMAND.length)
         }
         return TOKEN.findAll(text).filter { match ->
             val token = match.groupValues[1]
@@ -158,8 +158,8 @@ object PromptExpansion {
 
     /** The `/plu` entry point, the EGM commands (when installed) and the user's custom commands, shown in the normal `/` list. */
     fun baseSlashItems(atStart: Boolean = true): List<SlashCommandItem> = buildList {
-        if (atStart && CustomSlashCommands.find(Sarvam CodeGuide.COMMAND) == null) {
-            add(SlashCommandItem(Sarvam CodeGuide.COMMAND, "/antigem", ai.antigem.i18n.L.chat.appGuide.description,
+        if (atStart && CustomSlashCommands.find(SarvamCodeGuide.COMMAND) == null) {
+            add(SlashCommandItem(SarvamCodeGuide.COMMAND, "/antigem", ai.antigem.i18n.L.chat.appGuide.description,
                 "skill", argumentHint = ai.antigem.i18n.L.chat.appGuide.question, pinned = true))
         }
         add(SlashCommandItem("plu", "/plu:", "Use a custom Sarvam Code plugin and its skills", "plugin"))

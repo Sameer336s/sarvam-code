@@ -594,7 +594,7 @@ case "${'$'}l" in "${'$'}HOME"/.shortcuts/*) ;; *) exit 2;; esac
                 command = command(real)
             }
             val run = runCatching {
-                ai.antigem.data.service.Sarvam CodeService.startForHomeScript(app)
+                ai.antigem.data.service.SarvamCodeService.startForHomeScript(app)
                 RunManager.startHomeScript(app, name, command, folder)
             }.getOrElse {
                 toast(app, L.homescreen.homeScripts.couldNotStartNameMessage(name, it.message))

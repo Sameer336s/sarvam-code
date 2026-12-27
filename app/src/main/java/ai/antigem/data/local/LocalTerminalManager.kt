@@ -105,7 +105,7 @@ class LocalPtySession(
     /** A new Termux installation must never run pkg in the previously selected Ubuntu runtime. */
     private val forceTermux: Boolean = false
 ) : TerminalSessionClient {
-    private val TAG = "Sarvam CodeTerminal"
+    private val TAG = "SarvamCodeTerminal"
 
     var assignedPaneId: String? = initialPaneId
     var assignedWindowId: String? = initialWindowId
@@ -1201,7 +1201,7 @@ class LocalPtySession(
 }
 
 object LocalTerminalManager {
-    private const val TAG = "Sarvam CodeTerminal"
+    private const val TAG = "SarvamCodeTerminal"
     private const val TMUX_SESSION_NAME = "antigem"
 
     var lastKnownCols: Int = 60

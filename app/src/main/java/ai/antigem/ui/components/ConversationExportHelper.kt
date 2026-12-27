@@ -83,7 +83,7 @@ object ConversationExportHelper {
             }
 
             // Save to Downloads/SarvamCode/Exports
-            val (savedUri, mimeType, savedFileName) = saveToSarvam CodeExports(context, fileName, content, format.mimeType)
+            val (savedUri, mimeType, savedFileName) = saveToSarvamCodeExports(context, fileName, content, format.mimeType)
 
             withContext(Dispatchers.Main) {
                 if (savedUri != null) {
@@ -131,7 +131,7 @@ object ConversationExportHelper {
         }
     }
 
-    private fun saveToSarvam CodeExports(
+    private fun saveToSarvamCodeExports(
         context: Context,
         fileName: String,
         content: String,

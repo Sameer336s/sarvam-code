@@ -58,7 +58,7 @@ internal val Amber: androidx.compose.ui.graphics.Color get() = ai.antigem.theme.
 
 @Composable
 fun AdbConnectScreen(cardBg: Color, cardBorder: BorderStroke) {
-    // Both managers are initialized by Sarvam CodeApplication. A refresh must not hide the mode picker.
+    // Both managers are initialized by SarvamCodeApplication. A refresh must not hide the mode picker.
     val mode by DeviceAccess.mode.collectAsState()
     if (setupForeground(waitForTransition = false)) LaunchedEffect(mode) {
         AdbConnectManager.reconcileAccess()

@@ -7,7 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 
-class Sarvam CodeDeviceAdminReceiver : DeviceAdminReceiver() {
+class SarvamCodeDeviceAdminReceiver : DeviceAdminReceiver() {
 
     override fun onEnabled(context: Context, intent: Intent) {
         super.onEnabled(context, intent)
@@ -20,10 +20,10 @@ class Sarvam CodeDeviceAdminReceiver : DeviceAdminReceiver() {
     }
 
     companion object {
-        private const val TAG = "Sarvam CodeDeviceAdmin"
+        private const val TAG = "SarvamCodeDeviceAdmin"
 
         fun getComponentName(context: Context): ComponentName {
-            return ComponentName(context, Sarvam CodeDeviceAdminReceiver::class.java)
+            return ComponentName(context, SarvamCodeDeviceAdminReceiver::class.java)
         }
 
         fun isAdminActive(context: Context): Boolean {
