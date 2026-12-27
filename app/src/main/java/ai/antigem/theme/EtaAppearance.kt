@@ -199,6 +199,7 @@ internal val Palette.label: String
 internal val Accent.label: String
     get() = when (this) {
         Accent.SYSTEM -> L.settings.eta.system
+        Accent.SARVAM -> L.settings.eta.sarvam
         Accent.BLUE -> L.settings.eta.blue
         Accent.PURPLE -> L.settings.eta.purple
         Accent.PINK -> L.settings.eta.pink

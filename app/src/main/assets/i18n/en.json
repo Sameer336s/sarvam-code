@@ -13711,7 +13711,8 @@
     "settings.dialog.developer": "Developer",
     "settings.dialog.developerName": "Developer",
     "settings.dialog.developerDiscord": "Discord",
-    "settings.dialog.developerWebsite": "Website"
+    "settings.dialog.developerWebsite": "Website",
+    "settings.eta.sarvam": "Sarvam (indigo)"
   },
   "notes": {
     "settings.language.aiOff": "Segmented button: the agent picks its reply language",
