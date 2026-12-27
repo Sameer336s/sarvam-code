@@ -12,6 +12,8 @@
 
 > 📱 **New here?** Simple step-by-step usage guide: **[docs/HOW-TO-USE.md](docs/HOW-TO-USE.md)**
 
+> 🧑‍⚖️ **Judges, 3-minute path:** [download the APK](https://github.com/Sameer336s/sarvam-code/releases/latest) → paste your key from [dashboard.sarvam.ai](https://dashboard.sarvam.ai) → type *"ek countdown timer web app banao"* → watch it build, run and open in the browser. Deep-dive: [Sarvam product map](docs/SARVAM-PRODUCTS.md) · [rule-by-rule submission pack](docs/HACKATHON.md) · [user guide](docs/HOW-TO-USE.md)
+
 ---
 
 ## The problem it solves
@@ -46,6 +48,28 @@ You (chat / voice, any Indian language)
 3. Chat replies come from **Sarvam 105B Conversations** through the Sarvam Code provider (`https://api.sarvam.ai/v2`, OpenAI-compatible).
 4. The 14 **Sarvam Tools** MCP tools (`extensions/sarvam-tools/worker.js`) give the agent speech, translation, documents, dubbing and agent capabilities.
 5. Code runs in the **Termux terminal**; the **browser** previews the result. You ship, not just read.
+
+## What makes it different
+
+| | Laptop AI IDEs | Browser chatbots | **Sarvam Code** |
+|---|---|---|---|
+| Where | Desktop only | Anywhere, chat only | **Pocket, everywhere** |
+| Code runs? | Yes | ❌ never | ✅ real Linux terminal |
+| Sees its own output? | Sometimes | ❌ | ✅ built-in browser preview |
+| Your language? | English-first | Partial | ✅ 10 Indian languages, voice-first (Saaras + Bulbul) |
+| Sarvam products | ❌ | 1-2 | ✅ 12, wired into one agent |
+
+Known pieces, new take: an agent + terminal + editor + browser loop designed for the *smallest screen*, where voice is the primary input and every capability is Sarvam's. That combination doesn't exist today.
+
+## Why it fits "Stop Procrastinating"
+
+Three real moments this wins:
+
+1. **11 PM idea** — no laptop nearby. Prompt in Hinglish, agent builds, browser shows it working. Idea shipped, not scrolled past.
+2. **"I'll fix it tomorrow" bug** — you remember a bug while commuting. Open the repo in the editor, tell the agent, review the diff, commit. Done before you reach home.
+3. **Homework/help scripts for family** — family asks in Marathi or Tamil; you build the tool by *speaking*, Bulbul explains the result back.
+
+The tool removes every excuse between having an idea and running code.
 
 ## Sarvam products used
 
