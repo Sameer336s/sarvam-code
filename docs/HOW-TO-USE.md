@@ -20,7 +20,7 @@
 
 ## Step 3: Just ask 💬
 
-Open a chat and type — in **Hindi, Tamil, Telugu, Hinglish or English**:
+Open a chat and type — in **Hindi, Tamil, Telugu, Hinglish or English & 13+ languages**:
 
 ```
 ek countdown timer web app banao
@@ -36,7 +36,7 @@ The agent will:
 ## Use the app in your language 🌐
 
 **Settings → Language** — the app ships with Hindi, Bengali, Tamil, Telugu, Marathi,
-Gujarati, Kannada, Malayalam, Punjabi, Odia and English built in. No download needed.
+Gujarati, Kannada, Malayalam, Punjabi, Odia ,English & 13+ languages built in. No download needed.
 Any language the agent translates later can be added from the same screen.
 
 ## Talk instead of typing 🎙️
