@@ -12,6 +12,16 @@
 
 **Needs:** Android 7.0+ and internet.
 
+## If you are refusing to install the Play Store, turn it off and then turn it on again after downloading.Scan apps with Play Protect
+
+## Play Protect can scan this device and warn you about harmful apps
+
+## Improve harmful app detection Send unknown apps to Google for better detection
+## 1. open Play Store 
+## 2. Go to manage app & device 
+## 3. Open no harm apps section then tap on setting bar 
+## 4. Then off the scan apps with play protect after DOWNLOAD the on the scan apps with play protect 
+
 ## Step 2: Add your Sarvam API key (one time)
 
 1. Get a free key: **[dashboard.sarvam.ai](https://dashboard.sarvam.ai)** → API keys → Create.
