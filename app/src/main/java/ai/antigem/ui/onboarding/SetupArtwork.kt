@@ -5,14 +5,8 @@ package ai.antigem.ui.onboarding
 import ai.antigem.i18n.L
 import ai.antigem.theme.ThemeManager
 import ai.antigem.theme.isAppInDarkTheme
-import ai.antigem.ui.components.AppIconImage
 import ai.antigem.ui.components.chatGlass
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -49,30 +43,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
-/** The original launcher icon floats gently over a breathing glow. */
-@Composable
-internal fun WelcomeLogo() {
-    val motion = rememberInfiniteTransition(label = "logoFloat")
-    val phase by motion.animateFloat(
-        0f, 1f, infiniteRepeatable(tween(2600, easing = FastOutSlowInEasing), RepeatMode.Reverse),
-        label = "logoPhase"
-    )
-    val primary = MaterialTheme.colorScheme.primary
-    Box(Modifier.size(170.dp), contentAlignment = Alignment.Center) {
-        Spacer(
-            Modifier.matchParentSize()
-                .graphicsLayer { alpha = .22f + .16f * phase }
-                .background(Brush.radialGradient(listOf(primary, primary.copy(alpha = 0f))), CircleShape)
-        )
-        AppIconImage(
-            contentDescription = null,
-            modifier = Modifier.size(104.dp)
-                .graphicsLayer { translationY = -6.dp.toPx() * phase }
-                .clip(RoundedCornerShape(30.dp))
-        )
-    }
-}
 
 @Composable
 internal fun SetupModePicker(onThemeMode: (String) -> Unit) {

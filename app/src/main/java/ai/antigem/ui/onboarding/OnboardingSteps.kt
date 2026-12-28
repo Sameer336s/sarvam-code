@@ -2,19 +2,14 @@ package ai.antigem.ui.onboarding
 
 import ai.antigem.data.preferences.TerminalLauncherManager
 import ai.antigem.data.updater.AppUpdateInfo
-import ai.antigem.domain.model.AgentKind
-import ai.antigem.domain.model.ShippedAgentKinds
 import ai.antigem.i18n.L
 import ai.antigem.i18n.LanguageManager
 import ai.antigem.i18n.LanguageRepo
 import ai.antigem.theme.AppColors
 import ai.antigem.theme.isAppInDarkTheme
-import ai.antigem.ui.agents.AgentMark
-import ai.antigem.ui.agents.AgentSelector
 import ai.antigem.ui.components.AppPermissionsCard
 import ai.antigem.ui.components.GemmyPreview
 import ai.antigem.ui.components.chatGlass
-import ai.antigem.ui.components.label
 import ai.antigem.ui.components.rememberAppPermissionsState
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -114,30 +109,10 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
             SetupPrimaryButton(L.settings.fullScreenLocalToolsInstaller.getStarted, onNext, icon = Icons.AutoMirrored.Filled.ArrowForward)
         }
     ) {
-        WelcomeLogo()
+        WelcomeHero()
         Spacer(Modifier.height(16.dp))
-        Text(
-            L.onboarding.steps.welcomeTitle,
-            fontSize = 30.sp,
-            lineHeight = 36.sp,
-            letterSpacing = (-.65).sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.semantics { heading() }.staggerIn(0)
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            L.onboarding.steps.welcomeSubtitle,
-            fontSize = 15.sp,
-            lineHeight = 21.sp,
-            textAlign = TextAlign.Center,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 6.dp).staggerIn(1)
-        )
-        Spacer(Modifier.height(24.dp))
         Column(
-            Modifier.fillMaxWidth().staggerIn(2)
+            Modifier.fillMaxWidth()
                 .border(1.dp, MaterialTheme.colorScheme.outlineVariant, SetupShape)
                 .padding(16.dp)
         ) {
@@ -169,7 +144,7 @@ internal fun WelcomeStep(updateInfo: AppUpdateInfo?, onOpenUpdate: () -> Unit, o
             }
         }
         if (updateInfo != null) {
-            SetupCard(Modifier.padding(top = 12.dp).staggerIn(3), tint = AppColors.info) {
+            SetupCard(Modifier.padding(top = 12.dp), tint = AppColors.info) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     RowIcon(Icons.Outlined.SystemUpdate, AppColors.info)
                     Spacer(Modifier.width(12.dp))
@@ -230,48 +205,6 @@ internal fun PermissionsStep(onNext: () -> Unit) {
             textAlign = TextAlign.Center,
             modifier = Modifier.staggerIn(3)
         )
-    }
-}
-
-// ------------------------------------------------------------------ agents
-
-/** Step 3: which agents the app runs (the same cards as Settings → Agents). Applied when the setup finishes. */
-@Composable
-internal fun AgentsStep(selected: Set<AgentKind>, onSelect: (Set<AgentKind>) -> Unit, waitingForPlace: Boolean, onNext: () -> Unit) {
-    SetupPage(
-        icon = null,
-        hero = {
-            BoxWithConstraints {
-                val markSize = ((maxWidth - 36.dp) / ShippedAgentKinds.size).coerceIn(12.dp, 28.dp)
-                Row(
-                    Modifier.chatGlass(CircleShape).padding(8.dp).clearAndSetSemantics { },
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    ShippedAgentKinds.forEach { AgentMark(it, size = markSize) }
-                }
-            }
-        },
-        title = L.agents.setupUi.chooseYourAgents,
-        subtitle = L.agents.setupUi.tickTheCodingAgentsYouWant,
-        bottom = {
-            SetupPrimaryButton(
-                text = when (selected.size) {
-                    0 -> L.agents.setupUi.pickAtLeastOneAgent
-                    1 -> L.agents.setupUi.continueWithValue(selected.first().label())
-                    else -> L.agents.setupUi.continueWithSelectedcountAgents(selected.size)
-                },
-                enabled = selected.isNotEmpty(),
-                onClick = onNext
-            )
-        }
-    ) {
-        AgentSelector(selected, onSelect, modifier = Modifier.staggerIn(2), allowEmpty = true) {
-            Modifier.chatGlass(SetupShape)
-        }
-        if (waitingForPlace) {
-            Spacer(Modifier.height(12.dp))
-            Text(L.onboarding.steps.agentsLater, fontSize = 12.sp, lineHeight = 17.sp, color = AppColors.textSecondary, textAlign = TextAlign.Center)
-        }
     }
 }
 
@@ -377,7 +310,6 @@ internal fun SafetyDoneStep(result: FirstSetup.Safety, onNext: () -> Unit, onRet
 @Composable
 internal fun DoneStep(
     linux: FirstSetup.Linux?,
-    agents: Set<AgentKind>,
     gemmy: Boolean,
     terminalIcon: Boolean,
     safety: FirstSetup.Safety?,
@@ -424,7 +356,6 @@ internal fun DoneStep(
                             linux == FirstSetup.Linux.INSTALLED || linux == FirstSetup.Linux.CHROOT
                         )
                     )
-                    add(Triple(L.settings.dialog.agents, agents.joinToString(", ") { it.label() }, true))
                     add(Triple(L.common.theme, if (isAppInDarkTheme()) L.settings.dialog.dark else L.settings.dialog.light, true))
                     add(Triple(L.onboarding.steps.sumGemmy, if (gemmy) L.common.on else L.common.off, true))
                     add(Triple(L.onboarding.steps.sumTerminalIcon, if (terminalIcon) L.common.on else L.common.off, true))
