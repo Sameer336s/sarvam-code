@@ -61,13 +61,12 @@ internal fun SettingsDirectory(
         )
         CHAT_NAVIGATION -> listOf(
             L.settings.personal.messages to listOf(
-                link(MESSAGE_DETAILS, SettingsHomeIcons.Info), link(AGENT_STEPS, SettingsHomeIcons.Order),
                 link(CHAT_LINKS, SettingsHomeIcons.Link), link(STEM_RENDERING, SettingsHomeIcons.Math),
                 link(READ_ALOUD, SettingsHomeIcons.Voice), link(MESSAGE_QUEUE, SettingsHomeIcons.Clock)
             ),
             L.settings.personal.layout to listOf(
-                link(CHAT_HEADER, SettingsHomeIcons.Appearance), link(AGENT_PICKER, SettingsHomeIcons.Agents), link(CHAT_SIDEBAR, SettingsHomeIcons.Sidebar),
-                link(CHAT_JUMP, SettingsHomeIcons.Jump), link(BOTTOM_NAVIGATION, SettingsHomeIcons.BottomBar),
+                link(CHAT_HEADER, SettingsHomeIcons.Appearance),
+                link(BOTTOM_NAVIGATION, SettingsHomeIcons.BottomBar),
                 link(FLOATING_PILLS, SettingsHomeIcons.Pills)
             ),
             L.settings.personal.shortcuts to listOf(

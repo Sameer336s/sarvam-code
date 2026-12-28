@@ -17,6 +17,11 @@ internal data class SettingsAvailability(
     val pcActive: Boolean = false,
 ) {
     fun allows(section: SettingsSection): Boolean = when (section) {
+        // not offered: no menu row, and left out of Settings search and voice navigation
+        SettingsSection.PETS, SettingsSection.MY_PETS, SettingsSection.PET_ADD, SettingsSection.PET_BEHAVIOR,
+        SettingsSection.PET_OUTSIDE, SettingsSection.PET_POWER, SettingsSection.PET_EDIT, SettingsSection.PET_STORE,
+        SettingsSection.GLASS_MOTION, SettingsSection.THEMES, SettingsSection.MESSAGE_DETAILS, SettingsSection.AGENT_STEPS,
+        SettingsSection.AGENT_PICKER, SettingsSection.CHAT_SIDEBAR, SettingsSection.CHAT_JUMP -> false
         SettingsSection.CLAUDE, SettingsSection.CLAUDE_PAGE -> AgentKind.CLAUDE in agents
         SettingsSection.OPENCODE, SettingsSection.OPENCODE_PAGE -> AgentKind.OPENCODE in agents
         SettingsSection.CODEX, SettingsSection.CODEX_PAGE -> AgentKind.CODEX in agents

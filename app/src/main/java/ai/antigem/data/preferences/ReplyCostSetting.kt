@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.StateFlow
 object ReplyCostSetting {
     private const val KEY = "show_reply_cost"
     private var sp: SharedPreferences? = null
-    private val _show = MutableStateFlow(false)
+    private val _show = MutableStateFlow(true) // always shown, no setting
     val show: StateFlow<Boolean> = _show
 
     /** Loads the saved choice once (the app's start-up prefs file, already read by then); safe to call again. */
@@ -21,7 +21,7 @@ object ReplyCostSetting {
         if (sp != null) return
         val p = context.applicationContext.getSharedPreferences("anti_gem_sync_prefs", Context.MODE_PRIVATE)
         sp = p
-        _show.value = p.getBoolean(KEY, false)
+        _show.value = true
     }
 
     fun set(show: Boolean) {

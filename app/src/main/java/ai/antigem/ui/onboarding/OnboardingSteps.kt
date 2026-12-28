@@ -227,21 +227,7 @@ internal fun LookStep(
         subtitle = L.onboarding.steps.lookSubtitle,
         bottom = { SetupPrimaryButton(L.common.continueText, onNext, icon = Icons.AutoMirrored.Filled.ArrowForward) }
     ) {
-        SetupModePicker(onThemeMode)
-        Spacer(Modifier.height(18.dp))
         SetupCard(Modifier.staggerIn(3)) {
-            SetupSwitchRow(
-                title = L.onboarding.gemmyIntro.showGemmy,
-                subtitle = if (gemmy) L.onboarding.gemmyIntro.itWillFloatOnYourScreens else L.onboarding.gemmyIntro.itStaysHidden,
-                checked = gemmy,
-                onChange = onGemmy,
-                leading = {
-                    Box(Modifier.size(56.dp).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-                        GemmyPreview(zoom = 0.85f, modifier = Modifier.alpha(if (gemmy) 1f else 0.4f))
-                    }
-                }
-            )
-            HorizontalDivider(Modifier.padding(vertical = 14.dp), color = MaterialTheme.colorScheme.onSurface.copy(alpha = .1f))
             SetupSwitchRow(
                 title = L.onboarding.terminalLauncherOnboarding.standaloneTerminalAppIcon,
                 subtitle = L.onboarding.terminalLauncherOnboarding.placesADedicatedIconInYour,
@@ -357,7 +343,6 @@ internal fun DoneStep(
                         )
                     )
                     add(Triple(L.common.theme, if (isAppInDarkTheme()) L.settings.dialog.dark else L.settings.dialog.light, true))
-                    add(Triple(L.onboarding.steps.sumGemmy, if (gemmy) L.common.on else L.common.off, true))
                     add(Triple(L.onboarding.steps.sumTerminalIcon, if (terminalIcon) L.common.on else L.common.off, true))
                     add(
                         Triple(

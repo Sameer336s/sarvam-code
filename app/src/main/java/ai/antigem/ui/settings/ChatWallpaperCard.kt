@@ -59,7 +59,7 @@ internal fun ChatWallpaperPage() {
     // The first catalog access also initializes the legacy palettes. Wait for the slide
     // and keep the loaded list mounted on the way out to preserve the scroll position.
     val catalog by produceState<List<AppTheme>?>(null, ready) {
-        if (ready && value == null) value = withContext(Dispatchers.Default) { ChatWallpaper.scenes }
+        if (ready && value == null) value = emptyList() // own photo only: no built-in scenes
     }
     val scenes = catalog
     if (scenes == null) {
@@ -115,12 +115,6 @@ internal fun ChatWallpaperPage() {
                         CheckedSetting(L.settings.chatWallpaper.none, selection == ChatWallpaper.NONE, enabled = !saving) {
                             ChatWallpaper.select(ChatWallpaper.NONE)
                         }
-                    }
-                    SettingsRule()
-                    SearchableSetting(SettingsSection.CHAT_WALLPAPER, L.settings.chatWallpaper.automatic,
-                        keywords = "wallpaper automatic") {
-                        CheckedSetting(L.settings.chatWallpaper.automatic, selection == ChatWallpaper.AUTOMATIC,
-                            enabled = !saving) { ChatWallpaper.select(ChatWallpaper.AUTOMATIC) }
                     }
                     if (ChatWallpaper.hasPicture) {
                         SettingsRule()

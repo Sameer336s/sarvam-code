@@ -1183,9 +1183,9 @@ class AuthPreferences(private val context: Context) {
     }
 
     /** The token, cache and time stats under each reply. */
-    val showMessageStats: Flow<Boolean> = context.dataStore.data.map { it[SHOW_MESSAGE_STATS] ?: true }
+    val showMessageStats: Flow<Boolean> = context.dataStore.data.map { true } // always shown, no setting
 
-    fun getShowMessageStatsSync(): Boolean = syncPrefs.getBoolean("show_message_stats", true)
+    fun getShowMessageStatsSync(): Boolean = true
 
     suspend fun saveShowMessageStats(show: Boolean) {
         syncPrefs.edit().putBoolean("show_message_stats", show).apply()
@@ -1788,7 +1788,7 @@ class AuthPreferences(private val context: Context) {
     }
 
     /** The floating pet (Gemmy and friends): on by default (Settings → Pets). */
-    val isGemmyEnabled: Flow<Boolean> = context.dataStore.data.map { it[IS_GEMMY_ENABLED] ?: true }
+    val isGemmyEnabled: Flow<Boolean> = context.dataStore.data.map { false } // Gemmy and pets are not offered
 
     suspend fun setGemmyEnabled(enabled: Boolean) {
         context.dataStore.edit { it[IS_GEMMY_ENABLED] = enabled }

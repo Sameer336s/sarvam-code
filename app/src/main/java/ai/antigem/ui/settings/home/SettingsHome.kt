@@ -59,10 +59,6 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
         if (access.allows(DEVELOPER)) add(row(DEVELOPER, icons.Developer, violet))
     }
     SettingsList {
-        item("nav:personal:THEMES", "theme") {
-            ThemeCard(orange) { open(THEMES) }
-            Spacer(Modifier.height(SettingsGap))
-        }
         navigationGroup("personal", personal, card)
         navigationGroup("ai", ai, card)
         navigationGroup("workspace", workspace, card)

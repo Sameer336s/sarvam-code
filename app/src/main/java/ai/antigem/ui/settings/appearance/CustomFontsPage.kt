@@ -1,5 +1,16 @@
 package ai.antigem.ui.settings.appearance
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import ai.antigem.i18n.L
 import ai.antigem.theme.AppColors
 import ai.antigem.theme.CustomFonts
@@ -205,9 +216,8 @@ private fun Families(target: FontTarget, busy: Boolean, choose: (FontTarget, Str
     }
     Column {
         SettingsGroupLabel(target.heading, recovery = true)
-        SettingsCardRow {
-            options.forEachIndexed { index, (key, name) ->
-                if (index > 0) SettingsRule()
+        Column(Modifier.fillMaxWidth().selectableGroup(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            options.forEach { (key, name) ->
                 val family = when (FontOption.valueOf(key)) {
                     FontOption.DEFAULT -> FontFamily.Default
                     FontOption.SERIF -> FontFamily.Serif
@@ -215,8 +225,31 @@ private fun Families(target: FontTarget, busy: Boolean, choose: (FontTarget, Str
                     FontOption.JETBRAINS -> ai.antigem.theme.ChatMono
                     FontOption.FILE -> imported ?: FontFamily.Default
                 }
-                CheckedSetting(name, current.option.name == key, family, !busy, L.settings.alpha.specimen) { choose(target, key) }
+                FontCard(name, family, current.option.name == key, !busy) { choose(target, key) }
             }
+        }
+    }
+}
+
+/** One font choice: a large "Aa" in that face, its name and a sample line. */
+@Composable
+private fun FontCard(name: String, family: FontFamily, selected: Boolean, enabled: Boolean, choose: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val shape = RoundedCornerShape(20.dp)
+    Row(
+        Modifier.fillMaxWidth().clip(shape)
+            .background(if (selected) colors.primaryContainer else colors.surfaceContainer)
+            .border(if (selected) 2.dp else 1.dp, if (selected) colors.primary else colors.outlineVariant, shape)
+            .selectable(selected, enabled = enabled, role = Role.RadioButton, onClick = choose)
+            .padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        val ink = if (selected) colors.onPrimaryContainer else colors.onSurface
+        Text("Aa", fontFamily = family, fontSize = 32.sp, color = ink, modifier = Modifier.clearAndSetSemantics { })
+        Column(Modifier.weight(1f)) {
+            Text(name, fontFamily = family, style = MaterialTheme.typography.titleMedium, color = ink)
+            Text(L.settings.alpha.specimen, fontFamily = family, style = MaterialTheme.typography.bodySmall, color = ink)
         }
     }
 }
