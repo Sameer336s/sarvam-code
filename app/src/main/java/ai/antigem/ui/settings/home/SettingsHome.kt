@@ -2,6 +2,10 @@
 package ai.antigem.ui.settings.home
 
 import ai.antigem.i18n.L
+import ai.antigem.ui.opencode.OpenCodeSettingsPage
+import ai.antigem.ui.settings.navigation.SettingsRoute
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Key
 import ai.antigem.theme.isAppInDarkTheme
 import ai.antigem.ui.settings.SettingsRowItem
 import ai.antigem.ui.settings.SettingsSection
@@ -19,7 +23,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 
 /** No runtime, account or package reads in the drawer's preparation slot. */
 @Composable
-internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) -> Unit) {
+internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) -> Unit, openRoute: (SettingsRoute) -> Unit) {
     val card = ai.antigem.ui.settings.components.settingsCardColor()
     val (blue, green, amber, orange, violet) = homeAccents()
     val icons = SettingsHomeIcons
@@ -33,7 +37,12 @@ internal fun SettingsHome(access: SettingsAvailability, open: (SettingsSection) 
         row(LANGUAGE, icons.Language, violet, L.settings.home.language),
         row(HOME_SCREEN, icons.Home, orange)
     )
-    val ai = listOf(
+    // Any provider's key, or a custom OpenAI- / Anthropic-compatible endpoint, one tap from Settings
+    val apiKeys = SettingsRowItem(Icons.Outlined.Key, amber, L.common.apiKey, id = "API_KEYS") {
+        openRoute(SettingsRoute.OpenCode(OpenCodeSettingsPage.PROVIDERS))
+    }
+    val ai = listOfNotNull(
+        apiKeys.takeIf { access.allows(OPENCODE_PAGE) },
         row(AGENTS, icons.Agents, blue),
         row(JARVIS, icons.Voice, violet),
         row(TEAMS, icons.Teams, green)

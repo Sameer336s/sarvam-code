@@ -36,7 +36,7 @@ val DshAccent = Color(0xFF4D6BFE)
 fun AgentKind.label(): String = when (this) {
     AgentKind.AGY -> L.common.antigravity
     AgentKind.CLAUDE -> L.common.claudeCode
-    AgentKind.OPENCODE -> "OpenCode"
+    AgentKind.OPENCODE -> "Sarvam Agent"
     AgentKind.CODEX -> L.common.codex
     AgentKind.LOCAL -> L.common.onDevice
     AgentKind.DSH -> L.common.deepseekHarness

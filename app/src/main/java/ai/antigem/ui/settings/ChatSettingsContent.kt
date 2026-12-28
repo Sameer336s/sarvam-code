@@ -99,7 +99,7 @@ internal fun ChatSettingsContent(
                 } else ai.antigem.ui.settings.chroot.TermuxOnlyNotice(
                     section.title, note = if (section == BACKUPS) L.settings.dialog.theUbuntuChrootHasItsOwn else null
                 ) { nav.open(SERVERS) }
-                MAIN -> SettingsHome(access, nav::open)
+                MAIN -> SettingsHome(access, nav::open, nav::open)
                 DATA_RECOVERY -> DataRecovery(access, nav::open)
                 AGENTS, CONNECTIONS, DEVICE_TOOLS, EXTENSIONS, AGENT_TOOLS,
                 CHAT_NAVIGATION, HOME_SCREEN, FLOATING_PILLS ->

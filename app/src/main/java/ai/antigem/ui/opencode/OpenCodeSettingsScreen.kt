@@ -117,7 +117,7 @@ private fun toast(msg: String, ok: Boolean = true) =
 enum class OpenCodeSettingsPage(private val titleText: () -> String, private val subtitleText: () -> String) {
     SERVER({ L.opencode.settings.opencodeCli }, { L.opencode.settings.installUpdateAndRestartOpencode }),
     DEFAULTS({ L.common.permissions }, { L.opencode.settings.whatOpencodeAsksBeforeActingAnd }),
-    PROVIDERS({ L.settings.agents.provider }, { L.opencode.settings.signInOrAddAnApi }),
+    PROVIDERS({ L.common.apiKey }, { L.opencode.settings.signInOrAddAnApi }),
     MCP({ L.common.mcpServers }, { L.opencode.settings.toolsOpencodeCanCallPresetsAnd }),
     SKILLS({ L.common.skills }, { L.opencode.settings.addSkillsFromGithubUpdateOr })
 ;

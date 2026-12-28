@@ -69,14 +69,9 @@ internal object ModernUi {
         prefs = context.getSharedPreferences("anti_gem_sync_prefs", Context.MODE_PRIVATE)
         economical = Build.VERSION.SDK_INT < 29 || context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true
         // The old wallpaper blur is unrelated. Only migrate the chat surface choice once.
-        effects = if (prefs.contains("chat_effects")) prefs.getBoolean("chat_effects", false)
-        else {
-            val initial = !economical && shadersAvailable() && prefs.getString("chat_material", "LIQUID") == "LIQUID"
-            prefs.edit().putBoolean("chat_effects", initial).apply()
-            initial
-        }
+        // Glass effects are off unless the user turns them on: flat surfaces scroll smoothly on any phone.
+        effects = prefs.getBoolean("chat_effects", false)
         blurPercent = readBlurPercent(prefs.getString("glass_strength", null))
-        // The legacy LIQUID migration above authorizes standard blur only.
         liquidEnabled = effects && prefs.getBoolean("liquid_glass", false)
         val defaults = LiquidGlass()
         liquid = LiquidGlass(
@@ -84,7 +79,7 @@ internal object ModernUi {
             prefs.getInt("liquid_refraction_dp", defaults.refractionDp).coerceIn(0, LiquidGlass.MAX_REFRACTION),
             prefs.getInt("liquid_tint", defaults.tint).coerceIn(0, LiquidGlass.MAX_TINT),
         )
-        menuMotion = prefs.getBoolean("menu_motion", Build.VERSION.SDK_INT >= 35 && !economical && motionSupported)
+        menuMotion = prefs.getBoolean("menu_motion", false)
         val savedMarker = prefs.getString("chat_agent_marker", null)
         marker = Marker.entries.firstOrNull { it.name == savedMarker } ?: Marker.HIDDEN
         monochromeFilters = prefs.getBoolean("chat_monochrome_filters", false)
