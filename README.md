@@ -1,3 +1,5 @@
+[![Download APK](https://img.shields.io/github/downloads/Sameer336s/sarvam-code/latest/SarvamCode-debug.apk?label=Download%20APK&style=for-the-badge)](https://github.com/Sameer336s/sarvam-code/releases/download/v1.0/SarvamCode-debug.apk)
+
 # Sarvam Code
 
 [![Latest Release](https://img.shields.io/github/v/release/Sameer336s/sarvam-code)](https://github.com/Sameer336s/sarvam-code/releases/latest)
