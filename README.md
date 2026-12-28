@@ -2,7 +2,8 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/Sameer336s/sarvam-code)](https://github.com/Sameer336s/sarvam-code/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![download.apk](https://github.com/Sameer336s/sarvam-code/releases/latest)]
+[![Download APK](https://shields.io)](https://github.com/Sameer336s/sarvam-code/releases/latest)
+
 
 **Sarvam Year-End Hackathon submission (Dec 25–30)** · Track: **Stop Procrastinating** · Solo entry
 
